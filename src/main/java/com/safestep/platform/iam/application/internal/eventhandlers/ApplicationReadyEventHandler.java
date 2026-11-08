@@ -4,12 +4,11 @@ import com.safestep.platform.iam.application.commandservices.AdminSeedCommandSer
 import com.safestep.platform.iam.application.commandservices.RoleCommandService;
 import com.safestep.platform.iam.domain.model.commands.SeedAdminCommand;
 import com.safestep.platform.iam.domain.model.commands.SeedRolesCommand;
+import java.sql.Timestamp;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
-
-import java.sql.Timestamp;
 
 /**
  * Application lifecycle handler that ensures IAM roles are seeded when the application is ready.
@@ -17,33 +16,36 @@ import java.sql.Timestamp;
 @Service
 @Slf4j
 public class ApplicationReadyEventHandler {
-    private final RoleCommandService roleCommandService;
-    private final AdminSeedCommandService adminSeedCommandService;
+  private final RoleCommandService roleCommandService;
+  private final AdminSeedCommandService adminSeedCommandService;
 
-    public ApplicationReadyEventHandler(RoleCommandService roleCommandService,
-            AdminSeedCommandService adminSeedCommandService) {
-        this.roleCommandService = roleCommandService;
-        this.adminSeedCommandService = adminSeedCommandService;
-    }
+  public ApplicationReadyEventHandler(
+      RoleCommandService roleCommandService, AdminSeedCommandService adminSeedCommandService) {
+    this.roleCommandService = roleCommandService;
+    this.adminSeedCommandService = adminSeedCommandService;
+  }
 
-    /**
-     * Handles the Spring application-ready event and triggers role seeding verification.
-     *
-     * @param event
-     *            Spring Boot readiness event
-     */
-    @EventListener
-    public void on(ApplicationReadyEvent event) {
-        var applicationName = event.getApplicationContext().getId();
-        log.info("Starting to verify if roles seeding is needed for {} at {}", applicationName, currentTimestamp());
-        var seedRolesCommand = new SeedRolesCommand();
-        roleCommandService.handle(seedRolesCommand);
-        log.info("Roles seeding verification finished for {} at {}", applicationName, currentTimestamp());
+  /**
+   * Handles the Spring application-ready event and triggers role seeding verification.
+   *
+   * @param event Spring Boot readiness event
+   */
+  @EventListener
+  public void on(ApplicationReadyEvent event) {
+    var applicationName = event.getApplicationContext().getId();
+    log.info(
+        "Starting to verify if roles seeding is needed for {} at {}",
+        applicationName,
+        currentTimestamp());
+    var seedRolesCommand = new SeedRolesCommand();
+    roleCommandService.handle(seedRolesCommand);
+    log.info(
+        "Roles seeding verification finished for {} at {}", applicationName, currentTimestamp());
 
-        adminSeedCommandService.handle(new SeedAdminCommand());
-    }
+    adminSeedCommandService.handle(new SeedAdminCommand());
+  }
 
-    private Timestamp currentTimestamp() {
-        return new Timestamp(System.currentTimeMillis());
-    }
+  private Timestamp currentTimestamp() {
+    return new Timestamp(System.currentTimeMillis());
+  }
 }

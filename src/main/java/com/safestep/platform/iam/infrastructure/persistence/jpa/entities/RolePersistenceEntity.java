@@ -6,9 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/**
- * JPA persistence entity for IAM roles.
- */
+/** JPA persistence entity for IAM roles. */
 @Entity
 @Table(name = "roles")
 @Getter
@@ -16,11 +14,11 @@ import lombok.Setter;
 @NoArgsConstructor
 public class RolePersistenceEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "name", nullable = false, unique = true, length = 20)
-    private Roles name;
+  @Enumerated(EnumType.STRING)
+  @Column(name = "name", nullable = false, unique = true, length = 20)
+  private Roles name;
 }

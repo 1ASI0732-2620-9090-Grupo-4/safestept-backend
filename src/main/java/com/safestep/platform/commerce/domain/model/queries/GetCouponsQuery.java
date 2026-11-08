@@ -1,4 +1,3 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetCouponsQuery() {
-}
+public record GetCouponsQuery() {}

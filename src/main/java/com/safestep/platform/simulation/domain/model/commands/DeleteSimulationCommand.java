@@ -1,4 +1,3 @@
 package com.safestep.platform.simulation.domain.model.commands;
 
-public record DeleteSimulationCommand(String simulationId) {
-}
+public record DeleteSimulationCommand(String simulationId) {}

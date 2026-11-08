@@ -4,9 +4,9 @@ import com.safestep.platform.analytics.domain.model.aggregates.Certificate;
 import java.util.*;
 
 public interface CertificateRepository {
-    List<Certificate> findByUsername(String username);
+  List<Certificate> findByUsername(String username);
 
-    Certificate save(Certificate certificate);
+  Certificate save(Certificate certificate);
 
-    boolean existsByVerificationCode(String code);
+  boolean existsByVerificationCode(String code);
 }

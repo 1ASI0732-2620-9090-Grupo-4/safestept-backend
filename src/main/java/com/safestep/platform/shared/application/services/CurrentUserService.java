@@ -7,11 +7,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class CurrentUserService {
 
-    public String username() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || authentication.getName() == null) {
-            return "anonymous";
-        }
-        return authentication.getName();
+  public String username() {
+    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+    if (authentication == null || authentication.getName() == null) {
+      return "anonymous";
     }
+    return authentication.getName();
+  }
 }

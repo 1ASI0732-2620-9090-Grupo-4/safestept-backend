@@ -9,68 +9,69 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "player_progress")
 public class PlayerProgressPersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(nullable = false, unique = true)
-    private String username;
-    private int level;
-    private int xp;
-    private int safeCoins;
-    private int streakDays;
-    private int completedSimulations;
-    private LocalDate lastActivity;
+  @Column(nullable = false, unique = true)
+  private String username;
 
-    public String getUsername() {
-        return username;
-    }
+  private int level;
+  private int xp;
+  private int safeCoins;
+  private int streakDays;
+  private int completedSimulations;
+  private LocalDate lastActivity;
 
-    public void setUsername(String v) {
-        username = v;
-    }
+  public String getUsername() {
+    return username;
+  }
 
-    public int getLevel() {
-        return level;
-    }
+  public void setUsername(String v) {
+    username = v;
+  }
 
-    public void setLevel(int v) {
-        level = v;
-    }
+  public int getLevel() {
+    return level;
+  }
 
-    public int getXp() {
-        return xp;
-    }
+  public void setLevel(int v) {
+    level = v;
+  }
 
-    public void setXp(int v) {
-        xp = v;
-    }
+  public int getXp() {
+    return xp;
+  }
 
-    public int getSafeCoins() {
-        return safeCoins;
-    }
+  public void setXp(int v) {
+    xp = v;
+  }
 
-    public void setSafeCoins(int v) {
-        safeCoins = v;
-    }
+  public int getSafeCoins() {
+    return safeCoins;
+  }
 
-    public int getStreakDays() {
-        return streakDays;
-    }
+  public void setSafeCoins(int v) {
+    safeCoins = v;
+  }
 
-    public void setStreakDays(int v) {
-        streakDays = v;
-    }
+  public int getStreakDays() {
+    return streakDays;
+  }
 
-    public int getCompletedSimulations() {
-        return completedSimulations;
-    }
+  public void setStreakDays(int v) {
+    streakDays = v;
+  }
 
-    public void setCompletedSimulations(int v) {
-        completedSimulations = v;
-    }
+  public int getCompletedSimulations() {
+    return completedSimulations;
+  }
 
-    public LocalDate getLastActivity() {
-        return lastActivity;
-    }
+  public void setCompletedSimulations(int v) {
+    completedSimulations = v;
+  }
 
-    public void setLastActivity(LocalDate v) {
-        lastActivity = v;
-    }
+  public LocalDate getLastActivity() {
+    return lastActivity;
+  }
+
+  public void setLastActivity(LocalDate v) {
+    lastActivity = v;
+  }
 }

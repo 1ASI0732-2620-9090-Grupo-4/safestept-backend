@@ -4,9 +4,9 @@ import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttemp
 import java.util.*;
 
 public interface SimulationAttemptRepository {
-    SimulationAttempt save(SimulationAttempt attempt);
+  SimulationAttempt save(SimulationAttempt attempt);
 
-    List<SimulationAttempt> findByUsername(String username);
+  List<SimulationAttempt> findByUsername(String username);
 
-    boolean existsByExternalId(String externalId);
+  boolean existsByExternalId(String externalId);
 }

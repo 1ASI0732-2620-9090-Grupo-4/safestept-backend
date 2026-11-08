@@ -8,16 +8,24 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class SimulationAttemptCompletedEventHandler {
-    private final ApplicationEventPublisher eventPublisher;
+  private final ApplicationEventPublisher eventPublisher;
 
-    public SimulationAttemptCompletedEventHandler(ApplicationEventPublisher eventPublisher) {
-        this.eventPublisher = eventPublisher;
-    }
+  public SimulationAttemptCompletedEventHandler(ApplicationEventPublisher eventPublisher) {
+    this.eventPublisher = eventPublisher;
+  }
 
-    @EventListener
-    public void on(SimulationAttemptCompletedEvent event) {
-        eventPublisher.publishEvent(new SimulationAttemptCompletedIntegrationEvent(event.attemptId(), event.username(),
-                event.simulationSlug(), event.simulationTitle(), event.score(), event.accuracy(), event.xpReward(),
-                event.coinReward(), event.occurredOn()));
-    }
+  @EventListener
+  public void on(SimulationAttemptCompletedEvent event) {
+    eventPublisher.publishEvent(
+        new SimulationAttemptCompletedIntegrationEvent(
+            event.attemptId(),
+            event.username(),
+            event.simulationSlug(),
+            event.simulationTitle(),
+            event.score(),
+            event.accuracy(),
+            event.xpReward(),
+            event.coinReward(),
+            event.occurredOn()));
+  }
 }

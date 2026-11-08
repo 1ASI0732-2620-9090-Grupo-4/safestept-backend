@@ -1,4 +1,3 @@
 package com.safestep.platform.gamification.domain.model.queries;
 
-public record GetBadgesQuery(String username) {
-}
+public record GetBadgesQuery(String username) {}

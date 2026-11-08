@@ -1,4 +1,3 @@
 package com.safestep.platform.gamification.domain.model.commands;
 
-public record DeleteMissionCommand(String missionId) {
-}
+public record DeleteMissionCommand(String missionId) {}

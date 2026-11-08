@@ -4,10 +4,9 @@ import com.safestep.platform.iam.domain.model.commands.ResetPasswordCommand;
 import com.safestep.platform.iam.interfaces.rest.resources.ResetPasswordResource;
 
 public final class ResetPasswordCommandFromResourceAssembler {
-    private ResetPasswordCommandFromResourceAssembler() {
-    }
+  private ResetPasswordCommandFromResourceAssembler() {}
 
-    public static ResetPasswordCommand toCommandFromResource(ResetPasswordResource resource) {
-        return new ResetPasswordCommand(resource.resetToken(), resource.newPassword());
-    }
+  public static ResetPasswordCommand toCommandFromResource(ResetPasswordResource resource) {
+    return new ResetPasswordCommand(resource.resetToken(), resource.newPassword());
+  }
 }

@@ -7,7 +7,7 @@ import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 
 public interface StripeCheckoutClient {
-    Result<StripeCheckoutSession, ApplicationError> createCheckoutSession(Order order);
+  Result<StripeCheckoutSession, ApplicationError> createCheckoutSession(Order order);
 
-    Result<StripePaymentConfirmation, ApplicationError> retrieveCheckoutSession(String sessionId);
+  Result<StripePaymentConfirmation, ApplicationError> retrieveCheckoutSession(String sessionId);
 }

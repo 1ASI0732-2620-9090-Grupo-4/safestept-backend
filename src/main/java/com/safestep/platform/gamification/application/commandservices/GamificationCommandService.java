@@ -12,15 +12,15 @@ import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 
 public interface GamificationCommandService {
-    Result<Mission, ApplicationError> handle(CreateMissionCommand command);
+  Result<Mission, ApplicationError> handle(CreateMissionCommand command);
 
-    Result<Mission, ApplicationError> handle(UpdateMissionCommand command);
+  Result<Mission, ApplicationError> handle(UpdateMissionCommand command);
 
-    Result<String, ApplicationError> handle(DeleteMissionCommand command);
+  Result<String, ApplicationError> handle(DeleteMissionCommand command);
 
-    Result<Badge, ApplicationError> handle(CreateBadgeCommand command);
+  Result<Badge, ApplicationError> handle(CreateBadgeCommand command);
 
-    Result<Badge, ApplicationError> handle(UpdateBadgeCommand command);
+  Result<Badge, ApplicationError> handle(UpdateBadgeCommand command);
 
-    Result<String, ApplicationError> handle(DeleteBadgeCommand command);
+  Result<String, ApplicationError> handle(DeleteBadgeCommand command);
 }

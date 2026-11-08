@@ -6,53 +6,57 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "badges")
 public class BadgePersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(nullable = false, unique = true)
-    private String externalId;
-    @Column(nullable = false)
-    private String name;
-    private String rarity;
-    @Column(length = 1000)
-    private String description;
-    @Column(length = 1000)
-    private String unlockRequirement;
+  @Column(nullable = false, unique = true)
+  private String externalId;
 
-    public String getExternalId() {
-        return externalId;
-    }
+  @Column(nullable = false)
+  private String name;
 
-    public void setExternalId(String v) {
-        externalId = v;
-    }
+  private String rarity;
 
-    public String getName() {
-        return name;
-    }
+  @Column(length = 1000)
+  private String description;
 
-    public void setName(String v) {
-        name = v;
-    }
+  @Column(length = 1000)
+  private String unlockRequirement;
 
-    public String getRarity() {
-        return rarity;
-    }
+  public String getExternalId() {
+    return externalId;
+  }
 
-    public void setRarity(String v) {
-        rarity = v;
-    }
+  public void setExternalId(String v) {
+    externalId = v;
+  }
 
-    public String getDescription() {
-        return description;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public void setDescription(String v) {
-        description = v;
-    }
+  public void setName(String v) {
+    name = v;
+  }
 
-    public String getUnlockRequirement() {
-        return unlockRequirement;
-    }
+  public String getRarity() {
+    return rarity;
+  }
 
-    public void setUnlockRequirement(String v) {
-        unlockRequirement = v;
-    }
+  public void setRarity(String v) {
+    rarity = v;
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String v) {
+    description = v;
+  }
+
+  public String getUnlockRequirement() {
+    return unlockRequirement;
+  }
+
+  public void setUnlockRequirement(String v) {
+    unlockRequirement = v;
+  }
 }

@@ -6,90 +6,95 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "missions")
 public class MissionPersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(nullable = false, unique = true)
-    private String externalId;
-    @Column(nullable = false)
-    private String title;
-    @Column(nullable = false)
-    private String cadence;
-    private int goal;
-    private int rewardXp;
-    private int rewardCoins;
-    private String status;
-    @Column(length = 1000)
-    private String instructions;
-    @Column(length = 1000)
-    private String unlockRequirement;
+  @Column(nullable = false, unique = true)
+  private String externalId;
 
-    public String getExternalId() {
-        return externalId;
-    }
+  @Column(nullable = false)
+  private String title;
 
-    public void setExternalId(String v) {
-        externalId = v;
-    }
+  @Column(nullable = false)
+  private String cadence;
 
-    public String getTitle() {
-        return title;
-    }
+  private int goal;
+  private int rewardXp;
+  private int rewardCoins;
+  private String status;
 
-    public void setTitle(String v) {
-        title = v;
-    }
+  @Column(length = 1000)
+  private String instructions;
 
-    public String getCadence() {
-        return cadence;
-    }
+  @Column(length = 1000)
+  private String unlockRequirement;
 
-    public void setCadence(String v) {
-        cadence = v;
-    }
+  public String getExternalId() {
+    return externalId;
+  }
 
-    public int getGoal() {
-        return goal;
-    }
+  public void setExternalId(String v) {
+    externalId = v;
+  }
 
-    public void setGoal(int v) {
-        goal = v;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public int getRewardXp() {
-        return rewardXp;
-    }
+  public void setTitle(String v) {
+    title = v;
+  }
 
-    public void setRewardXp(int v) {
-        rewardXp = v;
-    }
+  public String getCadence() {
+    return cadence;
+  }
 
-    public int getRewardCoins() {
-        return rewardCoins;
-    }
+  public void setCadence(String v) {
+    cadence = v;
+  }
 
-    public void setRewardCoins(int v) {
-        rewardCoins = v;
-    }
+  public int getGoal() {
+    return goal;
+  }
 
-    public String getStatus() {
-        return status;
-    }
+  public void setGoal(int v) {
+    goal = v;
+  }
 
-    public void setStatus(String v) {
-        status = v;
-    }
+  public int getRewardXp() {
+    return rewardXp;
+  }
 
-    public String getInstructions() {
-        return instructions;
-    }
+  public void setRewardXp(int v) {
+    rewardXp = v;
+  }
 
-    public void setInstructions(String v) {
-        instructions = v;
-    }
+  public int getRewardCoins() {
+    return rewardCoins;
+  }
 
-    public String getUnlockRequirement() {
-        return unlockRequirement;
-    }
+  public void setRewardCoins(int v) {
+    rewardCoins = v;
+  }
 
-    public void setUnlockRequirement(String v) {
-        unlockRequirement = v;
-    }
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String v) {
+    status = v;
+  }
+
+  public String getInstructions() {
+    return instructions;
+  }
+
+  public void setInstructions(String v) {
+    instructions = v;
+  }
+
+  public String getUnlockRequirement() {
+    return unlockRequirement;
+  }
+
+  public void setUnlockRequirement(String v) {
+    unlockRequirement = v;
+  }
 }

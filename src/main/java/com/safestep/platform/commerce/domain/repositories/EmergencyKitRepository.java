@@ -4,7 +4,9 @@ import com.safestep.platform.commerce.domain.model.valueobjects.EmergencyKit;
 import java.util.*;
 
 public interface EmergencyKitRepository {
-    List<EmergencyKit> findAll();
-    void save(EmergencyKit kit);
-    boolean existsByExternalId(String id);
+  List<EmergencyKit> findAll();
+
+  void save(EmergencyKit kit);
+
+  boolean existsByExternalId(String id);
 }

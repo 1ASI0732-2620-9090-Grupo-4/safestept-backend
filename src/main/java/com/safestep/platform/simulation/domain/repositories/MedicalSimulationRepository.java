@@ -4,13 +4,13 @@ import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulatio
 import java.util.*;
 
 public interface MedicalSimulationRepository {
-    List<MedicalSimulation> findAll();
+  List<MedicalSimulation> findAll();
 
-    Optional<MedicalSimulation> findBySlug(String slug);
+  Optional<MedicalSimulation> findBySlug(String slug);
 
-    MedicalSimulation save(MedicalSimulation simulation);
+  MedicalSimulation save(MedicalSimulation simulation);
 
-    boolean existsBySlug(String slug);
+  boolean existsBySlug(String slug);
 
-    void delete(MedicalSimulation simulation);
+  void delete(MedicalSimulation simulation);
 }

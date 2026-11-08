@@ -4,9 +4,9 @@ import com.safestep.platform.gamification.domain.model.aggregates.CoinTransactio
 import java.util.*;
 
 public interface CoinTransactionRepository {
-    List<CoinTransaction> findByUsername(String username);
+  List<CoinTransaction> findByUsername(String username);
 
-    CoinTransaction save(CoinTransaction value);
+  CoinTransaction save(CoinTransaction value);
 
-    boolean existsByExternalId(String id);
+  boolean existsByExternalId(String id);
 }

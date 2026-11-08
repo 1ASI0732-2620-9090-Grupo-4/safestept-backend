@@ -4,13 +4,13 @@ import com.safestep.platform.gamification.domain.model.aggregates.Mission;
 import java.util.*;
 
 public interface MissionRepository {
-    List<Mission> findAll();
+  List<Mission> findAll();
 
-    Optional<Mission> findByExternalId(String id);
+  Optional<Mission> findByExternalId(String id);
 
-    Mission save(Mission value);
+  Mission save(Mission value);
 
-    boolean existsByExternalId(String id);
+  boolean existsByExternalId(String id);
 
-    void delete(Mission value);
+  void delete(Mission value);
 }

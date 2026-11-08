@@ -7,15 +7,15 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class CertificateOnAttemptCompletedEventHandler {
-    private final CertificateCommandService certificates;
+  private final CertificateCommandService certificates;
 
-    public CertificateOnAttemptCompletedEventHandler(CertificateCommandService c) {
-        certificates = c;
-    }
+  public CertificateOnAttemptCompletedEventHandler(CertificateCommandService c) {
+    certificates = c;
+  }
 
-    @EventListener
-    public void on(SimulationAttemptCompletedIntegrationEvent e) {
-        if (e.score() >= 80)
-            certificates.issue(e.username(), e.simulationSlug(), e.simulationTitle(), e.score());
-    }
+  @EventListener
+  public void on(SimulationAttemptCompletedIntegrationEvent e) {
+    if (e.score() >= 80)
+      certificates.issue(e.username(), e.simulationSlug(), e.simulationTitle(), e.score());
+  }
 }

@@ -4,9 +4,9 @@ import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress
 import java.util.*;
 
 public interface PlayerProgressRepository {
-    Optional<PlayerProgress> findByUsername(String username);
+  Optional<PlayerProgress> findByUsername(String username);
 
-    List<PlayerProgress> findLeaderboard();
+  List<PlayerProgress> findLeaderboard();
 
-    PlayerProgress save(PlayerProgress value);
+  PlayerProgress save(PlayerProgress value);
 }

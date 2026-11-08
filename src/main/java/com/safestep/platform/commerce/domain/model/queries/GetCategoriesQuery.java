@@ -1,4 +1,3 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetCategoriesQuery() {
-}
+public record GetCategoriesQuery() {}

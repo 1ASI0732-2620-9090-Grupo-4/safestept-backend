@@ -6,32 +6,33 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "categories")
 public class CategoryPersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(unique = true, nullable = false)
-    private String externalId;
-    private String name;
-    private int productCount;
+  @Column(unique = true, nullable = false)
+  private String externalId;
 
-    public String getExternalId() {
-        return externalId;
-    }
+  private String name;
+  private int productCount;
 
-    public void setExternalId(String v) {
-        externalId = v;
-    }
+  public String getExternalId() {
+    return externalId;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public void setExternalId(String v) {
+    externalId = v;
+  }
 
-    public void setName(String v) {
-        name = v;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public int getProductCount() {
-        return productCount;
-    }
+  public void setName(String v) {
+    name = v;
+  }
 
-    public void setProductCount(int v) {
-        productCount = v;
-    }
+  public int getProductCount() {
+    return productCount;
+  }
+
+  public void setProductCount(int v) {
+    productCount = v;
+  }
 }

@@ -8,9 +8,9 @@ import com.safestep.platform.simulation.domain.model.commands.DeleteSimulationCo
 import com.safestep.platform.simulation.domain.model.commands.UpdateSimulationCommand;
 
 public interface SimulationCommandService {
-    Result<MedicalSimulation, ApplicationError> handle(CreateSimulationCommand command);
+  Result<MedicalSimulation, ApplicationError> handle(CreateSimulationCommand command);
 
-    Result<MedicalSimulation, ApplicationError> handle(UpdateSimulationCommand command);
+  Result<MedicalSimulation, ApplicationError> handle(UpdateSimulationCommand command);
 
-    Result<String, ApplicationError> handle(DeleteSimulationCommand command);
+  Result<String, ApplicationError> handle(DeleteSimulationCommand command);
 }

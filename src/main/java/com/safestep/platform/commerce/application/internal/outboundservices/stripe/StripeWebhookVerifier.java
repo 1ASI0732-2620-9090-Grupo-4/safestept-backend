@@ -5,5 +5,5 @@ import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 
 public interface StripeWebhookVerifier {
-    Result<StripeWebhookEvent, ApplicationError> verify(String payload, String signature);
+  Result<StripeWebhookEvent, ApplicationError> verify(String payload, String signature);
 }

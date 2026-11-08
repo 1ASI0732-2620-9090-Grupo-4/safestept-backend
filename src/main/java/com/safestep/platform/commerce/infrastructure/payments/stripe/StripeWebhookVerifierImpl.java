@@ -13,31 +13,34 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class StripeWebhookVerifierImpl implements StripeWebhookVerifier {
-    private final String webhookSecret;
+  private final String webhookSecret;
 
-    public StripeWebhookVerifierImpl(@Value("${stripe.webhook.secret:}") String webhookSecret) {
-        this.webhookSecret = webhookSecret;
-    }
+  public StripeWebhookVerifierImpl(@Value("${stripe.webhook.secret:}") String webhookSecret) {
+    this.webhookSecret = webhookSecret;
+  }
 
-    @Override
-    public Result<StripeWebhookEvent, ApplicationError> verify(String payload, String signature) {
-        if (signature == null || signature.isBlank()) {
-            return Result.failure(ApplicationError.validationError("stripeSignature",
-                    "Stripe webhook signature is required"));
-        }
-        if (webhookSecret == null || webhookSecret.isBlank()) {
-            return Result.failure(ApplicationError.unexpected("stripe webhook", "Stripe webhook secret is not configured"));
-        }
-        try {
-            Event event = Webhook.constructEvent(payload, signature, webhookSecret);
-            var stripeObject = event.getDataObjectDeserializer().getObject().orElse(null);
-            if (stripeObject instanceof Session session) {
-                return Result.success(new StripeWebhookEvent(event.getType(), session.getId(),
-                        session.getPaymentIntent()));
-            }
-            return Result.success(new StripeWebhookEvent(event.getType(), null, null));
-        } catch (SignatureVerificationException exception) {
-            return Result.failure(ApplicationError.validationError("stripeSignature", "Invalid Stripe webhook signature"));
-        }
+  @Override
+  public Result<StripeWebhookEvent, ApplicationError> verify(String payload, String signature) {
+    if (signature == null || signature.isBlank()) {
+      return Result.failure(
+          ApplicationError.validationError(
+              "stripeSignature", "Stripe webhook signature is required"));
     }
+    if (webhookSecret == null || webhookSecret.isBlank()) {
+      return Result.failure(
+          ApplicationError.unexpected("stripe webhook", "Stripe webhook secret is not configured"));
+    }
+    try {
+      Event event = Webhook.constructEvent(payload, signature, webhookSecret);
+      var stripeObject = event.getDataObjectDeserializer().getObject().orElse(null);
+      if (stripeObject instanceof Session session) {
+        return Result.success(
+            new StripeWebhookEvent(event.getType(), session.getId(), session.getPaymentIntent()));
+      }
+      return Result.success(new StripeWebhookEvent(event.getType(), null, null));
+    } catch (SignatureVerificationException exception) {
+      return Result.failure(
+          ApplicationError.validationError("stripeSignature", "Invalid Stripe webhook signature"));
+    }
+  }
 }

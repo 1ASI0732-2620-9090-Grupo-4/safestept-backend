@@ -4,8 +4,11 @@ import com.safestep.platform.commerce.domain.model.valueobjects.ProductRecommend
 import java.util.*;
 
 public interface ProductRecommendationRepository {
-    List<ProductRecommendation> findByUsername(String username);
-    List<ProductRecommendation> findAll();
-    void save(ProductRecommendation recommendation);
-    boolean existsByExternalId(String id);
+  List<ProductRecommendation> findByUsername(String username);
+
+  List<ProductRecommendation> findAll();
+
+  void save(ProductRecommendation recommendation);
+
+  boolean existsByExternalId(String id);
 }

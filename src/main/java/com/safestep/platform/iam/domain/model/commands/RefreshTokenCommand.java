@@ -1,4 +1,3 @@
 package com.safestep.platform.iam.domain.model.commands;
 
-public record RefreshTokenCommand(String refreshToken) {
-}
+public record RefreshTokenCommand(String refreshToken) {}

@@ -5,5 +5,5 @@ import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttemp
 import com.safestep.platform.simulation.domain.model.commands.CreateSimulationAttemptCommand;
 
 public interface SimulationAttemptCommandService {
-    Result<SimulationAttempt, ApplicationError> handle(CreateSimulationAttemptCommand command);
+  Result<SimulationAttempt, ApplicationError> handle(CreateSimulationAttemptCommand command);
 }

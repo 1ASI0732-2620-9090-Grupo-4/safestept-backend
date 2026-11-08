@@ -9,7 +9,9 @@ import com.safestep.platform.analytics.domain.model.valueobjects.ProgressVisual;
 import java.util.*;
 
 public interface AnalyticsQueryService {
-    AnalyticsSummary handle(GetSummaryQuery query);
-    List<ProgressVisual> handle(GetProgressQuery query);
-    List<Certificate> handle(GetCertificatesQuery query);
+  AnalyticsSummary handle(GetSummaryQuery query);
+
+  List<ProgressVisual> handle(GetProgressQuery query);
+
+  List<Certificate> handle(GetCertificatesQuery query);
 }

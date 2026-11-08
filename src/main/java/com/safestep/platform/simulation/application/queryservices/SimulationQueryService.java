@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface SimulationQueryService {
-    List<MedicalSimulation> handle(GetAllSimulationsQuery query);
+  List<MedicalSimulation> handle(GetAllSimulationsQuery query);
 
-    Optional<MedicalSimulation> handle(GetSimulationBySlugQuery query);
+  Optional<MedicalSimulation> handle(GetSimulationBySlugQuery query);
 
-    List<SimulationAttempt> handle(GetAttemptsByUsernameQuery query);
+  List<SimulationAttempt> handle(GetAttemptsByUsernameQuery query);
 }

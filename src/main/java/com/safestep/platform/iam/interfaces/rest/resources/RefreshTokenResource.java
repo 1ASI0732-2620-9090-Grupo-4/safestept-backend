@@ -5,5 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 
 @Schema(name = "RefreshTokenRequest", description = "Refresh token rotation request")
 public record RefreshTokenResource(
-        @NotBlank(message = "{validation.not-blank}") @Schema(description = "Refresh token received during sign-in") String refreshToken) {
-}
+    @NotBlank(message = "{validation.not-blank}")
+        @Schema(description = "Refresh token received during sign-in")
+        String refreshToken) {}

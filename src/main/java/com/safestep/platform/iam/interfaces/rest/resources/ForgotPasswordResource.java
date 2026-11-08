@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 
 @Schema(name = "ForgotPasswordRequest", description = "Local/dev password reset token request")
 public record ForgotPasswordResource(
-        @NotBlank(message = "{validation.not-blank}") @Size(min = 3, max = 50)
-        @Schema(description = "Username requesting password recovery", example = "john.doe") String username) {
-}
+    @NotBlank(message = "{validation.not-blank}")
+        @Size(min = 3, max = 50)
+        @Schema(description = "Username requesting password recovery", example = "john.doe")
+        String username) {}

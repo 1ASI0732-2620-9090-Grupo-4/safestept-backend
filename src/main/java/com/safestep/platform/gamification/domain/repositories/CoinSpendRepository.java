@@ -4,9 +4,9 @@ import com.safestep.platform.gamification.domain.model.aggregates.CoinSpend;
 import java.util.*;
 
 public interface CoinSpendRepository {
-    List<CoinSpend> findByUsername(String username);
+  List<CoinSpend> findByUsername(String username);
 
-    CoinSpend save(CoinSpend value);
+  CoinSpend save(CoinSpend value);
 
-    boolean existsByExternalId(String id);
+  boolean existsByExternalId(String id);
 }

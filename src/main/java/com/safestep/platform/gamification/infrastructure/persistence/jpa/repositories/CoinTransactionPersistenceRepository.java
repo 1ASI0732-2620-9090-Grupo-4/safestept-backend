@@ -1,11 +1,12 @@
 package com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories;
 
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.CoinTransactionPersistenceEntity;
-import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.*;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface CoinTransactionPersistenceRepository extends JpaRepository<CoinTransactionPersistenceEntity, Long> {
-    boolean existsByExternalId(String id);
+public interface CoinTransactionPersistenceRepository
+    extends JpaRepository<CoinTransactionPersistenceEntity, Long> {
+  boolean existsByExternalId(String id);
 
-    List<CoinTransactionPersistenceEntity> findByUsernameOrderByOccurredAtDesc(String username);
+  List<CoinTransactionPersistenceEntity> findByUsernameOrderByOccurredAtDesc(String username);
 }
