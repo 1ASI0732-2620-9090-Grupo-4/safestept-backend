@@ -1,13 +1,19 @@
 package com.safestep.platform.simulation.application.internal.eventhandlers;
 
-import com.safestep.platform.simulation.domain.model.aggregates.*;
-import com.safestep.platform.simulation.domain.model.entities.*;
-import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.*;
-import com.safestep.platform.simulation.domain.repositories.*;
+import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulation;
+import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttempt;
+import com.safestep.platform.simulation.domain.model.entities.AttemptError;
+import com.safestep.platform.simulation.domain.model.entities.SimulationStep;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.AttemptMode;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.AttemptStatus;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.Difficulty;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.SimulationReward;
+import com.safestep.platform.simulation.domain.repositories.MedicalSimulationRepository;
+import com.safestep.platform.simulation.domain.repositories.SimulationAttemptRepository;
 import com.safestep.platform.simulation.interfaces.rest.resources.AttemptErrorResource;
 import com.safestep.platform.simulation.interfaces.rest.resources.SimulationResource;
 import java.time.Instant;
-import java.util.*;
+import java.util.List;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.io.ClassPathResource;
@@ -31,11 +37,14 @@ public class SimulationSeedEventHandler {
   public void on(ApplicationReadyEvent ignored) {
     try (var in = new ClassPathResource("safestep-seed.json").getInputStream()) {
       var seed = mapper.readValue(in, Seed.class);
-      for (var r : seed.simulations())
-        if (!simulations.existsBySlug(r.id())) simulations.save(toDomain(r));
+      for (var r : seed.simulations()) {
+        if (!simulations.existsBySlug(r.id())) {
+          simulations.save(toDomain(r));
+        }
+      }
       for (var r : seed.attempts()) {
         var external = "seed-attempt-" + r.id();
-        if (!attempts.existsByExternalId(external))
+        if (!attempts.existsByExternalId(external)) {
           attempts.save(
               new SimulationAttempt(
                   null,
@@ -55,6 +64,7 @@ public class SimulationSeedEventHandler {
                       : r.errors().stream()
                           .map(x -> new AttemptError(x.stepNumber(), x.error(), x.severity()))
                           .toList()));
+        }
       }
     } catch (Exception e) {
       throw new IllegalStateException("Simulation seed could not be loaded", e);

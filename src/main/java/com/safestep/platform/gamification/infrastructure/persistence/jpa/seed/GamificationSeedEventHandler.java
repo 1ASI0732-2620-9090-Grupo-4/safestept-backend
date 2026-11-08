@@ -1,14 +1,23 @@
 package com.safestep.platform.gamification.infrastructure.persistence.jpa.seed;
 
-import com.safestep.platform.gamification.domain.model.aggregates.*;
-import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.*;
-import com.safestep.platform.gamification.domain.repositories.*;
-import java.time.*;
+import com.safestep.platform.gamification.domain.model.aggregates.Badge;
+import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
+import com.safestep.platform.gamification.domain.model.aggregates.Mission;
+import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress;
+import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.BadgeRarity;
+import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.MissionCadence;
+import com.safestep.platform.gamification.domain.repositories.BadgeRepository;
+import com.safestep.platform.gamification.domain.repositories.CoinTransactionRepository;
+import com.safestep.platform.gamification.domain.repositories.MissionRepository;
+import com.safestep.platform.gamification.domain.repositories.PlayerProgressRepository;
+import java.time.Instant;
+import java.time.LocalDate;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.*;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 public class GamificationSeedEventHandler {
@@ -37,7 +46,7 @@ public class GamificationSeedEventHandler {
       JsonNode root = mapper.readTree(in);
       for (JsonNode n : root.path("missions")) {
         String id = n.path("id").asText();
-        if (!missions.existsByExternalId(id))
+        if (!missions.existsByExternalId(id)) {
           missions.save(
               new Mission(
                   null,
@@ -50,10 +59,11 @@ public class GamificationSeedEventHandler {
                   n.path("status").asText(),
                   n.path("instructions").asText(),
                   n.path("unlockRequirement").asText()));
+        }
       }
       for (JsonNode n : root.path("badges")) {
         String id = n.path("id").asText();
-        if (!badges.existsByExternalId(id))
+        if (!badges.existsByExternalId(id)) {
           badges.save(
               new Badge(
                   null,
@@ -62,10 +72,11 @@ public class GamificationSeedEventHandler {
                   BadgeRarity.from(n.path("rarity").asText()),
                   n.path("description").asText(),
                   n.path("unlockRequirement").asText()));
+        }
       }
       for (JsonNode n : root.path("coinTransactions")) {
         String id = n.path("id").asText();
-        if (!transactions.existsByExternalId(id))
+        if (!transactions.existsByExternalId(id)) {
           transactions.save(
               new CoinTransaction(
                   null,
@@ -79,15 +90,17 @@ public class GamificationSeedEventHandler {
                   n.path("multiplier").asDouble(),
                   n.path("accuracy").asDouble(),
                   Instant.parse(n.path("createdAt").asText())));
+        }
       }
-      if (progress.findByUsername("backend.check").isEmpty())
+      if (progress.findByUsername("backend.check").isEmpty()) {
         progress.save(
             new PlayerProgress(
                 null, "backend.check", 11, 10340, 420, 28, 42, LocalDate.now().minusDays(1)));
+      }
       int rank = 0;
       for (JsonNode n : root.path("leaderboard")) {
         String username = "leaderboard-" + (++rank) + "-" + n.path("name").asText();
-        if (progress.findByUsername(username).isEmpty())
+        if (progress.findByUsername(username).isEmpty()) {
           progress.save(
               new PlayerProgress(
                   null,
@@ -98,6 +111,7 @@ public class GamificationSeedEventHandler {
                   n.path("streak").asInt(),
                   0,
                   LocalDate.now().minusDays(1)));
+        }
       }
     }
   }

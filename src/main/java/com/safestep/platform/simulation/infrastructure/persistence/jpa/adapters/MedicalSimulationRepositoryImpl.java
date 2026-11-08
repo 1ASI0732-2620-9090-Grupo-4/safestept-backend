@@ -4,7 +4,8 @@ import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulatio
 import com.safestep.platform.simulation.domain.repositories.MedicalSimulationRepository;
 import com.safestep.platform.simulation.infrastructure.persistence.jpa.assemblers.SimulationPersistenceAssembler;
 import com.safestep.platform.simulation.infrastructure.persistence.jpa.repositories.MedicalSimulationPersistenceRepository;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 

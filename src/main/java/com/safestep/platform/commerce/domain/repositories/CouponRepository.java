@@ -1,7 +1,8 @@
 package com.safestep.platform.commerce.domain.repositories;
 
 import com.safestep.platform.commerce.domain.model.aggregates.Coupon;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
 public interface CouponRepository {
   List<Coupon> findAll();

@@ -55,7 +55,9 @@ public class SimulationAttempt extends AbstractDomainAggregateRoot<SimulationAtt
 
   public void markCompleted(MedicalSimulation simulation) {
     status = AttemptStatus.COMPLETED;
-    if (completedAt == null) completedAt = Instant.now();
+    if (completedAt == null) {
+      completedAt = Instant.now();
+    }
     double accuracy = totalSteps == 0 ? score.value() / 100.0 : (double) correctSteps / totalSteps;
     registerDomainEvent(
         new SimulationAttemptCompletedEvent(

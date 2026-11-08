@@ -4,7 +4,7 @@ import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttemp
 import com.safestep.platform.simulation.domain.repositories.SimulationAttemptRepository;
 import com.safestep.platform.simulation.infrastructure.persistence.jpa.assemblers.SimulationPersistenceAssembler;
 import com.safestep.platform.simulation.infrastructure.persistence.jpa.repositories.SimulationAttemptPersistenceRepository;
-import java.util.*;
+import java.util.List;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;

@@ -11,7 +11,11 @@ import com.safestep.platform.commerce.domain.model.commands.CreateOrderCommand;
 import com.safestep.platform.commerce.domain.model.commands.CreateStripeCheckoutSessionCommand;
 import com.safestep.platform.commerce.domain.model.commands.RedeemCouponCommand;
 import com.safestep.platform.commerce.domain.model.commands.UpdateCartItemCommand;
-import com.safestep.platform.commerce.domain.model.queries.*;
+import com.safestep.platform.commerce.domain.model.queries.GetCartByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetOrdersByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetPaymentMethodsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetRedeemedCouponsByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetShippingAddressesQuery;
 import com.safestep.platform.commerce.domain.model.valueobjects.PaymentMethod;
 import com.safestep.platform.commerce.interfaces.rest.resources.AddCartItemResource;
 import com.safestep.platform.commerce.interfaces.rest.resources.CartItemResource;
@@ -37,7 +41,16 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/api/v1/commerce", produces = MediaType.APPLICATION_JSON_VALUE)

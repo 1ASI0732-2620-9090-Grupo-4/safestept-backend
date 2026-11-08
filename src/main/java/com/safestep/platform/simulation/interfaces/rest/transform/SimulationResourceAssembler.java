@@ -1,12 +1,19 @@
 package com.safestep.platform.simulation.interfaces.rest.transform;
 
-import com.safestep.platform.simulation.domain.model.aggregates.*;
+import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulation;
+import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttempt;
 import com.safestep.platform.simulation.domain.model.commands.CreateSimulationAttemptCommand;
 import com.safestep.platform.simulation.domain.model.entities.AttemptError;
 import com.safestep.platform.simulation.domain.model.entities.SimulationStep;
 import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.Difficulty;
 import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.SimulationReward;
-import com.safestep.platform.simulation.interfaces.rest.resources.*;
+import com.safestep.platform.simulation.interfaces.rest.resources.AttemptErrorResource;
+import com.safestep.platform.simulation.interfaces.rest.resources.CreateAttemptResource;
+import com.safestep.platform.simulation.interfaces.rest.resources.OptionResource;
+import com.safestep.platform.simulation.interfaces.rest.resources.ProductSuggestionResource;
+import com.safestep.platform.simulation.interfaces.rest.resources.SimulationAttemptResource;
+import com.safestep.platform.simulation.interfaces.rest.resources.SimulationResource;
+import com.safestep.platform.simulation.interfaces.rest.resources.StepResource;
 
 public final class SimulationResourceAssembler {
   private SimulationResourceAssembler() {}

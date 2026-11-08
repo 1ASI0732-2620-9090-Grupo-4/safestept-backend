@@ -1,7 +1,11 @@
 package com.safestep.platform.iam.infrastructure.tokens.jwt.services;
 
 import com.safestep.platform.iam.infrastructure.tokens.jwt.BearerTokenService;
-import io.jsonwebtoken.*;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
+import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -165,8 +169,9 @@ public class TokenServiceImpl implements BearerTokenService {
   @Override
   public String getBearerTokenFrom(HttpServletRequest request) {
     String parameter = getAuthorizationParameterFrom(request);
-    if (isTokenPresentIn(parameter) && isBearerTokenIn(parameter))
+    if (isTokenPresentIn(parameter) && isBearerTokenIn(parameter)) {
       return extractTokenFrom(parameter);
+    }
     return null;
   }
 }

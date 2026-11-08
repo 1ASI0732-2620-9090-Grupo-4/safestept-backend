@@ -1,9 +1,16 @@
 package com.safestep.platform.gamification.interfaces.rest.transform;
 
-import com.safestep.platform.gamification.domain.model.aggregates.*;
+import com.safestep.platform.gamification.domain.model.aggregates.Badge;
+import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
+import com.safestep.platform.gamification.domain.model.aggregates.Mission;
+import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress;
 import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.BadgeRarity;
 import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.MissionCadence;
-import com.safestep.platform.gamification.interfaces.rest.resources.*;
+import com.safestep.platform.gamification.interfaces.rest.resources.BadgeResource;
+import com.safestep.platform.gamification.interfaces.rest.resources.CoinTransactionResource;
+import com.safestep.platform.gamification.interfaces.rest.resources.LeaderboardResource;
+import com.safestep.platform.gamification.interfaces.rest.resources.MissionResource;
+import com.safestep.platform.gamification.interfaces.rest.resources.SummaryResource;
 
 public final class GamificationResourceAssembler {
   private GamificationResourceAssembler() {}

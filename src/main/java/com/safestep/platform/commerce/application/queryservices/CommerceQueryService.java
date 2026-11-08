@@ -1,10 +1,28 @@
 package com.safestep.platform.commerce.application.queryservices;
 
-import com.safestep.platform.commerce.domain.model.aggregates.*;
+import com.safestep.platform.commerce.domain.model.aggregates.Coupon;
+import com.safestep.platform.commerce.domain.model.aggregates.Order;
+import com.safestep.platform.commerce.domain.model.aggregates.Product;
+import com.safestep.platform.commerce.domain.model.aggregates.RedeemedCoupon;
+import com.safestep.platform.commerce.domain.model.aggregates.ShippingAddress;
 import com.safestep.platform.commerce.domain.model.entities.CartItem;
-import com.safestep.platform.commerce.domain.model.queries.*;
-import com.safestep.platform.commerce.domain.model.valueobjects.*;
-import java.util.*;
+import com.safestep.platform.commerce.domain.model.queries.GetCartByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetCategoriesQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetCouponsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetEmergencyKitsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetOrdersByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetPaymentMethodsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetProductByIdQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetProductsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetRecommendationsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetRedeemedCouponsByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetShippingAddressesQuery;
+import com.safestep.platform.commerce.domain.model.valueobjects.Category;
+import com.safestep.platform.commerce.domain.model.valueobjects.EmergencyKit;
+import com.safestep.platform.commerce.domain.model.valueobjects.PaymentMethod;
+import com.safestep.platform.commerce.domain.model.valueobjects.ProductRecommendation;
+import java.util.List;
+import java.util.Optional;
 
 public interface CommerceQueryService {
   List<Product> handle(GetProductsQuery query);

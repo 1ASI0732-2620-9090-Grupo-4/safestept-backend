@@ -63,7 +63,9 @@ public class IamContextFacade {
   public Long fetchUserIdByUsername(String username) {
     var getUserByUsernameQuery = new GetUserByUsernameQuery(username);
     var result = userQueryService.handle(getUserByUsernameQuery);
-    if (result.isEmpty()) return 0L;
+    if (result.isEmpty()) {
+      return 0L;
+    }
     return result.get().getId();
   }
 
@@ -76,7 +78,9 @@ public class IamContextFacade {
   public String fetchUsernameByUserId(Long userId) {
     var getUserByIdQuery = new GetUserByIdQuery(userId);
     var result = userQueryService.handle(getUserByIdQuery);
-    if (result.isEmpty()) return "";
+    if (result.isEmpty()) {
+      return "";
+    }
     return result.get().getUsername();
   }
 }

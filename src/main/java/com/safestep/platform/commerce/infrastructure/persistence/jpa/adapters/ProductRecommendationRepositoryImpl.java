@@ -4,7 +4,7 @@ import com.safestep.platform.commerce.domain.model.valueobjects.ProductRecommend
 import com.safestep.platform.commerce.domain.repositories.ProductRecommendationRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.ProductRecommendationPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.ProductRecommendationPersistenceRepository;
-import java.util.*;
+import java.util.List;
 import org.springframework.stereotype.Repository;
 
 @Repository

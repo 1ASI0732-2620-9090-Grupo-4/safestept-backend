@@ -1,12 +1,39 @@
 package com.safestep.platform.commerce.application.internal.queryservices;
 
 import com.safestep.platform.commerce.application.queryservices.CommerceQueryService;
-import com.safestep.platform.commerce.domain.model.aggregates.*;
+import com.safestep.platform.commerce.domain.model.aggregates.Coupon;
+import com.safestep.platform.commerce.domain.model.aggregates.Order;
+import com.safestep.platform.commerce.domain.model.aggregates.Product;
+import com.safestep.platform.commerce.domain.model.aggregates.RedeemedCoupon;
+import com.safestep.platform.commerce.domain.model.aggregates.ShippingAddress;
 import com.safestep.platform.commerce.domain.model.entities.CartItem;
-import com.safestep.platform.commerce.domain.model.queries.*;
-import com.safestep.platform.commerce.domain.model.valueobjects.*;
-import com.safestep.platform.commerce.domain.repositories.*;
-import java.util.*;
+import com.safestep.platform.commerce.domain.model.queries.GetCartByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetCategoriesQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetCouponsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetEmergencyKitsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetOrdersByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetPaymentMethodsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetProductByIdQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetProductsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetRecommendationsQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetRedeemedCouponsByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetShippingAddressesQuery;
+import com.safestep.platform.commerce.domain.model.valueobjects.Category;
+import com.safestep.platform.commerce.domain.model.valueobjects.EmergencyKit;
+import com.safestep.platform.commerce.domain.model.valueobjects.PaymentMethod;
+import com.safestep.platform.commerce.domain.model.valueobjects.ProductRecommendation;
+import com.safestep.platform.commerce.domain.repositories.CategoryRepository;
+import com.safestep.platform.commerce.domain.repositories.CouponRepository;
+import com.safestep.platform.commerce.domain.repositories.EmergencyKitRepository;
+import com.safestep.platform.commerce.domain.repositories.OrderRepository;
+import com.safestep.platform.commerce.domain.repositories.PaymentMethodRepository;
+import com.safestep.platform.commerce.domain.repositories.ProductRecommendationRepository;
+import com.safestep.platform.commerce.domain.repositories.ProductRepository;
+import com.safestep.platform.commerce.domain.repositories.RedeemedCouponRepository;
+import com.safestep.platform.commerce.domain.repositories.ShippingAddressRepository;
+import com.safestep.platform.commerce.domain.repositories.ShoppingCartRepository;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 @Service

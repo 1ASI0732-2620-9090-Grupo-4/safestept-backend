@@ -1,7 +1,7 @@
 package com.safestep.platform.analytics.infrastructure.persistence.jpa.repositories;
 
 import com.safestep.platform.analytics.infrastructure.persistence.jpa.entities.CertificatePersistenceEntity;
-import java.util.*;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CertificatePersistenceRepository

@@ -5,19 +5,25 @@ public final class GamificationValueObjects {
 
   public record ExperiencePoints(int value) {
     public ExperiencePoints {
-      if (value < 0) throw new IllegalArgumentException("XP cannot be negative");
+      if (value < 0) {
+        throw new IllegalArgumentException("XP cannot be negative");
+      }
     }
   }
 
   public record SafeCoins(int value) {
     public SafeCoins {
-      if (value < 0) throw new IllegalArgumentException("Coins cannot be negative");
+      if (value < 0) {
+        throw new IllegalArgumentException("Coins cannot be negative");
+      }
     }
   }
 
   public record PlayerLevel(int value) {
     public PlayerLevel {
-      if (value < 1) throw new IllegalArgumentException("Level must be positive");
+      if (value < 1) {
+        throw new IllegalArgumentException("Level must be positive");
+      }
     }
   }
 
@@ -27,10 +33,16 @@ public final class GamificationValueObjects {
     MONTHLY;
 
     public static MissionCadence from(String v) {
-      if (v == null) return DAILY;
+      if (v == null) {
+        return DAILY;
+      }
       var n = v.toUpperCase();
-      if (n.contains("SEMAN") || n.contains("WEEK")) return WEEKLY;
-      if (n.contains("MENS") || n.contains("MONTH")) return MONTHLY;
+      if (n.contains("SEMAN") || n.contains("WEEK")) {
+        return WEEKLY;
+      }
+      if (n.contains("MENS") || n.contains("MONTH")) {
+        return MONTHLY;
+      }
       return DAILY;
     }
   }
@@ -42,11 +54,19 @@ public final class GamificationValueObjects {
     LEGENDARY;
 
     public static BadgeRarity from(String v) {
-      if (v == null) return COMMON;
+      if (v == null) {
+        return COMMON;
+      }
       var n = v.toUpperCase();
-      if (n.contains("RAR")) return RARE;
-      if (n.contains("EP")) return EPIC;
-      if (n.contains("LEG")) return LEGENDARY;
+      if (n.contains("RAR")) {
+        return RARE;
+      }
+      if (n.contains("EP")) {
+        return EPIC;
+      }
+      if (n.contains("LEG")) {
+        return LEGENDARY;
+      }
       return COMMON;
     }
   }

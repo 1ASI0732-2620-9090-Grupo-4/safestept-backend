@@ -1,7 +1,7 @@
 package com.safestep.platform.gamification.domain.model.aggregates;
 
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
-import java.time.*;
+import java.time.LocalDate;
 
 public class PlayerProgress extends AbstractDomainAggregateRoot<PlayerProgress> {
   private Long id;
@@ -33,8 +33,12 @@ public class PlayerProgress extends AbstractDomainAggregateRoot<PlayerProgress> 
   }
 
   public void spendCoins(int amount) {
-    if (amount <= 0) throw new IllegalArgumentException("Amount must be positive");
-    if (amount > safeCoins) throw new IllegalStateException("Insufficient SafeCoins balance");
+    if (amount <= 0) {
+      throw new IllegalArgumentException("Amount must be positive");
+    }
+    if (amount > safeCoins) {
+      throw new IllegalStateException("Insufficient SafeCoins balance");
+    }
     safeCoins -= amount;
   }
 
@@ -43,8 +47,11 @@ public class PlayerProgress extends AbstractDomainAggregateRoot<PlayerProgress> 
     safeCoins += Math.max(0, coins);
     completedSimulations++;
     var today = LocalDate.now();
-    if (lastActivity != null && lastActivity.plusDays(1).equals(today)) streakDays++;
-    else if (!today.equals(lastActivity)) streakDays = 1;
+    if (lastActivity != null && lastActivity.plusDays(1).equals(today)) {
+      streakDays++;
+    } else if (!today.equals(lastActivity)) {
+      streakDays = 1;
+    }
     lastActivity = today;
     level = 1 + (xp / 1000);
   }

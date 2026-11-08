@@ -1,7 +1,8 @@
 package com.safestep.platform.commerce.domain.repositories;
 
 import com.safestep.platform.commerce.domain.model.aggregates.Product;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
 public interface ProductRepository {
   List<Product> findAll();

@@ -15,7 +15,8 @@ public class CertificateOnAttemptCompletedEventHandler {
 
   @EventListener
   public void on(SimulationAttemptCompletedIntegrationEvent e) {
-    if (e.score() >= 80)
+    if (e.score() >= 80) {
       certificates.issue(e.username(), e.simulationSlug(), e.simulationTitle(), e.score());
+    }
   }
 }

@@ -4,7 +4,8 @@ import com.safestep.platform.gamification.domain.model.aggregates.Badge;
 import com.safestep.platform.gamification.domain.repositories.BadgeRepository;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.assemblers.GamificationPersistenceAssembler;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories.BadgePersistenceRepository;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 @Repository

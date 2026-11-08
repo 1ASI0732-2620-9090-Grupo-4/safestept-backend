@@ -2,12 +2,12 @@ package com.safestep.platform.analytics.infrastructure.persistence.jpa.seed;
 
 import com.safestep.platform.analytics.domain.model.aggregates.Certificate;
 import com.safestep.platform.analytics.domain.repositories.CertificateRepository;
-import java.time.*;
+import java.time.Instant;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.*;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 public class AnalyticsSeedEventHandler {
@@ -24,7 +24,7 @@ public class AnalyticsSeedEventHandler {
     try (var in = new ClassPathResource("safestep-seed.json").getInputStream()) {
       for (var n : mapper.readTree(in).path("statistics").path("certificates")) {
         var code = n.path("verificationCode").asText();
-        if (!repository.existsByVerificationCode(code))
+        if (!repository.existsByVerificationCode(code)) {
           repository.save(
               new Certificate(
                   null,
@@ -36,6 +36,7 @@ public class AnalyticsSeedEventHandler {
                   code,
                   n.path("qrCodeUrl").asText(),
                   n.path("downloadablePdfUrl").asText()));
+        }
       }
     }
   }

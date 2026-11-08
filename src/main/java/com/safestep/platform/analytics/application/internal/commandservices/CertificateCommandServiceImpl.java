@@ -3,8 +3,9 @@ package com.safestep.platform.analytics.application.internal.commandservices;
 import com.safestep.platform.analytics.application.commandservices.CertificateCommandService;
 import com.safestep.platform.analytics.domain.model.aggregates.Certificate;
 import com.safestep.platform.analytics.domain.repositories.CertificateRepository;
-import com.safestep.platform.shared.application.result.*;
-import java.time.*;
+import com.safestep.platform.shared.application.result.ApplicationError;
+import com.safestep.platform.shared.application.result.Result;
+import java.time.Instant;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -18,14 +19,16 @@ public class CertificateCommandServiceImpl implements CertificateCommandService 
   @Override
   public Result<Certificate, ApplicationError> issue(
       String u, String slug, String title, int score) {
-    if (score < 80)
+    if (score < 80) {
       return Result.failure(
           ApplicationError.businessRuleViolation(
               "certificate", "A score of at least 80 is required"));
+    }
     var code = ("CERT-SS-" + u + "-" + slug).toUpperCase().replaceAll("[^A-Z0-9-]", "-");
-    if (repository.existsByVerificationCode(code))
+    if (repository.existsByVerificationCode(code)) {
       return Result.failure(
           ApplicationError.conflict("certificate", "Certificate was already issued"));
+    }
     var c =
         new Certificate(
             null,

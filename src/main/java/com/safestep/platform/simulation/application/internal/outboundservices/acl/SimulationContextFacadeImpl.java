@@ -2,7 +2,7 @@ package com.safestep.platform.simulation.application.internal.outboundservices.a
 
 import com.safestep.platform.simulation.domain.repositories.SimulationAttemptRepository;
 import com.safestep.platform.simulation.interfaces.acl.SimulationContextFacade;
-import java.util.*;
+import java.util.List;
 import org.springframework.stereotype.Service;
 
 @Service

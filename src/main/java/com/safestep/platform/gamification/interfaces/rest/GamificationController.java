@@ -2,8 +2,19 @@ package com.safestep.platform.gamification.interfaces.rest;
 
 import com.safestep.platform.gamification.application.commandservices.GamificationCommandService;
 import com.safestep.platform.gamification.application.queryservices.GamificationQueryService;
-import com.safestep.platform.gamification.domain.model.commands.*;
-import com.safestep.platform.gamification.domain.model.queries.*;
+import com.safestep.platform.gamification.domain.model.commands.CreateBadgeCommand;
+import com.safestep.platform.gamification.domain.model.commands.CreateMissionCommand;
+import com.safestep.platform.gamification.domain.model.commands.DeleteBadgeCommand;
+import com.safestep.platform.gamification.domain.model.commands.DeleteMissionCommand;
+import com.safestep.platform.gamification.domain.model.commands.UpdateBadgeCommand;
+import com.safestep.platform.gamification.domain.model.commands.UpdateMissionCommand;
+import com.safestep.platform.gamification.domain.model.queries.GetBadgesQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetCoinTransactionsQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetLeaderboardQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetMissionProgressQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetMissionsQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetSummaryQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetUnlockedBadgeIdsQuery;
 import com.safestep.platform.gamification.interfaces.rest.resources.BadgeResource;
 import com.safestep.platform.gamification.interfaces.rest.resources.CoinTransactionResource;
 import com.safestep.platform.gamification.interfaces.rest.resources.LeaderboardResource;
@@ -26,7 +37,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/api/v1/gamification", produces = MediaType.APPLICATION_JSON_VALUE)

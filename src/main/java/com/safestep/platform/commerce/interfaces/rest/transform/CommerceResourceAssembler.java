@@ -1,6 +1,9 @@
 package com.safestep.platform.commerce.interfaces.rest.transform;
 
-import com.safestep.platform.commerce.domain.model.aggregates.*;
+import com.safestep.platform.commerce.domain.model.aggregates.Coupon;
+import com.safestep.platform.commerce.domain.model.aggregates.Order;
+import com.safestep.platform.commerce.domain.model.aggregates.Product;
+import com.safestep.platform.commerce.domain.model.aggregates.RedeemedCoupon;
 import com.safestep.platform.commerce.domain.model.entities.CartItem;
 import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.CouponType;
 import com.safestep.platform.commerce.interfaces.rest.resources.CartItemResource;

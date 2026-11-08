@@ -1,8 +1,17 @@
 package com.safestep.platform.gamification.infrastructure.persistence.jpa.assemblers;
 
-import com.safestep.platform.gamification.domain.model.aggregates.*;
-import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.*;
-import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.*;
+import com.safestep.platform.gamification.domain.model.aggregates.Badge;
+import com.safestep.platform.gamification.domain.model.aggregates.CoinSpend;
+import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
+import com.safestep.platform.gamification.domain.model.aggregates.Mission;
+import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress;
+import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.BadgeRarity;
+import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.MissionCadence;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.BadgePersistenceEntity;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.CoinSpendPersistenceEntity;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.CoinTransactionPersistenceEntity;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.MissionPersistenceEntity;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.PlayerProgressPersistenceEntity;
 
 public final class GamificationPersistenceAssembler {
   private GamificationPersistenceAssembler() {}

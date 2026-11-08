@@ -4,7 +4,8 @@ import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress
 import com.safestep.platform.gamification.domain.repositories.PlayerProgressRepository;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.assemblers.GamificationPersistenceAssembler;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories.PlayerProgressPersistenceRepository;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 @Repository

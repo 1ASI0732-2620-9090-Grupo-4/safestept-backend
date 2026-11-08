@@ -1,7 +1,7 @@
 package com.safestep.platform.simulation.interfaces.acl;
 
-import java.time.*;
-import java.util.*;
+import java.time.Instant;
+import java.util.List;
 
 public interface SimulationContextFacade {
   List<AttemptSnapshot> attemptsByUsername(String username);

@@ -10,7 +10,9 @@ public final class UserPersistenceAssembler {
   private UserPersistenceAssembler() {}
 
   public static User toDomainFromPersistence(UserPersistenceEntity entity) {
-    if (entity == null) return null;
+    if (entity == null) {
+      return null;
+    }
     var domain = new User();
     domain.setId(entity.getId());
     domain.setUsername(entity.getUsername());
@@ -27,7 +29,9 @@ public final class UserPersistenceAssembler {
   }
 
   public static UserPersistenceEntity toPersistenceFromDomain(User user) {
-    if (user == null) return null;
+    if (user == null) {
+      return null;
+    }
     var entity = new UserPersistenceEntity();
     // Only set ID if the user is being updated (has a non-null ID)
     // For new users, leave ID null to allow JPA to generate it

@@ -1,9 +1,15 @@
 package com.safestep.platform.simulation.infrastructure.persistence.jpa.assemblers;
 
-import com.safestep.platform.simulation.domain.model.aggregates.*;
-import com.safestep.platform.simulation.domain.model.entities.*;
-import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.*;
-import com.safestep.platform.simulation.infrastructure.persistence.jpa.entities.*;
+import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulation;
+import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttempt;
+import com.safestep.platform.simulation.domain.model.entities.AttemptError;
+import com.safestep.platform.simulation.domain.model.entities.SimulationStep;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.AttemptMode;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.AttemptStatus;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.Difficulty;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.SimulationReward;
+import com.safestep.platform.simulation.infrastructure.persistence.jpa.entities.MedicalSimulationPersistenceEntity;
+import com.safestep.platform.simulation.infrastructure.persistence.jpa.entities.SimulationAttemptPersistenceEntity;
 
 public final class SimulationPersistenceAssembler {
   private SimulationPersistenceAssembler() {}

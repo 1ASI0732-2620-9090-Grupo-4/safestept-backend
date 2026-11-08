@@ -4,7 +4,7 @@ import com.safestep.platform.commerce.domain.model.aggregates.ShippingAddress;
 import com.safestep.platform.commerce.domain.repositories.ShippingAddressRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.ShippingAddressPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.ShippingAddressPersistenceRepository;
-import java.util.*;
+import java.util.List;
 import org.springframework.stereotype.Repository;
 
 @Repository

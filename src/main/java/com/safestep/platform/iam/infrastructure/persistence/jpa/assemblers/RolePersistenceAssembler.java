@@ -9,12 +9,16 @@ public final class RolePersistenceAssembler {
   private RolePersistenceAssembler() {}
 
   public static Role toDomainFromPersistence(RolePersistenceEntity entity) {
-    if (entity == null) return null;
+    if (entity == null) {
+      return null;
+    }
     return new Role(entity.getId(), entity.getName());
   }
 
   public static RolePersistenceEntity toPersistenceFromDomain(Role role) {
-    if (role == null) return null;
+    if (role == null) {
+      return null;
+    }
     var entity = new RolePersistenceEntity();
     // Only set ID if the role is being updated (has a non-null ID)
     // For new roles, leave ID null to allow JPA to generate it

@@ -36,7 +36,9 @@ public class GamificationContextFacadeImpl implements GamificationContextFacade 
   @Transactional
   public boolean spendCoins(String username, int amount, String couponId, String couponTitle) {
     var progress = repository.findByUsername(username);
-    if (progress.isEmpty()) return false;
+    if (progress.isEmpty()) {
+      return false;
+    }
     try {
       progress.get().spendCoins(amount);
     } catch (IllegalArgumentException | IllegalStateException e) {

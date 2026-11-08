@@ -4,7 +4,8 @@ import com.safestep.platform.commerce.domain.model.entities.CartItem;
 import com.safestep.platform.commerce.domain.repositories.ShoppingCartRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.CartItemPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.CartItemPersistenceRepository;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 @Repository

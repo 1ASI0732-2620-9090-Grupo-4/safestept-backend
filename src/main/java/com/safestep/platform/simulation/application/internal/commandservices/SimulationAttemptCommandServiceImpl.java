@@ -1,11 +1,14 @@
 package com.safestep.platform.simulation.application.internal.commandservices;
 
-import com.safestep.platform.shared.application.result.*;
+import com.safestep.platform.shared.application.result.ApplicationError;
+import com.safestep.platform.shared.application.result.Result;
 import com.safestep.platform.simulation.application.commandservices.SimulationAttemptCommandService;
-import com.safestep.platform.simulation.domain.model.aggregates.*;
+import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttempt;
 import com.safestep.platform.simulation.domain.model.commands.CreateSimulationAttemptCommand;
-import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.*;
-import com.safestep.platform.simulation.domain.repositories.*;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.AttemptMode;
+import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.AttemptStatus;
+import com.safestep.platform.simulation.domain.repositories.MedicalSimulationRepository;
+import com.safestep.platform.simulation.domain.repositories.SimulationAttemptRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,8 +27,9 @@ public class SimulationAttemptCommandServiceImpl implements SimulationAttemptCom
   @Override
   public Result<SimulationAttempt, ApplicationError> handle(CreateSimulationAttemptCommand c) {
     var simulation = simulationRepository.findBySlug(c.simulationSlug());
-    if (simulation.isEmpty())
+    if (simulation.isEmpty()) {
       return Result.failure(ApplicationError.notFound("Simulation", c.simulationSlug()));
+    }
     var id = "attempt-" + java.util.UUID.randomUUID();
     var attempt =
         new SimulationAttempt(

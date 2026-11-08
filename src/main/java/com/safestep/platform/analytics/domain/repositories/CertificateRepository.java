@@ -1,7 +1,7 @@
 package com.safestep.platform.analytics.domain.repositories;
 
 import com.safestep.platform.analytics.domain.model.aggregates.Certificate;
-import java.util.*;
+import java.util.List;
 
 public interface CertificateRepository {
   List<Certificate> findByUsername(String username);

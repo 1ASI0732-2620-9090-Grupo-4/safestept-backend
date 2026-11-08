@@ -6,7 +6,7 @@ import com.safestep.platform.analytics.domain.model.queries.GetCertificatesQuery
 import com.safestep.platform.analytics.domain.model.queries.GetProgressQuery;
 import com.safestep.platform.analytics.domain.model.queries.GetSummaryQuery;
 import com.safestep.platform.analytics.domain.model.valueobjects.ProgressVisual;
-import java.util.*;
+import java.util.List;
 
 public interface AnalyticsQueryService {
   AnalyticsSummary handle(GetSummaryQuery query);

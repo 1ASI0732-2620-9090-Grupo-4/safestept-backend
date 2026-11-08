@@ -1,19 +1,36 @@
 package com.safestep.platform.commerce.infrastructure.persistence.jpa.seed;
 
-import com.safestep.platform.commerce.domain.model.aggregates.*;
-import com.safestep.platform.commerce.domain.model.entities.*;
-import com.safestep.platform.commerce.domain.model.valueobjects.*;
+import com.safestep.platform.commerce.domain.model.aggregates.Coupon;
+import com.safestep.platform.commerce.domain.model.aggregates.Order;
+import com.safestep.platform.commerce.domain.model.aggregates.Product;
+import com.safestep.platform.commerce.domain.model.aggregates.ShippingAddress;
+import com.safestep.platform.commerce.domain.model.entities.CartItem;
+import com.safestep.platform.commerce.domain.model.entities.OrderItem;
+import com.safestep.platform.commerce.domain.model.valueobjects.Category;
 import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.CouponType;
 import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.OrderStatus;
-import com.safestep.platform.commerce.domain.repositories.*;
-import java.math.*;
-import java.time.*;
-import java.util.*;
+import com.safestep.platform.commerce.domain.model.valueobjects.EmergencyKit;
+import com.safestep.platform.commerce.domain.model.valueobjects.PaymentMethod;
+import com.safestep.platform.commerce.domain.model.valueobjects.ProductRecommendation;
+import com.safestep.platform.commerce.domain.repositories.CategoryRepository;
+import com.safestep.platform.commerce.domain.repositories.CouponRepository;
+import com.safestep.platform.commerce.domain.repositories.EmergencyKitRepository;
+import com.safestep.platform.commerce.domain.repositories.OrderRepository;
+import com.safestep.platform.commerce.domain.repositories.PaymentMethodRepository;
+import com.safestep.platform.commerce.domain.repositories.ProductRecommendationRepository;
+import com.safestep.platform.commerce.domain.repositories.ProductRepository;
+import com.safestep.platform.commerce.domain.repositories.ShippingAddressRepository;
+import com.safestep.platform.commerce.domain.repositories.ShoppingCartRepository;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.*;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 public class CommerceSeedEventHandler {
@@ -87,13 +104,14 @@ public class CommerceSeedEventHandler {
       }
       for (var n : root.path("categories")) {
         var id = n.path("id").asText();
-        if (!categories.existsByExternalId(id))
+        if (!categories.existsByExternalId(id)) {
           categories.save(
               new Category(null, id, n.path("name").asText(), n.path("productCount").asInt()));
+        }
       }
       for (var n : root.path("emergencyKits")) {
         var id = n.path("id").asText();
-        if (!kits.existsByExternalId(id))
+        if (!kits.existsByExternalId(id)) {
           kits.save(
               new EmergencyKit(
                   null,
@@ -107,10 +125,11 @@ public class CommerceSeedEventHandler {
                   n.path("savingsPercentage").asInt(),
                   n.path("imageUrl").asText(),
                   n.path("isPopular").asBoolean()));
+        }
       }
       for (var n : root.path("coupons")) {
         var id = n.path("id").asText();
-        if (!coupons.existsByExternalId(id))
+        if (!coupons.existsByExternalId(id)) {
           coupons.save(
               new Coupon(
                   null,
@@ -120,10 +139,11 @@ public class CommerceSeedEventHandler {
                   CouponType.from(n.path("type").asText()),
                   n.path("discountPercentage").asInt(),
                   n.path("minPurchaseAmount").isNumber() ? money(n, "minPurchaseAmount") : null));
+        }
       }
       for (var n : root.path("shippingAddresses")) {
         var id = n.path("id").asText();
-        if (!addresses.existsByExternalId(id))
+        if (!addresses.existsByExternalId(id)) {
           addresses.save(
               new ShippingAddress(
                   null,
@@ -141,10 +161,11 @@ public class CommerceSeedEventHandler {
                   n.path("streetNumber").asText(),
                   n.path("reference").asText(),
                   n.path("isDefault").asBoolean()));
+        }
       }
       for (var n : root.path("paymentMethods")) {
         var id = n.path("id").asText();
-        if (!payments.existsByExternalId(id))
+        if (!payments.existsByExternalId(id)) {
           payments.save(
               new PaymentMethod(
                   null,
@@ -154,10 +175,11 @@ public class CommerceSeedEventHandler {
                   n.path("description").asText(),
                   money(n, "processingFee"),
                   n.path("isAvailable").asBoolean()));
+        }
       }
       for (var n : root.path("personalizedRecommendations")) {
         var id = n.path("id").asText();
-        if (!recommendations.existsByExternalId(id))
+        if (!recommendations.existsByExternalId(id)) {
           recommendations.save(
               new ProductRecommendation(
                   null,
@@ -168,10 +190,11 @@ public class CommerceSeedEventHandler {
                   n.path("relatedSimulationId").asText(),
                   n.path("priority").asText(),
                   n.path("isDismissed").asBoolean()));
+        }
       }
       for (var n : root.path("cartItems")) {
         var id = n.path("id").asText();
-        if (!carts.existsByExternalId(id))
+        if (!carts.existsByExternalId(id)) {
           carts.save(
               new CartItem(
                   null,
@@ -180,10 +203,13 @@ public class CommerceSeedEventHandler {
                   n.path("productId").asText(),
                   Math.max(1, n.path("quantity").asInt()),
                   Instant.parse(n.path("addedAt").asText())));
+        }
       }
       for (var n : root.path("orders")) {
         var id = n.path("id").asText();
-        if (orders.existsByExternalId(id)) continue;
+        if (orders.existsByExternalId(id)) {
+          continue;
+        }
         var items = new ArrayList<OrderItem>();
         for (var item : n.path("items")) {
           products
@@ -191,7 +217,7 @@ public class CommerceSeedEventHandler {
               .ifPresent(
                   p -> items.add(new OrderItem(p.getExternalId(), p.getName(), p.getPrice(), 1)));
         }
-        if (!items.isEmpty())
+        if (!items.isEmpty()) {
           orders.save(
               new Order(
                   null,
@@ -200,6 +226,7 @@ public class CommerceSeedEventHandler {
                   items,
                   OrderStatus.from(n.path("status").asText()),
                   LocalDate.parse(n.path("createdAt").asText().substring(0, 10))));
+        }
       }
     }
   }

@@ -6,14 +6,23 @@ import com.safestep.platform.analytics.domain.model.aggregates.Certificate;
 import com.safestep.platform.analytics.domain.model.queries.GetCertificatesQuery;
 import com.safestep.platform.analytics.domain.model.queries.GetProgressQuery;
 import com.safestep.platform.analytics.domain.model.queries.GetSummaryQuery;
-import com.safestep.platform.analytics.domain.model.valueobjects.*;
+import com.safestep.platform.analytics.domain.model.valueobjects.CommonMistake;
+import com.safestep.platform.analytics.domain.model.valueobjects.Metric;
+import com.safestep.platform.analytics.domain.model.valueobjects.PerformanceByDifficulty;
+import com.safestep.platform.analytics.domain.model.valueobjects.ProgressVisual;
+import com.safestep.platform.analytics.domain.model.valueobjects.SkillProgress;
+import com.safestep.platform.analytics.domain.model.valueobjects.WeeklyActivity;
 import com.safestep.platform.analytics.domain.repositories.CertificateRepository;
 import com.safestep.platform.gamification.interfaces.acl.GamificationContextFacade;
 import com.safestep.platform.simulation.interfaces.acl.SimulationContextFacade;
-import java.time.*;
+import java.time.ZoneId;
 import java.time.format.TextStyle;
-import java.util.*;
-import java.util.stream.*;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 @Service

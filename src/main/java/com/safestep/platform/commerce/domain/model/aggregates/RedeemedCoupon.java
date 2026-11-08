@@ -42,8 +42,9 @@ public class RedeemedCoupon extends AbstractDomainAggregateRoot<RedeemedCoupon> 
   }
 
   public void markUsed(Instant at) {
-    if (status != RedemptionStatus.AVAILABLE)
+    if (status != RedemptionStatus.AVAILABLE) {
       throw new IllegalStateException("Redeemed coupon is not available");
+    }
     status = RedemptionStatus.USED;
     usedAt = at;
   }

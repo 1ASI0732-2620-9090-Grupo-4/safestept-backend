@@ -4,7 +4,7 @@ import com.safestep.platform.gamification.domain.model.aggregates.CoinTransactio
 import com.safestep.platform.gamification.domain.repositories.CoinTransactionRepository;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.assemblers.GamificationPersistenceAssembler;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories.CoinTransactionPersistenceRepository;
-import java.util.*;
+import java.util.List;
 import org.springframework.stereotype.Repository;
 
 @Repository

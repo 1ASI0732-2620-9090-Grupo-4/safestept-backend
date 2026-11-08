@@ -1,6 +1,10 @@
 package com.safestep.platform.analytics.domain.model.aggregates;
 
-import com.safestep.platform.analytics.domain.model.valueobjects.*;
+import com.safestep.platform.analytics.domain.model.valueobjects.CommonMistake;
+import com.safestep.platform.analytics.domain.model.valueobjects.Metric;
+import com.safestep.platform.analytics.domain.model.valueobjects.PerformanceByDifficulty;
+import com.safestep.platform.analytics.domain.model.valueobjects.SkillProgress;
+import com.safestep.platform.analytics.domain.model.valueobjects.WeeklyActivity;
 import java.util.List;
 
 public class AnalyticsSummary

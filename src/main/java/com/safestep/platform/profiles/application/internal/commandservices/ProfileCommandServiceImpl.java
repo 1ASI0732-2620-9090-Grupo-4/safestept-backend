@@ -50,8 +50,9 @@ public class ProfileCommandServiceImpl implements ProfileCommandService {
   public Result<Profile, ApplicationError> handle(UpdateProfileCommand command) {
     try {
       var profile = profileRepository.findById(command.profileId());
-      if (profile.isEmpty())
+      if (profile.isEmpty()) {
         return Result.failure(ApplicationError.notFound("Profile", command.profileId().toString()));
+      }
       profile
           .get()
           .update(

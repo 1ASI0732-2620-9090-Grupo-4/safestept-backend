@@ -1,7 +1,8 @@
 package com.safestep.platform.commerce.domain.repositories;
 
 import com.safestep.platform.commerce.domain.model.entities.CartItem;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
 public interface ShoppingCartRepository {
   List<CartItem> findByUsername(String username);

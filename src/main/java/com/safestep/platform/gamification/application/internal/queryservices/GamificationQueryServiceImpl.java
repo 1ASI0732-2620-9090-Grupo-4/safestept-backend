@@ -1,10 +1,24 @@
 package com.safestep.platform.gamification.application.internal.queryservices;
 
 import com.safestep.platform.gamification.application.queryservices.GamificationQueryService;
-import com.safestep.platform.gamification.domain.model.aggregates.*;
-import com.safestep.platform.gamification.domain.model.queries.*;
-import com.safestep.platform.gamification.domain.repositories.*;
-import java.util.*;
+import com.safestep.platform.gamification.domain.model.aggregates.Badge;
+import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
+import com.safestep.platform.gamification.domain.model.aggregates.Mission;
+import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress;
+import com.safestep.platform.gamification.domain.model.queries.GetBadgesQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetCoinTransactionsQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetLeaderboardQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetMissionProgressQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetMissionsQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetSummaryQuery;
+import com.safestep.platform.gamification.domain.model.queries.GetUnlockedBadgeIdsQuery;
+import com.safestep.platform.gamification.domain.repositories.BadgeRepository;
+import com.safestep.platform.gamification.domain.repositories.CoinTransactionRepository;
+import com.safestep.platform.gamification.domain.repositories.MissionRepository;
+import com.safestep.platform.gamification.domain.repositories.PlayerAchievementRepository;
+import com.safestep.platform.gamification.domain.repositories.PlayerProgressRepository;
+import java.util.List;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 
 @Service

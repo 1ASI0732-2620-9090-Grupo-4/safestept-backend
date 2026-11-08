@@ -14,8 +14,11 @@ public record ProgressVisual(
     List<String> commonErrors,
     Long averageResponseTime) {
   public ProgressVisual {
-    if (simulationId == null || simulationId.isBlank())
+    if (simulationId == null || simulationId.isBlank()) {
       throw new IllegalArgumentException("simulationId must not be null or blank");
-    if (totalAttempts < 0) throw new IllegalArgumentException("totalAttempts must not be negative");
+    }
+    if (totalAttempts < 0) {
+      throw new IllegalArgumentException("totalAttempts must not be negative");
+    }
   }
 }

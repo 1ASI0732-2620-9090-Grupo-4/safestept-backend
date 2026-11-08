@@ -7,7 +7,8 @@ import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObj
 import com.safestep.platform.commerce.domain.repositories.OrderRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.OrderPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.OrderPersistenceRepository;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 

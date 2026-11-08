@@ -6,7 +6,8 @@ import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObj
 import com.safestep.platform.commerce.domain.repositories.RedeemedCouponRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.RedeemedCouponPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.RedeemedCouponPersistenceRepository;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 @Repository

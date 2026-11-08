@@ -1,7 +1,12 @@
 package com.safestep.platform.gamification.application.internal.eventhandlers;
 
-import com.safestep.platform.gamification.domain.model.aggregates.*;
-import com.safestep.platform.gamification.domain.repositories.*;
+import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
+import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress;
+import com.safestep.platform.gamification.domain.repositories.BadgeRepository;
+import com.safestep.platform.gamification.domain.repositories.CoinTransactionRepository;
+import com.safestep.platform.gamification.domain.repositories.MissionRepository;
+import com.safestep.platform.gamification.domain.repositories.PlayerAchievementRepository;
+import com.safestep.platform.gamification.domain.repositories.PlayerProgressRepository;
 import com.safestep.platform.simulation.interfaces.events.SimulationAttemptCompletedIntegrationEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -32,7 +37,9 @@ public class SimulationAttemptCompletedIntegrationEventHandler {
   @Transactional
   public void on(SimulationAttemptCompletedIntegrationEvent event) {
     String transactionId = "attempt-" + event.attemptId();
-    if (transactions.existsByExternalId(transactionId)) return;
+    if (transactions.existsByExternalId(transactionId)) {
+      return;
+    }
     var player =
         progress
             .findByUsername(event.username())
@@ -61,10 +68,11 @@ public class SimulationAttemptCompletedIntegrationEventHandler {
         .findFirst()
         .ifPresent(
             m -> achievements.advanceMission(event.username(), m.getExternalId(), m.getGoal()));
-    if (player.getCompletedSimulations() >= 1)
+    if (player.getCompletedSimulations() >= 1) {
       badges.findAll().stream()
           .filter(b -> b.getExternalId().contains("rcp") || b.getExternalId().contains("first"))
           .findFirst()
           .ifPresent(b -> achievements.unlockBadge(event.username(), b.getExternalId()));
+    }
   }
 }

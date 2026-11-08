@@ -1,6 +1,6 @@
 package com.safestep.platform.commerce.domain.model.valueobjects;
 
-import java.math.*;
+import java.math.BigDecimal;
 
 public record PaymentMethod(
     Long id,

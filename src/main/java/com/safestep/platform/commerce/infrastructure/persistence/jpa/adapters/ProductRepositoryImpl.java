@@ -4,7 +4,9 @@ import com.safestep.platform.commerce.domain.model.aggregates.Product;
 import com.safestep.platform.commerce.domain.repositories.ProductRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.ProductPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.ProductPersistenceRepository;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,10 +1,13 @@
 package com.safestep.platform.gamification.infrastructure.persistence.jpa.adapters;
 
 import com.safestep.platform.gamification.domain.repositories.PlayerAchievementRepository;
-import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.*;
-import com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories.*;
-import java.time.*;
-import java.util.*;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.UserBadgePersistenceEntity;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.UserMissionProgressPersistenceEntity;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories.UserBadgePersistenceRepository;
+import com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories.UserMissionProgressPersistenceRepository;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -42,7 +45,9 @@ public class PlayerAchievementRepositoryImpl implements PlayerAchievementReposit
   }
 
   public void unlockBadge(String u, String id) {
-    if (badges.existsByUsernameAndBadgeExternalId(u, id)) return;
+    if (badges.existsByUsernameAndBadgeExternalId(u, id)) {
+      return;
+    }
     var e = new UserBadgePersistenceEntity();
     e.setUsername(u);
     e.setBadgeExternalId(id);

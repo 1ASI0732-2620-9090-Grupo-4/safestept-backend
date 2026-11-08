@@ -1,7 +1,8 @@
 package com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories;
 
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.CartItemPersistenceEntity;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CartItemPersistenceRepository

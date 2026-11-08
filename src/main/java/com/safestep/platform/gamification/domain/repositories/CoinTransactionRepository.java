@@ -1,7 +1,7 @@
 package com.safestep.platform.gamification.domain.repositories;
 
 import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
-import java.util.*;
+import java.util.List;
 
 public interface CoinTransactionRepository {
   List<CoinTransaction> findByUsername(String username);

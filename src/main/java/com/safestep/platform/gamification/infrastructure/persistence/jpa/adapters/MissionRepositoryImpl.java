@@ -4,7 +4,8 @@ import com.safestep.platform.gamification.domain.model.aggregates.Mission;
 import com.safestep.platform.gamification.domain.repositories.MissionRepository;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.assemblers.GamificationPersistenceAssembler;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories.MissionPersistenceRepository;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 @Repository

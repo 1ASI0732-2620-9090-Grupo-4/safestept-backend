@@ -1,6 +1,6 @@
 package com.safestep.platform.commerce.domain.model.entities;
 
-import java.time.*;
+import java.time.Instant;
 
 public class CartItem {
   private Long id;
@@ -10,7 +10,9 @@ public class CartItem {
 
   public CartItem(
       Long id, String externalId, String username, String productId, int quantity, Instant at) {
-    if (quantity < 1) throw new IllegalArgumentException("Quantity must be at least one");
+    if (quantity < 1) {
+      throw new IllegalArgumentException("Quantity must be at least one");
+    }
     this.id = id;
     this.externalId = externalId;
     this.username = username;
@@ -20,7 +22,9 @@ public class CartItem {
   }
 
   public void changeQuantity(int v) {
-    if (v < 1) throw new IllegalArgumentException("Quantity must be at least one");
+    if (v < 1) {
+      throw new IllegalArgumentException("Quantity must be at least one");
+    }
     quantity = v;
   }
 

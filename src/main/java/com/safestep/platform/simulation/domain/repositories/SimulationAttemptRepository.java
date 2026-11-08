@@ -1,7 +1,7 @@
 package com.safestep.platform.simulation.domain.repositories;
 
 import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttempt;
-import java.util.*;
+import java.util.List;
 
 public interface SimulationAttemptRepository {
   SimulationAttempt save(SimulationAttempt attempt);

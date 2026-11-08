@@ -1,6 +1,7 @@
 package com.safestep.platform.simulation.application.queryservices;
 
-import com.safestep.platform.simulation.domain.model.aggregates.*;
+import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulation;
+import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttempt;
 import com.safestep.platform.simulation.domain.model.queries.GetAllSimulationsQuery;
 import com.safestep.platform.simulation.domain.model.queries.GetAttemptsByUsernameQuery;
 import com.safestep.platform.simulation.domain.model.queries.GetSimulationBySlugQuery;

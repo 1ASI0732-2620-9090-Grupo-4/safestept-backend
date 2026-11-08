@@ -1,9 +1,10 @@
 package com.safestep.platform.commerce.domain.model.aggregates;
 
-import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.*;
+import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.Money;
+import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.Stock;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
-import java.math.*;
-import java.util.*;
+import java.math.BigDecimal;
+import java.util.List;
 
 public class Product extends AbstractDomainAggregateRoot<Product> {
   private Long id;
@@ -41,7 +42,9 @@ public class Product extends AbstractDomainAggregateRoot<Product> {
   }
 
   public void reduceStock(int quantity) {
-    if (quantity < 1 || quantity > stock) throw new IllegalArgumentException("Insufficient stock");
+    if (quantity < 1 || quantity > stock) {
+      throw new IllegalArgumentException("Insufficient stock");
+    }
     stock -= quantity;
   }
 

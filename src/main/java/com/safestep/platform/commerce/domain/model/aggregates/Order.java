@@ -4,9 +4,11 @@ import com.safestep.platform.commerce.domain.model.entities.OrderItem;
 import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.OrderStatus;
 import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects.PaymentStatus;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
-import java.math.*;
-import java.time.*;
-import java.util.*;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
 
 public class Order extends AbstractDomainAggregateRoot<Order> {
   private Long id;
@@ -87,8 +89,9 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
       Instant paidAt,
       Integer appliedDiscountPercentage,
       String redeemedCouponExternalId) {
-    if (items == null || items.isEmpty())
+    if (items == null || items.isEmpty()) {
       throw new IllegalArgumentException("Order must contain items");
+    }
     this.id = id;
     this.externalId = externalId;
     this.username = username;
@@ -110,7 +113,9 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
 
   public BigDecimal finalTotal() {
     var total = total();
-    if (appliedDiscountPercentage == null || appliedDiscountPercentage <= 0) return total;
+    if (appliedDiscountPercentage == null || appliedDiscountPercentage <= 0) {
+      return total;
+    }
     var discount =
         total
             .multiply(BigDecimal.valueOf(appliedDiscountPercentage))
@@ -182,10 +187,12 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
   }
 
   public void startStripeCheckout(String sessionId) {
-    if (sessionId == null || sessionId.isBlank())
+    if (sessionId == null || sessionId.isBlank()) {
       throw new IllegalArgumentException("Stripe checkout session id is required");
-    if (!canStartStripeCheckout())
+    }
+    if (!canStartStripeCheckout()) {
       throw new IllegalStateException("Order cannot start a Stripe checkout session");
+    }
     paymentProvider = "STRIPE";
     paymentStatus = PaymentStatus.PENDING;
     stripeCheckoutSessionId = sessionId;

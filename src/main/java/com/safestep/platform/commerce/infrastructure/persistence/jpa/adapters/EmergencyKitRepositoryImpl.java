@@ -4,7 +4,7 @@ import com.safestep.platform.commerce.domain.model.valueobjects.EmergencyKit;
 import com.safestep.platform.commerce.domain.repositories.EmergencyKitRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.EmergencyKitPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.EmergencyKitPersistenceRepository;
-import java.util.*;
+import java.util.List;
 import org.springframework.stereotype.Repository;
 
 @Repository

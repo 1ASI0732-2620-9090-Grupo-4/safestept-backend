@@ -4,7 +4,7 @@ import com.safestep.platform.analytics.domain.model.aggregates.Certificate;
 import com.safestep.platform.analytics.domain.repositories.CertificateRepository;
 import com.safestep.platform.analytics.infrastructure.persistence.jpa.entities.CertificatePersistenceEntity;
 import com.safestep.platform.analytics.infrastructure.persistence.jpa.repositories.CertificatePersistenceRepository;
-import java.util.*;
+import java.util.List;
 import org.springframework.stereotype.Repository;
 
 @Repository

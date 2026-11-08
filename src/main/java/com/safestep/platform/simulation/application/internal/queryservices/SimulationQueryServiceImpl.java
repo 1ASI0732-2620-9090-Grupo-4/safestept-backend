@@ -1,11 +1,13 @@
 package com.safestep.platform.simulation.application.internal.queryservices;
 
 import com.safestep.platform.simulation.application.queryservices.SimulationQueryService;
-import com.safestep.platform.simulation.domain.model.aggregates.*;
+import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulation;
+import com.safestep.platform.simulation.domain.model.aggregates.SimulationAttempt;
 import com.safestep.platform.simulation.domain.model.queries.GetAllSimulationsQuery;
 import com.safestep.platform.simulation.domain.model.queries.GetAttemptsByUsernameQuery;
 import com.safestep.platform.simulation.domain.model.queries.GetSimulationBySlugQuery;
-import com.safestep.platform.simulation.domain.repositories.*;
+import com.safestep.platform.simulation.domain.repositories.MedicalSimulationRepository;
+import com.safestep.platform.simulation.domain.repositories.SimulationAttemptRepository;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;

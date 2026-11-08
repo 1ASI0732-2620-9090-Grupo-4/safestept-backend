@@ -1,6 +1,6 @@
 package com.safestep.platform.gamification.domain.repositories;
 
-import java.util.*;
+import java.util.Set;
 
 public interface PlayerAchievementRepository {
   void advanceMission(String username, String missionId, int goal);

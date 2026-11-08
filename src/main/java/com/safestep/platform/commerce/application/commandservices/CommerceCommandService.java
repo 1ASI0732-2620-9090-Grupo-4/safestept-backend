@@ -20,7 +20,8 @@ import com.safestep.platform.commerce.domain.model.commands.UpdateCouponCommand;
 import com.safestep.platform.commerce.domain.model.commands.UpdateProductCommand;
 import com.safestep.platform.commerce.domain.model.entities.CartItem;
 import com.safestep.platform.commerce.domain.model.valueobjects.StripeCheckoutSession;
-import com.safestep.platform.shared.application.result.*;
+import com.safestep.platform.shared.application.result.ApplicationError;
+import com.safestep.platform.shared.application.result.Result;
 
 public interface CommerceCommandService {
   Result<CartItem, ApplicationError> handle(AddCartItemCommand command);
