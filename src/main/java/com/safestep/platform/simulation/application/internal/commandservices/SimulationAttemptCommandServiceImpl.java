@@ -11,12 +11,16 @@ import com.safestep.platform.simulation.domain.repositories.MedicalSimulationRep
 import com.safestep.platform.simulation.domain.repositories.SimulationAttemptRepository;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link SimulationAttemptCommandService}. */
 @Service
 public class SimulationAttemptCommandServiceImpl implements SimulationAttemptCommandService {
 
   private final MedicalSimulationRepository simulationRepository;
   private final SimulationAttemptRepository attemptRepository;
 
+  /**
+   * Creates the {@code SimulationAttemptCommandServiceImpl} with the collaborators it depends on.
+   */
   public SimulationAttemptCommandServiceImpl(
       MedicalSimulationRepository simulationRepository,
       SimulationAttemptRepository attemptRepository) {

@@ -7,6 +7,7 @@ import com.safestep.platform.analytics.domain.model.valueobjects.SkillProgress;
 import com.safestep.platform.analytics.domain.model.valueobjects.WeeklyActivity;
 import java.util.List;
 
+/** Aggregate root that models the analytics summary of the analytics bounded context. */
 public class AnalyticsSummary
     extends com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot<
         AnalyticsSummary> {
@@ -16,8 +17,10 @@ public class AnalyticsSummary
   private List<WeeklyActivity> weeklyActivity;
   private List<PerformanceByDifficulty> performanceByDifficulty;
 
+  /** Creates an empty {@code AnalyticsSummary} for use by the persistence framework. */
   public AnalyticsSummary() {}
 
+  /** Creates a new {@code AnalyticsSummary} with the given values. */
   public AnalyticsSummary(
       List<Metric> summary,
       List<SkillProgress> skillProgress,

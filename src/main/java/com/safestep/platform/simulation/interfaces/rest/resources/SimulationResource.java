@@ -2,6 +2,7 @@ package com.safestep.platform.simulation.interfaces.rest.resources;
 
 import java.util.List;
 
+/** REST resource for simulation. */
 public record SimulationResource(
     String id,
     String title,

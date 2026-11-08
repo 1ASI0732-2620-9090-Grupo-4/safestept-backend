@@ -11,10 +11,12 @@ import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValu
 import com.safestep.platform.simulation.domain.repositories.MedicalSimulationRepository;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link SimulationCommandService}. */
 @Service
 public class SimulationCommandServiceImpl implements SimulationCommandService {
   private final MedicalSimulationRepository simulations;
 
+  /** Creates the {@code SimulationCommandServiceImpl} with the collaborators it depends on. */
   public SimulationCommandServiceImpl(MedicalSimulationRepository simulations) {
     this.simulations = simulations;
   }

@@ -5,14 +5,17 @@ import com.safestep.platform.simulation.interfaces.acl.SimulationContextFacade;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
+/** Anti-corruption layer implementation {@link SimulationContextFacade}. */
 @Service
 public class SimulationContextFacadeImpl implements SimulationContextFacade {
   private final SimulationAttemptRepository attempts;
 
+  /** Creates the {@code SimulationContextFacadeImpl} with the collaborators it depends on. */
   public SimulationContextFacadeImpl(SimulationAttemptRepository r) {
     attempts = r;
   }
 
+  /** Returns the simulation attempts of the given user as snapshots. */
   public List<AttemptSnapshot> attemptsByUsername(String u) {
     return attempts.findByUsername(u).stream()
         .map(

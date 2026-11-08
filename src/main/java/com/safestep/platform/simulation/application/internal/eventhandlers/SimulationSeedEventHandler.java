@@ -20,12 +20,14 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
+/** Event handler of the medical simulation bounded context: simulation seed event. */
 @Service
 public class SimulationSeedEventHandler {
   private final MedicalSimulationRepository simulations;
   private final SimulationAttemptRepository attempts;
   private final ObjectMapper mapper;
 
+  /** Creates the {@code SimulationSeedEventHandler} with the collaborators it depends on. */
   public SimulationSeedEventHandler(
       MedicalSimulationRepository s, SimulationAttemptRepository a, ObjectMapper m) {
     simulations = s;
@@ -33,6 +35,7 @@ public class SimulationSeedEventHandler {
     mapper = m;
   }
 
+  /** Handles the application ready event. */
   @EventListener
   public void on(ApplicationReadyEvent ignored) {
     try (var in = new ClassPathResource("safestep-seed.json").getInputStream()) {

@@ -7,6 +7,7 @@ import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValu
 import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValueObjects.SimulationSlug;
 import java.util.List;
 
+/** Aggregate root that models the medical simulation of the medical simulation bounded context. */
 public class MedicalSimulation extends AbstractDomainAggregateRoot<MedicalSimulation> {
   private Long id;
   private final SimulationSlug slug;
@@ -23,6 +24,7 @@ public class MedicalSimulation extends AbstractDomainAggregateRoot<MedicalSimula
   private final List<SimulationStep> steps;
   private final List<ProductSuggestion> productSuggestions;
 
+  /** Creates a new {@code MedicalSimulation} with the given values. */
   public MedicalSimulation(
       Long id,
       String slug,
@@ -115,5 +117,6 @@ public class MedicalSimulation extends AbstractDomainAggregateRoot<MedicalSimula
     return productSuggestions;
   }
 
+  /** Immutable product suggestion of the medical simulation bounded context. */
   public record ProductSuggestion(String productId, String reason) {}
 }

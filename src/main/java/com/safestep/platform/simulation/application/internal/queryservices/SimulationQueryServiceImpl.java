@@ -12,12 +12,14 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link SimulationQueryService}. */
 @Service
 public class SimulationQueryServiceImpl implements SimulationQueryService {
 
   private final MedicalSimulationRepository simulationRepository;
   private final SimulationAttemptRepository attemptRepository;
 
+  /** Creates the {@code SimulationQueryServiceImpl} with the collaborators it depends on. */
   public SimulationQueryServiceImpl(
       MedicalSimulationRepository simulationRepository,
       SimulationAttemptRepository attemptRepository) {

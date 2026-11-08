@@ -9,17 +9,20 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+/** JPA adapter that implements {@link SimulationAttemptRepository} on top of Spring Data. */
 @Repository
 public class SimulationAttemptRepositoryImpl implements SimulationAttemptRepository {
   private final SimulationAttemptPersistenceRepository repository;
   private final ApplicationEventPublisher publisher;
 
+  /** Creates the {@code SimulationAttemptRepositoryImpl} with the collaborators it depends on. */
   public SimulationAttemptRepositoryImpl(
       SimulationAttemptPersistenceRepository repository, ApplicationEventPublisher publisher) {
     this.repository = repository;
     this.publisher = publisher;
   }
 
+  /** Saves the given simulation attempt. */
   @Transactional
   public SimulationAttempt save(SimulationAttempt value) {
     var saved =
@@ -30,6 +33,7 @@ public class SimulationAttemptRepositoryImpl implements SimulationAttemptReposit
     return saved;
   }
 
+  /** Finds the simulation attempts by username. */
   @Transactional(readOnly = true)
   public List<SimulationAttempt> findByUsername(String username) {
     return repository.findByUsernameOrderByStartedAtDesc(username).stream()
@@ -37,6 +41,7 @@ public class SimulationAttemptRepositoryImpl implements SimulationAttemptReposit
         .toList();
   }
 
+  /** Checks whether a simulation attempt exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }

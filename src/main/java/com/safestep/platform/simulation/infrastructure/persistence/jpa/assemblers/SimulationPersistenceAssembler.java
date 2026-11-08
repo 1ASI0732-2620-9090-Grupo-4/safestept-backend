@@ -11,9 +11,11 @@ import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValu
 import com.safestep.platform.simulation.infrastructure.persistence.jpa.entities.MedicalSimulationPersistenceEntity;
 import com.safestep.platform.simulation.infrastructure.persistence.jpa.entities.SimulationAttemptPersistenceEntity;
 
+/** Assembler that maps simulation domain objects to and from their persistence entities. */
 public final class SimulationPersistenceAssembler {
   private SimulationPersistenceAssembler() {}
 
+  /** Converts the given medical simulation persistence entity into a medical simulation. */
   public static MedicalSimulation toDomain(MedicalSimulationPersistenceEntity e) {
     return new MedicalSimulation(
         e.getId(),
@@ -48,6 +50,7 @@ public final class SimulationPersistenceAssembler {
             .toList());
   }
 
+  /** Converts the given simulation attempt persistence entity into a simulation attempt. */
   public static SimulationAttempt toDomain(SimulationAttemptPersistenceEntity e) {
     return new SimulationAttempt(
         e.getId(),
@@ -67,6 +70,7 @@ public final class SimulationPersistenceAssembler {
             .toList());
   }
 
+  /** Converts the given medical simulation into a medical simulation persistence entity. */
   public static MedicalSimulationPersistenceEntity toPersistence(MedicalSimulation d) {
     var e = new MedicalSimulationPersistenceEntity();
     e.setId(d.getId());
@@ -121,6 +125,7 @@ public final class SimulationPersistenceAssembler {
     return e;
   }
 
+  /** Converts the given simulation attempt into a simulation attempt persistence entity. */
   public static SimulationAttemptPersistenceEntity toPersistence(SimulationAttempt d) {
     var e = new SimulationAttemptPersistenceEntity();
     e.setId(d.getId());

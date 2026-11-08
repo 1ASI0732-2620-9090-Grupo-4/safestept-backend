@@ -7,10 +7,12 @@ import com.safestep.platform.analytics.infrastructure.persistence.jpa.repositori
 import java.util.List;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link CertificateRepository} on top of Spring Data. */
 @Repository
 public class CertificateRepositoryImpl implements CertificateRepository {
   private final CertificatePersistenceRepository repository;
 
+  /** Creates the {@code CertificateRepositoryImpl} with the collaborators it depends on. */
   public CertificateRepositoryImpl(CertificatePersistenceRepository repository) {
     this.repository = repository;
   }
@@ -28,10 +30,12 @@ public class CertificateRepositoryImpl implements CertificateRepository {
         e.getDownloadablePdfUrl());
   }
 
+  /** Finds the certificates by username. */
   public List<Certificate> findByUsername(String u) {
     return repository.findByUsernameOrderByIssuedAtDesc(u).stream().map(this::domain).toList();
   }
 
+  /** Saves the given certificate. */
   public Certificate save(Certificate d) {
     var e = new CertificatePersistenceEntity();
     e.setId(d.getId());
@@ -46,6 +50,7 @@ public class CertificateRepositoryImpl implements CertificateRepository {
     return domain(repository.save(e));
   }
 
+  /** Checks whether a certificate exists for the given verification code. */
   public boolean existsByVerificationCode(String c) {
     return repository.existsByVerificationCode(c);
   }

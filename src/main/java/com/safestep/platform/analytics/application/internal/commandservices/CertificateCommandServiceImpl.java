@@ -8,10 +8,12 @@ import com.safestep.platform.shared.application.result.Result;
 import java.time.Instant;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link CertificateCommandService}. */
 @Service
 public class CertificateCommandServiceImpl implements CertificateCommandService {
   private final CertificateRepository repository;
 
+  /** Creates the {@code CertificateCommandServiceImpl} with the collaborators it depends on. */
   public CertificateCommandServiceImpl(CertificateRepository r) {
     repository = r;
   }

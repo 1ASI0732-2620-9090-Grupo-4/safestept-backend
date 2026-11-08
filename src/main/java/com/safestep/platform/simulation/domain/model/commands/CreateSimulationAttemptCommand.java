@@ -4,6 +4,7 @@ import com.safestep.platform.simulation.domain.model.entities.AttemptError;
 import java.time.Instant;
 import java.util.List;
 
+/** Command to create simulation attempt. */
 public record CreateSimulationAttemptCommand(
     String simulationSlug,
     String username,

@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** REST controller that exposes the analytics endpoints. */
 @RestController
 @RequestMapping(value = "/api/v1/analytics", produces = MediaType.APPLICATION_JSON_VALUE)
 @Tag(name = "Analytics", description = "SafeStep statistics, progress and certificate endpoints")
@@ -28,6 +29,7 @@ public class AnalyticsController {
   private final AnalyticsQueryService analyticsQueryService;
   private final CurrentUserService currentUserService;
 
+  /** Creates the {@code AnalyticsController} with the collaborators it depends on. */
   public AnalyticsController(
       AnalyticsQueryService analyticsQueryService, CurrentUserService currentUserService) {
     this.analyticsQueryService = analyticsQueryService;

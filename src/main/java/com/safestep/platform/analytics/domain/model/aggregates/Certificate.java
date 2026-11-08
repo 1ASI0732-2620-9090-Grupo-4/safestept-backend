@@ -3,6 +3,7 @@ package com.safestep.platform.analytics.domain.model.aggregates;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import java.time.Instant;
 
+/** Aggregate root that models the certificate of the analytics bounded context. */
 public class Certificate extends AbstractDomainAggregateRoot<Certificate> {
   private Long id;
   private String username;
@@ -14,8 +15,10 @@ public class Certificate extends AbstractDomainAggregateRoot<Certificate> {
   private String qrCodeUrl;
   private String downloadablePdfUrl;
 
+  /** Creates an empty {@code Certificate} for use by the persistence framework. */
   public Certificate() {}
 
+  /** Creates a new {@code Certificate} with the given values. */
   public Certificate(
       Long id,
       String username,

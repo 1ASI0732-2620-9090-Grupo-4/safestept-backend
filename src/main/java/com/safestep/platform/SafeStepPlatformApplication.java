@@ -13,6 +13,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 @SpringBootApplication
 public class SafeStepPlatformApplication {
 
+  /** Starts the SafeStep platform. */
   public static void main(String[] args) {
     SpringApplication.run(SafeStepPlatformApplication.class, args);
   }

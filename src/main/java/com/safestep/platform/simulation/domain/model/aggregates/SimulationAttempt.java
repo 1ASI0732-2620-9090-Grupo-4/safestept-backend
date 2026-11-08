@@ -9,6 +9,7 @@ import com.safestep.platform.simulation.domain.model.valueobjects.SimulationValu
 import java.time.Instant;
 import java.util.List;
 
+/** Aggregate root that models the simulation attempt of the medical simulation bounded context. */
 public class SimulationAttempt extends AbstractDomainAggregateRoot<SimulationAttempt> {
   private Long id;
   private final String externalId;
@@ -24,6 +25,7 @@ public class SimulationAttempt extends AbstractDomainAggregateRoot<SimulationAtt
   private AttemptStatus status;
   private List<AttemptError> errors;
 
+  /** Creates a new {@code SimulationAttempt} with the given values. */
   public SimulationAttempt(
       Long id,
       String externalId,
@@ -53,6 +55,7 @@ public class SimulationAttempt extends AbstractDomainAggregateRoot<SimulationAtt
     this.errors = errors == null ? List.of() : List.copyOf(errors);
   }
 
+  /** Marks the completed. */
   public void markCompleted(MedicalSimulation simulation) {
     status = AttemptStatus.COMPLETED;
     if (completedAt == null) {

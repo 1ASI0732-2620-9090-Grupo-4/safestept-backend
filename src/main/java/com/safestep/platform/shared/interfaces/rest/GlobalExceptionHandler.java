@@ -93,6 +93,7 @@ public class GlobalExceptionHandler {
     return ErrorResponseAssembler.toErrorResponseFromApplicationError(applicationError);
   }
 
+  /** Translates the handled exception into an error response. */
   @ExceptionHandler(AccessDeniedException.class)
   public ResponseEntity<?> handleAccessDeniedException(AccessDeniedException ex) {
     var applicationError =

@@ -6,14 +6,20 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 
+/** Event handler of the medical simulation bounded context: simulation attempt completed event. */
 @Component
 public class SimulationAttemptCompletedEventHandler {
   private final ApplicationEventPublisher eventPublisher;
 
+  /**
+   * Creates the {@code SimulationAttemptCompletedEventHandler} with the collaborators it depends
+   * on.
+   */
   public SimulationAttemptCompletedEventHandler(ApplicationEventPublisher eventPublisher) {
     this.eventPublisher = eventPublisher;
   }
 
+  /** Handles the simulation attempt completed event. */
   @EventListener
   public void on(SimulationAttemptCompletedEvent event) {
     eventPublisher.publishEvent(

@@ -1,6 +1,8 @@
 package com.safestep.platform.analytics.domain.model.valueobjects;
 
+/** Value object that represents the performance by difficulty. */
 public record PerformanceByDifficulty(String difficulty, int completed, int accuracy) {
+  /** Validates the invariants of the performance by difficulty. */
   public PerformanceByDifficulty {
     if (difficulty == null || difficulty.isBlank()) {
       throw new IllegalArgumentException("difficulty must not be null or blank");

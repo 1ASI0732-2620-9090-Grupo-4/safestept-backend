@@ -15,9 +15,11 @@ import com.safestep.platform.simulation.interfaces.rest.resources.SimulationAtte
 import com.safestep.platform.simulation.interfaces.rest.resources.SimulationResource;
 import com.safestep.platform.simulation.interfaces.rest.resources.StepResource;
 
+/** Assembler that converts medical simulation domain objects to REST resources and back. */
 public final class SimulationResourceAssembler {
   private SimulationResourceAssembler() {}
 
+  /** Converts the given medical simulation into a simulation resource. */
   public static SimulationResource toResource(MedicalSimulation s) {
     return new SimulationResource(
         s.getSlug(),
@@ -48,6 +50,7 @@ public final class SimulationResourceAssembler {
         s.getReward().coins());
   }
 
+  /** Converts the given simulation attempt into a simulation attempt resource. */
   public static SimulationAttemptResource toResource(SimulationAttempt a) {
     return new SimulationAttemptResource(
         a.getExternalId(),
@@ -66,6 +69,7 @@ public final class SimulationResourceAssembler {
         a.getSimulationSlug());
   }
 
+  /** Converts the given string into a create simulation attempt command. */
   public static CreateSimulationAttemptCommand toCommand(
       String slug, String username, CreateAttemptResource r) {
     return new CreateSimulationAttemptCommand(
@@ -85,6 +89,7 @@ public final class SimulationResourceAssembler {
                 .toList());
   }
 
+  /** Converts the given simulation resource into a medical simulation. */
   public static MedicalSimulation toSimulation(SimulationResource r) {
     return new MedicalSimulation(
         null,

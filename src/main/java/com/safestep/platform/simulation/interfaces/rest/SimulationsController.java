@@ -39,6 +39,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** REST controller that exposes the simulations endpoints. */
 @RestController
 @RequestMapping(value = "/api/v1/simulations", produces = MediaType.APPLICATION_JSON_VALUE)
 @Tag(name = "Medical Simulations", description = "Medical simulation catalog and attempt endpoints")
@@ -49,6 +50,7 @@ public class SimulationsController {
   private final SimulationAttemptCommandService simulationAttemptCommandService;
   private final CurrentUserService currentUserService;
 
+  /** Creates the {@code SimulationsController} with the collaborators it depends on. */
   public SimulationsController(
       SimulationQueryService simulationQueryService,
       SimulationCommandService simulationCommandService,
@@ -69,6 +71,7 @@ public class SimulationsController {
             .toList());
   }
 
+  /** Get medical simulation by identifier. */
   @GetMapping("/{simulationId}")
   @Operation(summary = "Get medical simulation by identifier")
   @ApiResponse(
@@ -87,6 +90,7 @@ public class SimulationsController {
         .orElseGet(() -> ResponseEntity.notFound().build());
   }
 
+  /** Create medical simulation. */
   @PostMapping
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Create medical simulation")
@@ -105,6 +109,7 @@ public class SimulationsController {
         result, SimulationResourceAssembler::toResource, HttpStatus.CREATED);
   }
 
+  /** Update medical simulation. */
   @PutMapping("/{simulationId}")
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Update medical simulation")
@@ -125,6 +130,7 @@ public class SimulationsController {
         result, SimulationResourceAssembler::toResource, HttpStatus.OK);
   }
 
+  /** Delete medical simulation. */
   @DeleteMapping({"/{simulationId}", "/"})
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete medical simulation")
@@ -135,6 +141,7 @@ public class SimulationsController {
             new DeleteSimulationCommand(simulationId == null ? "" : simulationId)));
   }
 
+  /** Create a medical simulation attempt. */
   @PostMapping("/{simulationId}/attempts")
   @Operation(summary = "Create a medical simulation attempt")
   @ApiResponse(

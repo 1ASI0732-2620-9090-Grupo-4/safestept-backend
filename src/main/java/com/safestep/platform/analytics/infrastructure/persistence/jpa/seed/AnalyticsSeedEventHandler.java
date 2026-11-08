@@ -9,16 +9,19 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
+/** Seeds the analytics reference data when the application starts. */
 @Component
 public class AnalyticsSeedEventHandler {
   private final ObjectMapper mapper;
   private final CertificateRepository repository;
 
+  /** Creates the {@code AnalyticsSeedEventHandler} with the collaborators it depends on. */
   public AnalyticsSeedEventHandler(ObjectMapper m, CertificateRepository r) {
     mapper = m;
     repository = r;
   }
 
+  /** Handles the application ready event. */
   @EventListener(ApplicationReadyEvent.class)
   public void seed() throws Exception {
     try (var in = new ClassPathResource("safestep-seed.json").getInputStream()) {

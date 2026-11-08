@@ -18,13 +18,13 @@ public record ApplicationError(String code, String message, String details) {
     this(code, message, null);
   }
 
-  /** Validation error: input data is invalid or violates constraints */
+  /** Validation error: input data is invalid or violates constraints. */
   public static ApplicationError validationError(String fieldOrConcept, String reason) {
     return new ApplicationError(
         "VALIDATION_ERROR", "Validation failed: %s".formatted(fieldOrConcept), reason);
   }
 
-  /** Not found error: the requested resource does not exist */
+  /** Not found error: the requested resource does not exist. */
   public static ApplicationError notFound(String resourceType, String identifier) {
     return new ApplicationError(
         "%s_NOT_FOUND".formatted(resourceType.toUpperCase()),
@@ -32,13 +32,13 @@ public record ApplicationError(String code, String message, String details) {
         null);
   }
 
-  /** Business rule violation error: operation violates domain constraints */
+  /** Business rule violation error: operation violates domain constraints. */
   public static ApplicationError businessRuleViolation(String rule, String reason) {
     return new ApplicationError(
         "BUSINESS_RULE_VIOLATION", "Business rule violation: %s".formatted(rule), reason);
   }
 
-  /** Conflict error: operation cannot be completed due to conflicting state */
+  /** Conflict error: operation cannot be completed due to conflicting state. */
   public static ApplicationError conflict(String resource, String reason) {
     return new ApplicationError(
         "%s_CONFLICT".formatted(resource.toUpperCase()),
@@ -46,12 +46,12 @@ public record ApplicationError(String code, String message, String details) {
         reason);
   }
 
-  /** Forbidden error: authenticated user does not have enough permissions */
+  /** Forbidden error: authenticated user does not have enough permissions. */
   public static ApplicationError forbidden(String resource, String reason) {
     return new ApplicationError("FORBIDDEN", "Forbidden access to %s".formatted(resource), reason);
   }
 
-  /** Unexpected error: something went wrong that shouldn't have */
+  /** Unexpected error: something went wrong that shouldn't have. */
   public static ApplicationError unexpected(String context, String reason) {
     return new ApplicationError(
         "UNEXPECTED_ERROR", "Unexpected error in %s".formatted(context), reason);

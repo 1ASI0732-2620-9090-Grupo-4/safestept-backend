@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.Instant;
 import java.util.List;
 
+/** REST resource for create attempt. */
 public record CreateAttemptResource(
     @NotBlank(message = "{validation.not-blank}") String mode,
     @NotNull(message = "{validation.not-null}") Instant startedAt,

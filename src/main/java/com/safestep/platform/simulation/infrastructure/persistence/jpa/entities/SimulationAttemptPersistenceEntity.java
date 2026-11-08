@@ -12,6 +12,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+/** JPA entity that stores the simulation attempt data. */
 @Entity
 @Table(name = "simulation_attempts")
 public class SimulationAttemptPersistenceEntity extends AuditableAbstractPersistenceEntity {
@@ -133,6 +134,7 @@ public class SimulationAttemptPersistenceEntity extends AuditableAbstractPersist
     errors = v;
   }
 
+  /** JPA embeddable that stores the attempt error data. */
   @Embeddable
   public static class AttemptErrorEmbeddable {
     private int stepNumber;

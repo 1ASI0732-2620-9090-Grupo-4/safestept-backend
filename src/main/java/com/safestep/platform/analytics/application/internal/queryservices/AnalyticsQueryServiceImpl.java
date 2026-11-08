@@ -25,12 +25,14 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link AnalyticsQueryService}. */
 @Service
 public class AnalyticsQueryServiceImpl implements AnalyticsQueryService {
   private final SimulationContextFacade simulations;
   private final GamificationContextFacade gamification;
   private final CertificateRepository certificates;
 
+  /** Creates the {@code AnalyticsQueryServiceImpl} with the collaborators it depends on. */
   public AnalyticsQueryServiceImpl(
       SimulationContextFacade s, GamificationContextFacade g, CertificateRepository c) {
     simulations = s;

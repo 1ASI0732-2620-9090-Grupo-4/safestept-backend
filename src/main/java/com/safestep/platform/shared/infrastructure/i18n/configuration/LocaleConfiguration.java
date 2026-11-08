@@ -11,6 +11,7 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
 @Configuration
 public class LocaleConfiguration {
 
+  /** Creates the locale resolver bean. */
   @Bean
   public LocaleResolver localeResolver() {
     var resolver = new AcceptHeaderLocaleResolver();

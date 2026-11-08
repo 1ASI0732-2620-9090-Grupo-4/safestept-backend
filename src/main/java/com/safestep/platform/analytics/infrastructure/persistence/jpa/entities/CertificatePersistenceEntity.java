@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.time.Instant;
 
+/** JPA entity that stores the certificate data. */
 @Entity
 @Table(name = "certificates")
 public class CertificatePersistenceEntity extends AuditableAbstractPersistenceEntity {

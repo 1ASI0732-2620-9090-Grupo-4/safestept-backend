@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
 
+/** JPA entity that stores the medical simulation data. */
 @Entity
 @Table(name = "medical_simulations")
 public class MedicalSimulationPersistenceEntity extends AuditableAbstractPersistenceEntity {
@@ -174,6 +175,7 @@ public class MedicalSimulationPersistenceEntity extends AuditableAbstractPersist
     productSuggestions = v;
   }
 
+  /** JPA embeddable that stores the step data. */
   @Embeddable
   public static class StepEmbeddable {
     private String externalId;
@@ -208,6 +210,7 @@ public class MedicalSimulationPersistenceEntity extends AuditableAbstractPersist
     }
   }
 
+  /** JPA embeddable that stores the option data. */
   @Embeddable
   public static class OptionEmbeddable {
     private String stepExternalId;
@@ -252,6 +255,7 @@ public class MedicalSimulationPersistenceEntity extends AuditableAbstractPersist
     }
   }
 
+  /** JPA embeddable that stores the product suggestion data. */
   @Embeddable
   public static class ProductSuggestionEmbeddable {
     private String productId;

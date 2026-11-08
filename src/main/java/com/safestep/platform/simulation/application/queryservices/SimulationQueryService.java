@@ -8,10 +8,14 @@ import com.safestep.platform.simulation.domain.model.queries.GetSimulationBySlug
 import java.util.List;
 import java.util.Optional;
 
+/** Query service of the medical simulation bounded context for simulation data. */
 public interface SimulationQueryService {
+  /** Handles the get all simulations query. */
   List<MedicalSimulation> handle(GetAllSimulationsQuery query);
 
+  /** Handles the get simulation by slug query. */
   Optional<MedicalSimulation> handle(GetSimulationBySlugQuery query);
 
+  /** Handles the get attempts by username query. */
   List<SimulationAttempt> handle(GetAttemptsByUsernameQuery query);
 }
