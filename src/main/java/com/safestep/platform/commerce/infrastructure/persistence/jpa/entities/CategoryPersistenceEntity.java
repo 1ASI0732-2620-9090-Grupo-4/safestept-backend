@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+/** JPA entity that stores the category data. */
 @Entity
 @Table(name = "categories")
 public class CategoryPersistenceEntity extends AuditableAbstractPersistenceEntity {

@@ -7,14 +7,17 @@ import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositorie
 import java.util.List;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link ShippingAddressRepository} on top of Spring Data. */
 @Repository
 public class ShippingAddressRepositoryImpl implements ShippingAddressRepository {
   private final ShippingAddressPersistenceRepository repository;
 
+  /** Creates the {@code ShippingAddressRepositoryImpl} with the collaborators it depends on. */
   public ShippingAddressRepositoryImpl(ShippingAddressPersistenceRepository repository) {
     this.repository = repository;
   }
 
+  /** Finds the shipping addresses by username. */
   public List<ShippingAddress> findByUsername(String u) {
     return repository.findByUsername(u).stream()
         .map(
@@ -38,6 +41,7 @@ public class ShippingAddressRepositoryImpl implements ShippingAddressRepository 
         .toList();
   }
 
+  /** Saves the given shipping address. */
   public void save(ShippingAddress v) {
     var e = new ShippingAddressPersistenceEntity();
     e.setExternalId(v.getExternalId());
@@ -57,6 +61,7 @@ public class ShippingAddressRepositoryImpl implements ShippingAddressRepository 
     repository.save(e);
   }
 
+  /** Checks whether a shipping address exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }

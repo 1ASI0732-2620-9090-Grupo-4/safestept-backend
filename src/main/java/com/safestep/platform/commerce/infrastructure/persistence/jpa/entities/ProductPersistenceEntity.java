@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+/** JPA entity that stores the product data. */
 @Entity
 @Table(name = "products")
 public class ProductPersistenceEntity extends AuditableAbstractPersistenceEntity {

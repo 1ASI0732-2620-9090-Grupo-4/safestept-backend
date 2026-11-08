@@ -1,5 +1,6 @@
 package com.safestep.platform.gamification.interfaces.rest.resources;
 
+/** REST resource for mission. */
 public record MissionResource(
     String id,
     String title,

@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
+/** JPA entity that stores the user mission progress data. */
 @Entity
 @Table(
     name = "user_mission_progress",

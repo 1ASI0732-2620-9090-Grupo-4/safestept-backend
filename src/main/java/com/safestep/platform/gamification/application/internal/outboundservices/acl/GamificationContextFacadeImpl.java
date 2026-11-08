@@ -9,16 +9,19 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Anti-corruption layer implementation {@link GamificationContextFacade}. */
 @Service
 public class GamificationContextFacadeImpl implements GamificationContextFacade {
   private final PlayerProgressRepository repository;
   private final CoinSpendRepository coinSpends;
 
+  /** Creates the {@code GamificationContextFacadeImpl} with the collaborators it depends on. */
   public GamificationContextFacadeImpl(PlayerProgressRepository r, CoinSpendRepository coinSpends) {
     repository = r;
     this.coinSpends = coinSpends;
   }
 
+  /** Returns the gamification progress snapshot of the given user. */
   public ProgressSnapshot progressByUsername(String u) {
     return repository
         .findByUsername(u)
@@ -33,6 +36,7 @@ public class GamificationContextFacadeImpl implements GamificationContextFacade 
         .orElse(new ProgressSnapshot(1, 0, 0, 0, 0));
   }
 
+  /** Spends the coins. */
   @Transactional
   public boolean spendCoins(String username, int amount, String couponId, String couponTitle) {
     var progress = repository.findByUsername(username);

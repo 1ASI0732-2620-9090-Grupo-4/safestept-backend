@@ -7,15 +7,20 @@ import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositorie
 import java.util.List;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link ProductRecommendationRepository} on top of Spring Data. */
 @Repository
 public class ProductRecommendationRepositoryImpl implements ProductRecommendationRepository {
   private final ProductRecommendationPersistenceRepository repository;
 
+  /**
+   * Creates the {@code ProductRecommendationRepositoryImpl} with the collaborators it depends on.
+   */
   public ProductRecommendationRepositoryImpl(
       ProductRecommendationPersistenceRepository repository) {
     this.repository = repository;
   }
 
+  /** Finds the product recommendations by username. */
   public List<ProductRecommendation> findByUsername(String u) {
     return repository.findByUsername(u).stream()
         .map(
@@ -32,6 +37,7 @@ public class ProductRecommendationRepositoryImpl implements ProductRecommendatio
         .toList();
   }
 
+  /** Finds all product recommendations. */
   public List<ProductRecommendation> findAll() {
     return repository.findAll().stream()
         .map(
@@ -48,6 +54,7 @@ public class ProductRecommendationRepositoryImpl implements ProductRecommendatio
         .toList();
   }
 
+  /** Saves the given product recommendation. */
   public void save(ProductRecommendation v) {
     var e = new ProductRecommendationPersistenceEntity();
     e.setExternalId(v.externalId());
@@ -60,6 +67,7 @@ public class ProductRecommendationRepositoryImpl implements ProductRecommendatio
     repository.save(e);
   }
 
+  /** Checks whether a product recommendation exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }

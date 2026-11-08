@@ -2,6 +2,7 @@ package com.safestep.platform.commerce.domain.model.entities;
 
 import java.time.Instant;
 
+/** Domain entity that models the cart item of the commerce bounded context. */
 public class CartItem {
   private Long id;
   private final String externalId;
@@ -10,6 +11,7 @@ public class CartItem {
   private int quantity;
   private final Instant addedAt;
 
+  /** Creates a new {@code CartItem} with the given values. */
   public CartItem(
       Long id, String externalId, String username, String productId, int quantity, Instant at) {
     if (quantity < 1) {
@@ -23,6 +25,7 @@ public class CartItem {
     addedAt = at;
   }
 
+  /** Changes the quantity. */
   public void changeQuantity(int v) {
     if (v < 1) {
       throw new IllegalArgumentException("Quantity must be at least one");

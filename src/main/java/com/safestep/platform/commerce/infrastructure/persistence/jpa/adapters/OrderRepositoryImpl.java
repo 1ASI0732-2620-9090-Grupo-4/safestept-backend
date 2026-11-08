@@ -12,10 +12,12 @@ import java.util.Optional;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+/** JPA adapter that implements {@link OrderRepository} on top of Spring Data. */
 @Repository
 public class OrderRepositoryImpl implements OrderRepository {
   private final OrderPersistenceRepository repository;
 
+  /** Creates the {@code OrderRepositoryImpl} with the collaborators it depends on. */
   public OrderRepositoryImpl(OrderPersistenceRepository repository) {
     this.repository = repository;
   }
@@ -66,21 +68,25 @@ public class OrderRepositoryImpl implements OrderRepository {
     return e;
   }
 
+  /** Finds the orders by username. */
   @Transactional(readOnly = true)
   public List<Order> findByUsername(String u) {
     return repository.findByUsernameOrderByOrderedAtDesc(u).stream().map(this::domain).toList();
   }
 
+  /** Finds the order by external id. */
   @Transactional(readOnly = true)
   public Optional<Order> findByExternalId(String id) {
     return repository.findByExternalId(id).map(this::domain);
   }
 
+  /** Finds the order by stripe checkout session id. */
   @Transactional(readOnly = true)
   public Optional<Order> findByStripeCheckoutSessionId(String sessionId) {
     return repository.findByStripeCheckoutSessionId(sessionId).map(this::domain);
   }
 
+  /** Saves the given order. */
   @Transactional
   public Order save(Order d) {
     var s = repository.save(entity(d));
@@ -88,6 +94,7 @@ public class OrderRepositoryImpl implements OrderRepository {
     return d;
   }
 
+  /** Checks whether a order exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }

@@ -24,26 +24,38 @@ import com.safestep.platform.commerce.domain.model.valueobjects.ProductRecommend
 import java.util.List;
 import java.util.Optional;
 
+/** Query service of the commerce bounded context for commerce data. */
 public interface CommerceQueryService {
+  /** Handles the get products query. */
   List<Product> handle(GetProductsQuery query);
 
+  /** Handles the get product by id query. */
   Optional<Product> handle(GetProductByIdQuery query);
 
+  /** Handles the get categories query. */
   List<Category> handle(GetCategoriesQuery query);
 
+  /** Handles the get emergency kits query. */
   List<EmergencyKit> handle(GetEmergencyKitsQuery query);
 
+  /** Handles the get coupons query. */
   List<Coupon> handle(GetCouponsQuery query);
 
+  /** Handles the get recommendations query. */
   List<ProductRecommendation> handle(GetRecommendationsQuery query);
 
+  /** Handles the get cart by username query. */
   List<CartItem> handle(GetCartByUsernameQuery query);
 
+  /** Handles the get orders by username query. */
   List<Order> handle(GetOrdersByUsernameQuery query);
 
+  /** Handles the get shipping addresses query. */
   List<ShippingAddress> handle(GetShippingAddressesQuery query);
 
+  /** Handles the get payment methods query. */
   List<PaymentMethod> handle(GetPaymentMethodsQuery query);
 
+  /** Handles the get redeemed coupons by username query. */
   List<RedeemedCoupon> handle(GetRedeemedCouponsByUsernameQuery query);
 }

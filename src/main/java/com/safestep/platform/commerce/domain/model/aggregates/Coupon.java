@@ -4,6 +4,7 @@ import com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObj
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import java.math.BigDecimal;
 
+/** Aggregate root that models the coupon of the commerce bounded context. */
 public class Coupon extends AbstractDomainAggregateRoot<Coupon> {
   private Long id;
   private String externalId;
@@ -13,8 +14,10 @@ public class Coupon extends AbstractDomainAggregateRoot<Coupon> {
   private int discountPercentage;
   private BigDecimal minPurchaseAmount;
 
+  /** Creates an empty {@code Coupon} for use by the persistence framework. */
   public Coupon() {}
 
+  /** Creates a new {@code Coupon} with the given values. */
   public Coupon(
       Long id,
       String externalId,

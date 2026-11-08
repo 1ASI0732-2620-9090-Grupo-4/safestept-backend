@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 
+/** JPA entity that stores the player progress data. */
 @Entity
 @Table(name = "player_progress")
 public class PlayerProgressPersistenceEntity extends AuditableAbstractPersistenceEntity {

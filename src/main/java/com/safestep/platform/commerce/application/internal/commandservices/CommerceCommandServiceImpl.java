@@ -45,6 +45,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Implementation of {@link CommerceCommandService}. */
 @Service
 public class CommerceCommandServiceImpl implements CommerceCommandService {
   private final ProductRepository products;
@@ -56,6 +57,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   private final StripeWebhookVerifier stripeWebhookVerifier;
   private final GamificationContextFacade gamification;
 
+  /** Creates the {@code CommerceCommandServiceImpl} with the collaborators it depends on. */
   public CommerceCommandServiceImpl(
       ProductRepository p,
       ShoppingCartRepository c,
@@ -65,6 +67,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     this(p, null, null, c, o, stripeCheckoutClient, stripeWebhookVerifier, null);
   }
 
+  /** Creates the {@code CommerceCommandServiceImpl} with the collaborators it depends on. */
   public CommerceCommandServiceImpl(
       ProductRepository p,
       CouponRepository couponRepository,
@@ -75,6 +78,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     this(p, couponRepository, null, c, o, stripeCheckoutClient, stripeWebhookVerifier, null);
   }
 
+  /** Creates the {@code CommerceCommandServiceImpl} with the collaborators it depends on. */
   @Autowired
   public CommerceCommandServiceImpl(
       ProductRepository p,

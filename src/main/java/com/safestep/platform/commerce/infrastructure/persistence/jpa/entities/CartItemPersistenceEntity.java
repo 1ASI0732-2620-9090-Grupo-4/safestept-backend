@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.time.Instant;
 
+/** JPA entity that stores the cart item data. */
 @Entity
 @Table(name = "cart_items")
 public class CartItemPersistenceEntity extends AuditableAbstractPersistenceEntity {

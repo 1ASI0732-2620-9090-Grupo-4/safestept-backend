@@ -10,24 +10,29 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link RedeemedCouponRepository} on top of Spring Data. */
 @Repository
 public class RedeemedCouponRepositoryImpl implements RedeemedCouponRepository {
   private final RedeemedCouponPersistenceRepository repository;
 
+  /** Creates the {@code RedeemedCouponRepositoryImpl} with the collaborators it depends on. */
   public RedeemedCouponRepositoryImpl(RedeemedCouponPersistenceRepository repository) {
     this.repository = repository;
   }
 
+  /** Finds the redeemed coupon by external id. */
   public Optional<RedeemedCoupon> findByExternalId(String id) {
     return repository.findByExternalId(id).map(this::toDomain);
   }
 
+  /** Finds the redeemed coupons by username. */
   public List<RedeemedCoupon> findByUsername(String username) {
     return repository.findByUsernameOrderByRedeemedAtDesc(username).stream()
         .map(this::toDomain)
         .toList();
   }
 
+  /** Saves the given redeemed coupon. */
   public RedeemedCoupon save(RedeemedCoupon v) {
     var e = new RedeemedCouponPersistenceEntity();
     e.setId(v.getId());
@@ -61,6 +66,7 @@ public class RedeemedCouponRepositoryImpl implements RedeemedCouponRepository {
         RedemptionStatus.from(e.getStatus()));
   }
 
+  /** Checks whether a redeemed coupon exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }

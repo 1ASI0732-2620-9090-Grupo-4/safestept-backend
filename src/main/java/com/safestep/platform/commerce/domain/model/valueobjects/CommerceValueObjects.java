@@ -3,10 +3,13 @@ package com.safestep.platform.commerce.domain.model.valueobjects;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+/** Value objects of the commerce bounded context. */
 public final class CommerceValueObjects {
   private CommerceValueObjects() {}
 
+  /** Value object that represents the money. */
   public record Money(BigDecimal value) {
+    /** Validates the invariants of the money. */
     public Money {
       if (value == null || value.signum() < 0) {
         throw new IllegalArgumentException("Money cannot be negative");
@@ -15,7 +18,9 @@ public final class CommerceValueObjects {
     }
   }
 
+  /** Value object that represents the stock. */
   public record Stock(int value) {
+    /** Validates the invariants of the stock. */
     public Stock {
       if (value < 0) {
         throw new IllegalArgumentException("Stock cannot be negative");
@@ -23,6 +28,7 @@ public final class CommerceValueObjects {
     }
   }
 
+  /** Enumeration of the order status values. */
   public enum OrderStatus {
     PENDING,
     PAYMENT_PENDING,
@@ -32,6 +38,10 @@ public final class CommerceValueObjects {
     CANCELLED,
     PAYMENT_FAILED;
 
+    /**
+     * Resolves the order status that matches the given text, using a default value when it is null
+     * or unknown.
+     */
     public static OrderStatus from(String v) {
       if (v == null) {
         return PENDING;
@@ -59,6 +69,7 @@ public final class CommerceValueObjects {
     }
   }
 
+  /** Enumeration of the payment status values. */
   public enum PaymentStatus {
     NONE,
     PENDING,
@@ -66,6 +77,10 @@ public final class CommerceValueObjects {
     FAILED,
     CANCELLED;
 
+    /**
+     * Resolves the payment status that matches the given text, using a default value when it is
+     * null or unknown.
+     */
     public static PaymentStatus from(String v) {
       if (v == null || v.isBlank()) {
         return NONE;
@@ -78,11 +93,16 @@ public final class CommerceValueObjects {
     }
   }
 
+  /** Enumeration of the product type values. */
   public enum ProductType {
     PRODUCT,
     KIT,
     SERVICE;
 
+    /**
+     * Resolves the product type that matches the given text, using a default value when it is null
+     * or unknown.
+     */
     public static ProductType from(String v) {
       if (v == null) {
         return PRODUCT;
@@ -95,10 +115,15 @@ public final class CommerceValueObjects {
     }
   }
 
+  /** Enumeration of the coupon type values. */
   public enum CouponType {
     PERCENTAGE_OFF,
     PERCENTAGE_OFF_MIN_PURCHASE;
 
+    /**
+     * Resolves the coupon type that matches the given text, using a default value when it is null
+     * or unknown.
+     */
     public static CouponType from(String v) {
       if (v == null) {
         return PERCENTAGE_OFF;
@@ -111,10 +136,15 @@ public final class CommerceValueObjects {
     }
   }
 
+  /** Enumeration of the redemption status values. */
   public enum RedemptionStatus {
     AVAILABLE,
     USED;
 
+    /**
+     * Resolves the redemption status that matches the given text, using a default value when it is
+     * null or unknown.
+     */
     public static RedemptionStatus from(String v) {
       if (v == null) {
         return AVAILABLE;

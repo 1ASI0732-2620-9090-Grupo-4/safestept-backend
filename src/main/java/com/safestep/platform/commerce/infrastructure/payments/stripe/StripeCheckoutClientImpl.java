@@ -14,6 +14,7 @@ import java.math.RoundingMode;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+/** Stripe-backed implementation of {@link StripeCheckoutClient}. */
 @Service
 public class StripeCheckoutClientImpl implements StripeCheckoutClient {
   private final String currency;
@@ -21,6 +22,7 @@ public class StripeCheckoutClientImpl implements StripeCheckoutClient {
   private final String cancelUrl;
   private final String stripeSecretKey;
 
+  /** Creates the {@code StripeCheckoutClientImpl} with the collaborators it depends on. */
   public StripeCheckoutClientImpl(
       @Value("${stripe.currency:usd}") String currency,
       @Value("${stripe.success-url:http://localhost:4200/payment/success}") String successUrl,

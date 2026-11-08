@@ -13,9 +13,11 @@ import com.safestep.platform.commerce.interfaces.rest.resources.OrderResource;
 import com.safestep.platform.commerce.interfaces.rest.resources.ProductResource;
 import com.safestep.platform.commerce.interfaces.rest.resources.RedeemedCouponResource;
 
+/** Assembler that converts commerce domain objects to REST resources and back. */
 public final class CommerceResourceAssembler {
   private CommerceResourceAssembler() {}
 
+  /** Converts the given product into a product resource. */
   public static ProductResource toResource(Product p) {
     return new ProductResource(
         p.getExternalId(),
@@ -31,6 +33,7 @@ public final class CommerceResourceAssembler {
         p.getDescription());
   }
 
+  /** Converts the given coupon into a coupon resource. */
   public static CouponResource toResource(Coupon c) {
     return new CouponResource(
         c.getExternalId(),
@@ -41,6 +44,7 @@ public final class CommerceResourceAssembler {
         c.getMinPurchaseAmount());
   }
 
+  /** Converts the given redeemed coupon into a redeemed coupon resource. */
   public static RedeemedCouponResource toResource(RedeemedCoupon c) {
     return new RedeemedCouponResource(
         c.getExternalId(),
@@ -54,11 +58,13 @@ public final class CommerceResourceAssembler {
         c.getStatus().name());
   }
 
+  /** Converts the given cart item into a cart item resource. */
   public static CartItemResource toResource(CartItem i) {
     return new CartItemResource(
         i.getExternalId(), i.getUsername(), i.getProductId(), i.getQuantity(), i.getAddedAt());
   }
 
+  /** Converts the given order into a order resource. */
   public static OrderResource toResource(Order o) {
     return new OrderResource(
         o.getExternalId(),
@@ -81,6 +87,7 @@ public final class CommerceResourceAssembler {
         o.getRedeemedCouponExternalId());
   }
 
+  /** Converts the given product resource into a product. */
   public static Product toProduct(ProductResource r) {
     return new Product(
         null,
@@ -97,6 +104,7 @@ public final class CommerceResourceAssembler {
         r.tags());
   }
 
+  /** Converts the given coupon resource into a coupon. */
   public static Coupon toCoupon(CouponResource r) {
     return new Coupon(
         null,

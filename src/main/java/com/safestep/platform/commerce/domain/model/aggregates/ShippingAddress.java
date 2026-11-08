@@ -2,6 +2,7 @@ package com.safestep.platform.commerce.domain.model.aggregates;
 
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 
+/** Aggregate root that models the shipping address of the commerce bounded context. */
 public class ShippingAddress extends AbstractDomainAggregateRoot<ShippingAddress> {
   private Long id;
   private String externalId;
@@ -19,8 +20,10 @@ public class ShippingAddress extends AbstractDomainAggregateRoot<ShippingAddress
   private String reference;
   private boolean defaultAddress;
 
+  /** Creates an empty {@code ShippingAddress} for use by the persistence framework. */
   public ShippingAddress() {}
 
+  /** Creates a new {@code ShippingAddress} with the given values. */
   public ShippingAddress(
       Long id,
       String externalId,

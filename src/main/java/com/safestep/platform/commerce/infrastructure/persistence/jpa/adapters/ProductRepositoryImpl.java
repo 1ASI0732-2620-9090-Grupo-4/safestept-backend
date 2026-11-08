@@ -10,10 +10,12 @@ import java.util.Optional;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+/** JPA adapter that implements {@link ProductRepository} on top of Spring Data. */
 @Repository
 public class ProductRepositoryImpl implements ProductRepository {
   private final ProductPersistenceRepository repository;
 
+  /** Creates the {@code ProductRepositoryImpl} with the collaborators it depends on. */
   public ProductRepositoryImpl(ProductPersistenceRepository repository) {
     this.repository = repository;
   }
@@ -51,16 +53,19 @@ public class ProductRepositoryImpl implements ProductRepository {
     return e;
   }
 
+  /** Finds all products. */
   @Transactional(readOnly = true)
   public List<Product> findAll() {
     return repository.findAll().stream().map(this::domain).toList();
   }
 
+  /** Finds the product by external id. */
   @Transactional(readOnly = true)
   public Optional<Product> findByExternalId(String id) {
     return repository.findByExternalId(id).map(this::domain);
   }
 
+  /** Saves the given product. */
   @Transactional
   public Product save(Product d) {
     var s = repository.save(entity(d));
@@ -68,10 +73,12 @@ public class ProductRepositoryImpl implements ProductRepository {
     return d;
   }
 
+  /** Checks whether a product exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }
 
+  /** Deletes the given product. */
   @Transactional
   public void delete(Product product) {
     repository.delete(entity(product));

@@ -3,6 +3,7 @@ package com.safestep.platform.gamification.domain.model.aggregates;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import java.time.LocalDate;
 
+/** Aggregate root that models the player progress of the gamification bounded context. */
 public class PlayerProgress extends AbstractDomainAggregateRoot<PlayerProgress> {
   private Long id;
   private final String username;
@@ -13,6 +14,7 @@ public class PlayerProgress extends AbstractDomainAggregateRoot<PlayerProgress> 
   private int completedSimulations;
   private LocalDate lastActivity;
 
+  /** Creates a new {@code PlayerProgress} with the given values. */
   public PlayerProgress(
       Long id,
       String username,
@@ -32,6 +34,7 @@ public class PlayerProgress extends AbstractDomainAggregateRoot<PlayerProgress> 
     lastActivity = last;
   }
 
+  /** Spends the coins. */
   public void spendCoins(int amount) {
     if (amount <= 0) {
       throw new IllegalArgumentException("Amount must be positive");
@@ -42,6 +45,7 @@ public class PlayerProgress extends AbstractDomainAggregateRoot<PlayerProgress> 
     safeCoins -= amount;
   }
 
+  /** Grants experience points and SafeCoins, updates the daily streak and recomputes the level. */
   public void reward(int earnedXp, int coins) {
     xp += Math.max(0, earnedXp);
     safeCoins += Math.max(0, coins);

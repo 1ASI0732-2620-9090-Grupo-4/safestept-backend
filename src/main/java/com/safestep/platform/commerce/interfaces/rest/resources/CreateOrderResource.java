@@ -3,6 +3,7 @@ package com.safestep.platform.commerce.interfaces.rest.resources;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Pattern;
 
+/** REST resource for create order. */
 public record CreateOrderResource(
     @Pattern(
             regexp =

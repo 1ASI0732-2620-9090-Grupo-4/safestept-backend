@@ -6,6 +6,7 @@ import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggreg
 import java.math.BigDecimal;
 import java.time.Instant;
 
+/** Aggregate root that models the redeemed coupon of the commerce bounded context. */
 public class RedeemedCoupon extends AbstractDomainAggregateRoot<RedeemedCoupon> {
   private Long id;
   private final String externalId;
@@ -19,6 +20,7 @@ public class RedeemedCoupon extends AbstractDomainAggregateRoot<RedeemedCoupon> 
   private Instant usedAt;
   private RedemptionStatus status;
 
+  /** Creates a new {@code RedeemedCoupon} with the given values. */
   public RedeemedCoupon(
       Long id,
       String externalId,
@@ -44,6 +46,7 @@ public class RedeemedCoupon extends AbstractDomainAggregateRoot<RedeemedCoupon> 
     this.status = status == null ? RedemptionStatus.AVAILABLE : status;
   }
 
+  /** Marks the used. */
   public void markUsed(Instant at) {
     if (status != RedemptionStatus.AVAILABLE) {
       throw new IllegalStateException("Redeemed coupon is not available");
@@ -52,6 +55,7 @@ public class RedeemedCoupon extends AbstractDomainAggregateRoot<RedeemedCoupon> 
     usedAt = at;
   }
 
+  /** Makes the coupon available again and clears its usage date. */
   public void release() {
     status = RedemptionStatus.AVAILABLE;
     usedAt = null;

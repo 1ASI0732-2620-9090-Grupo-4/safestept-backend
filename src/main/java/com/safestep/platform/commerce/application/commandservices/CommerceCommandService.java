@@ -23,35 +23,51 @@ import com.safestep.platform.commerce.domain.model.valueobjects.StripeCheckoutSe
 import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 
+/** Command service of the commerce bounded context for commerce operations. */
 public interface CommerceCommandService {
+  /** Handles the add cart item command. */
   Result<CartItem, ApplicationError> handle(AddCartItemCommand command);
 
+  /** Handles the update cart item command. */
   Result<CartItem, ApplicationError> handle(UpdateCartItemCommand command);
 
+  /** Handles the create order command. */
   Result<Order, ApplicationError> handle(CreateOrderCommand command);
 
+  /** Handles the create stripe checkout session command. */
   Result<StripeCheckoutSession, ApplicationError> handle(
       CreateStripeCheckoutSessionCommand command);
 
+  /** Handles the confirm stripe payment command. */
   Result<Order, ApplicationError> handle(ConfirmStripePaymentCommand command);
 
+  /** Handles the cancel stripe payment command. */
   Result<Order, ApplicationError> handle(CancelStripePaymentCommand command);
 
+  /** Handles the capture stripe webhook command. */
   Result<String, ApplicationError> handle(CaptureStripeWebhookCommand command);
 
+  /** Handles the create product command. */
   Result<Product, ApplicationError> handle(CreateProductCommand command);
 
+  /** Handles the update product command. */
   Result<Product, ApplicationError> handle(UpdateProductCommand command);
 
+  /** Handles the delete product command. */
   Result<String, ApplicationError> handle(DeleteProductCommand command);
 
+  /** Handles the create coupon command. */
   Result<Coupon, ApplicationError> handle(CreateCouponCommand command);
 
+  /** Handles the update coupon command. */
   Result<Coupon, ApplicationError> handle(UpdateCouponCommand command);
 
+  /** Handles the delete coupon command. */
   Result<String, ApplicationError> handle(DeleteCouponCommand command);
 
+  /** Handles the redeem coupon command. */
   Result<RedeemedCoupon, ApplicationError> handle(RedeemCouponCommand command);
 
+  /** Deletes the cart item. */
   void deleteCartItem(String username, String itemId);
 }

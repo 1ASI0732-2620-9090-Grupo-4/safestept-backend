@@ -3,6 +3,7 @@ package com.safestep.platform.gamification.domain.model.aggregates;
 import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.MissionCadence;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 
+/** Aggregate root that models the mission of the gamification bounded context. */
 public class Mission extends AbstractDomainAggregateRoot<Mission> {
   private Long id;
   private final String externalId;
@@ -15,6 +16,7 @@ public class Mission extends AbstractDomainAggregateRoot<Mission> {
   private final String instructions;
   private final String unlockRequirement;
 
+  /** Creates a new {@code Mission} with the given values. */
   public Mission(
       Long id,
       String externalId,

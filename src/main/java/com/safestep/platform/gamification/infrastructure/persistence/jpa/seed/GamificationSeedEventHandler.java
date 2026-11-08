@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+/** Seeds the gamification reference data when the application starts. */
 @Component
 public class GamificationSeedEventHandler {
   private final ObjectMapper mapper;
@@ -27,6 +28,7 @@ public class GamificationSeedEventHandler {
   private final CoinTransactionRepository transactions;
   private final PlayerProgressRepository progress;
 
+  /** Creates the {@code GamificationSeedEventHandler} with the collaborators it depends on. */
   public GamificationSeedEventHandler(
       ObjectMapper m,
       MissionRepository mr,
@@ -40,6 +42,7 @@ public class GamificationSeedEventHandler {
     progress = pr;
   }
 
+  /** Handles the application ready event. */
   @EventListener(ApplicationReadyEvent.class)
   public void seed() throws Exception {
     try (var in = new ClassPathResource("safestep-seed.json").getInputStream()) {

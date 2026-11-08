@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 
+/** JPA entity that stores the coupon data. */
 @Entity
 @Table(name = "coupons")
 public class CouponPersistenceEntity extends AuditableAbstractPersistenceEntity {

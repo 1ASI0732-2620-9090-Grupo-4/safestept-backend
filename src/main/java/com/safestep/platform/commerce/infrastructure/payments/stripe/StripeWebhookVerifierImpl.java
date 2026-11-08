@@ -11,10 +11,12 @@ import com.stripe.net.Webhook;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+/** Stripe-backed implementation of {@link StripeWebhookVerifier}. */
 @Service
 public class StripeWebhookVerifierImpl implements StripeWebhookVerifier {
   private final String webhookSecret;
 
+  /** Creates the {@code StripeWebhookVerifierImpl} with the collaborators it depends on. */
   public StripeWebhookVerifierImpl(@Value("${stripe.webhook.secret:}") String webhookSecret) {
     this.webhookSecret = webhookSecret;
   }

@@ -7,6 +7,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.time.Instant;
 
+/** JPA entity that stores the user badge data. */
 @Entity
 @Table(
     name = "user_badges",

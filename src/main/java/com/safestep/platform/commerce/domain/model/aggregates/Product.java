@@ -6,6 +6,7 @@ import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggreg
 import java.math.BigDecimal;
 import java.util.List;
 
+/** Aggregate root that models the product of the commerce bounded context. */
 public class Product extends AbstractDomainAggregateRoot<Product> {
   private Long id;
   private final String externalId;
@@ -20,6 +21,7 @@ public class Product extends AbstractDomainAggregateRoot<Product> {
   private int stock;
   private final List<String> tags;
 
+  /** Creates a new {@code Product} with the given values. */
   public Product(
       Long id,
       String externalId,
@@ -47,6 +49,10 @@ public class Product extends AbstractDomainAggregateRoot<Product> {
     this.tags = tags == null ? List.of() : List.copyOf(tags);
   }
 
+  /**
+   * Reduces the available stock by the given quantity, rejecting quantities below 1 or above the
+   * stock.
+   */
   public void reduceStock(int quantity) {
     if (quantity < 1 || quantity > stock) {
       throw new IllegalArgumentException("Insufficient stock");

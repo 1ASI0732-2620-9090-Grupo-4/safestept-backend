@@ -52,6 +52,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/** REST controller that exposes the commerce operations endpoints. */
 @RestController
 @RequestMapping(value = "/api/v1/commerce", produces = MediaType.APPLICATION_JSON_VALUE)
 @Tag(name = "Commerce Operations", description = "Cart, order, address and payment endpoints")
@@ -61,6 +62,7 @@ public class CommerceOperationsController {
   private final CommerceCommandService commerceCommandService;
   private final CurrentUserService currentUserService;
 
+  /** Creates the {@code CommerceOperationsController} with the collaborators it depends on. */
   public CommerceOperationsController(
       CommerceQueryService commerceQueryService,
       CommerceCommandService commerceCommandService,
@@ -88,6 +90,7 @@ public class CommerceOperationsController {
             .toList());
   }
 
+  /** Add item to current user cart. */
   @PostMapping("/cart/items")
   @Operation(summary = "Add item to current user cart")
   @ApiResponse(
@@ -106,6 +109,7 @@ public class CommerceOperationsController {
         result, CommerceResourceAssembler::toResource, HttpStatus.CREATED);
   }
 
+  /** Update current user cart item. */
   @PutMapping("/cart/items/{itemId}")
   @Operation(summary = "Update current user cart item")
   @ApiResponse(
@@ -124,6 +128,7 @@ public class CommerceOperationsController {
         result, CommerceResourceAssembler::toResource, HttpStatus.OK);
   }
 
+  /** Delete current user cart item. */
   @DeleteMapping("/cart/items/{itemId}")
   @Operation(summary = "Delete current user cart item")
   @ApiResponse(responseCode = "204", description = "Cart item deleted")
@@ -150,6 +155,7 @@ public class CommerceOperationsController {
             .toList());
   }
 
+  /** Create current user order. */
   @PostMapping("/orders")
   @Operation(summary = "Create current user order")
   @ApiResponse(
@@ -170,6 +176,7 @@ public class CommerceOperationsController {
         result, CommerceResourceAssembler::toResource, HttpStatus.CREATED);
   }
 
+  /** Redeem a coupon using current user's SafeCoins. */
   @PostMapping("/coupons/{couponId}/redeem")
   @Operation(summary = "Redeem a coupon using current user's SafeCoins")
   @ApiResponse(
@@ -233,6 +240,7 @@ public class CommerceOperationsController {
     return ResponseEntity.ok(commerceQueryService.handle(new GetPaymentMethodsQuery()));
   }
 
+  /** Create Stripe Checkout session for an order. */
   @PostMapping("/orders/{orderId}/payments/stripe-checkout")
   @Operation(summary = "Create Stripe Checkout session for an order")
   @ApiResponse(
@@ -252,6 +260,7 @@ public class CommerceOperationsController {
         HttpStatus.OK);
   }
 
+  /** Confirm Stripe Checkout payment for an order. */
   @PostMapping("/orders/{orderId}/payments/stripe-confirm")
   @Operation(summary = "Confirm Stripe Checkout payment for an order")
   @ApiResponse(
@@ -270,6 +279,7 @@ public class CommerceOperationsController {
         result, CommerceResourceAssembler::toResource, HttpStatus.OK);
   }
 
+  /** Cancel Stripe Checkout payment for an order. */
   @PostMapping("/orders/{orderId}/payments/stripe-cancel")
   @Operation(summary = "Cancel Stripe Checkout payment for an order")
   @ApiResponse(
@@ -289,6 +299,7 @@ public class CommerceOperationsController {
         result, CommerceResourceAssembler::toResource, HttpStatus.OK);
   }
 
+  /** Capture Stripe payment webhook. */
   @PostMapping(value = "/payments/stripe/webhook", consumes = MediaType.APPLICATION_JSON_VALUE)
   @Operation(summary = "Capture Stripe payment webhook")
   @ApiResponse(

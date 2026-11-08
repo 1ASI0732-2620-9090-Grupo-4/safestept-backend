@@ -32,6 +32,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+/** Seeds the commerce reference data when the application starts. */
 @Component
 public class CommerceSeedEventHandler {
   private final ObjectMapper mapper;
@@ -45,6 +46,7 @@ public class CommerceSeedEventHandler {
   private final PaymentMethodRepository payments;
   private final ProductRecommendationRepository recommendations;
 
+  /** Creates the {@code CommerceSeedEventHandler} with the collaborators it depends on. */
   public CommerceSeedEventHandler(
       ObjectMapper m,
       ProductRepository p,
@@ -77,6 +79,7 @@ public class CommerceSeedEventHandler {
     return "usr-001".equals(v) || "1".equals(v) ? "backend.check" : v;
   }
 
+  /** Handles the application ready event. */
   @EventListener(ApplicationReadyEvent.class)
   public void seed() throws Exception {
     try (var in = new ClassPathResource("safestep-seed.json").getInputStream()) {

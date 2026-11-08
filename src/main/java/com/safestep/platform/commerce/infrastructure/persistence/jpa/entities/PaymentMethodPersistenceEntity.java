@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 
+/** JPA entity that stores the payment method data. */
 @Entity
 @Table(name = "payment_methods")
 public class PaymentMethodPersistenceEntity extends AuditableAbstractPersistenceEntity {

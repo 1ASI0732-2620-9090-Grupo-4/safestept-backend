@@ -2,6 +2,7 @@ package com.safestep.platform.commerce.domain.model.valueobjects;
 
 import java.math.BigDecimal;
 
+/** Value object that represents the emergency kit. */
 public record EmergencyKit(
     Long id,
     String externalId,

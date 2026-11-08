@@ -46,6 +46,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** REST controller that exposes the gamification endpoints. */
 @RestController
 @RequestMapping(value = "/api/v1/gamification", produces = MediaType.APPLICATION_JSON_VALUE)
 @Tag(name = "Gamification", description = "XP, coins, missions, badges and leaderboard endpoints")
@@ -55,6 +56,7 @@ public class GamificationController {
   private final GamificationCommandService gamificationCommandService;
   private final CurrentUserService currentUserService;
 
+  /** Creates the {@code GamificationController} with the collaborators it depends on. */
   public GamificationController(
       GamificationQueryService gamificationQueryService,
       GamificationCommandService gamificationCommandService,
@@ -79,6 +81,7 @@ public class GamificationController {
             gamificationQueryService.handle(new GetSummaryQuery(currentUserService.username()))));
   }
 
+  /** Get available missions. */
   @GetMapping("/missions")
   @Operation(summary = "Get available missions")
   @ApiResponse(
@@ -101,6 +104,7 @@ public class GamificationController {
             .toList());
   }
 
+  /** Create mission. */
   @PostMapping("/missions")
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Create mission")
@@ -121,6 +125,7 @@ public class GamificationController {
         HttpStatus.CREATED);
   }
 
+  /** Update mission. */
   @PutMapping("/missions/{missionId}")
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Update mission")
@@ -140,6 +145,7 @@ public class GamificationController {
         result, mission -> GamificationResourceAssembler.toResource(mission, 0), HttpStatus.OK);
   }
 
+  /** Delete mission. */
   @DeleteMapping({"/missions/{missionId}", "/missions/"})
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete mission")
@@ -150,6 +156,7 @@ public class GamificationController {
             new DeleteMissionCommand(missionId == null ? "" : missionId)));
   }
 
+  /** Get current user badges. */
   @GetMapping("/badges/me")
   @Operation(summary = "Get current user badges")
   @ApiResponse(
@@ -171,6 +178,7 @@ public class GamificationController {
             .toList());
   }
 
+  /** Create badge. */
   @PostMapping({"/badges", "/badges/me"})
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Create badge")
@@ -191,6 +199,7 @@ public class GamificationController {
         HttpStatus.CREATED);
   }
 
+  /** Update badge. */
   @PutMapping({"/badges/{badgeId}", "/badges/me/{badgeId}"})
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Update badge")
@@ -210,6 +219,7 @@ public class GamificationController {
         result, badge -> GamificationResourceAssembler.toResource(badge, false), HttpStatus.OK);
   }
 
+  /** Delete badge. */
   @DeleteMapping({"/badges/{badgeId}", "/badges/me/{badgeId}", "/badges/", "/badges/me/"})
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete badge")
@@ -219,6 +229,7 @@ public class GamificationController {
         gamificationCommandService.handle(new DeleteBadgeCommand(badgeId == null ? "" : badgeId)));
   }
 
+  /** Get SafeStep leaderboard. */
   @GetMapping("/leaderboard")
   @Operation(summary = "Get SafeStep leaderboard")
   @ApiResponse(

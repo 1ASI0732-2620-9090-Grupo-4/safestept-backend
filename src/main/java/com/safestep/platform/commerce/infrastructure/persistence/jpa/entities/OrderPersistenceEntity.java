@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/** JPA entity that stores the order data. */
 @Entity
 @Table(name = "orders")
 public class OrderPersistenceEntity extends AuditableAbstractPersistenceEntity {
@@ -133,6 +134,7 @@ public class OrderPersistenceEntity extends AuditableAbstractPersistenceEntity {
     items = v;
   }
 
+  /** JPA embeddable that stores the order item data. */
   @Embeddable
   public static class OrderItemEmbeddable {
     private String productId;
@@ -140,8 +142,10 @@ public class OrderPersistenceEntity extends AuditableAbstractPersistenceEntity {
     private BigDecimal unitPrice;
     private int quantity;
 
+    /** Creates an empty {@code OrderItemEmbeddable} for use by the persistence framework. */
     public OrderItemEmbeddable() {}
 
+    /** Creates a new {@code OrderItemEmbeddable} with the given values. */
     public OrderItemEmbeddable(String id, String name, BigDecimal price, int qty) {
       productId = id;
       productName = name;

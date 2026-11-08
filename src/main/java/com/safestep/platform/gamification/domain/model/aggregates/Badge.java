@@ -3,6 +3,7 @@ package com.safestep.platform.gamification.domain.model.aggregates;
 import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.BadgeRarity;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 
+/** Aggregate root that models the badge of the gamification bounded context. */
 public class Badge extends AbstractDomainAggregateRoot<Badge> {
   private Long id;
   private final String externalId;
@@ -11,6 +12,7 @@ public class Badge extends AbstractDomainAggregateRoot<Badge> {
   private final String unlockRequirement;
   private final BadgeRarity rarity;
 
+  /** Creates a new {@code Badge} with the given values. */
   public Badge(
       Long id,
       String externalId,

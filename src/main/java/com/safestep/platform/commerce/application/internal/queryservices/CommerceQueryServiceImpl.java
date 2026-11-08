@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link CommerceQueryService}. */
 @Service
 public class CommerceQueryServiceImpl implements CommerceQueryService {
   private final ProductRepository products;
@@ -49,6 +50,7 @@ public class CommerceQueryServiceImpl implements CommerceQueryService {
   private final PaymentMethodRepository payments;
   private final ProductRecommendationRepository recommendations;
 
+  /** Creates the {@code CommerceQueryServiceImpl} with the collaborators it depends on. */
   public CommerceQueryServiceImpl(
       ProductRepository p,
       ShoppingCartRepository c,

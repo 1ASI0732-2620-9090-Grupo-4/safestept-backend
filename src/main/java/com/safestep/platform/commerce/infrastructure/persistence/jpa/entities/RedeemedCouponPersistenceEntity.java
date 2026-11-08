@@ -7,6 +7,7 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+/** JPA entity that stores the redeemed coupon data. */
 @Entity
 @Table(name = "redeemed_coupons")
 public class RedeemedCouponPersistenceEntity extends AuditableAbstractPersistenceEntity {

@@ -15,11 +15,13 @@ import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link GamificationCommandService}. */
 @Service
 public class GamificationCommandServiceImpl implements GamificationCommandService {
   private final MissionRepository missions;
   private final BadgeRepository badges;
 
+  /** Creates the {@code GamificationCommandServiceImpl} with the collaborators it depends on. */
   public GamificationCommandServiceImpl(MissionRepository missions, BadgeRepository badges) {
     this.missions = missions;
     this.badges = badges;

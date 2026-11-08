@@ -7,14 +7,17 @@ import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositorie
 import java.util.List;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link EmergencyKitRepository} on top of Spring Data. */
 @Repository
 public class EmergencyKitRepositoryImpl implements EmergencyKitRepository {
   private final EmergencyKitPersistenceRepository repository;
 
+  /** Creates the {@code EmergencyKitRepositoryImpl} with the collaborators it depends on. */
   public EmergencyKitRepositoryImpl(EmergencyKitPersistenceRepository repository) {
     this.repository = repository;
   }
 
+  /** Finds all emergency kits. */
   public List<EmergencyKit> findAll() {
     return repository.findAll().stream()
         .map(
@@ -34,6 +37,7 @@ public class EmergencyKitRepositoryImpl implements EmergencyKitRepository {
         .toList();
   }
 
+  /** Saves the given emergency kit. */
   public void save(EmergencyKit v) {
     var e = new EmergencyKitPersistenceEntity();
     e.setExternalId(v.externalId());
@@ -49,6 +53,7 @@ public class EmergencyKitRepositoryImpl implements EmergencyKitRepository {
     repository.save(e);
   }
 
+  /** Checks whether a emergency kit exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }

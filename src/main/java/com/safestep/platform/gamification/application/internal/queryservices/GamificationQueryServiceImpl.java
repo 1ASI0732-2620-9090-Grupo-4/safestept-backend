@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 
+/** Implementation of {@link GamificationQueryService}. */
 @Service
 public class GamificationQueryServiceImpl implements GamificationQueryService {
   private final PlayerProgressRepository progress;
@@ -29,6 +30,7 @@ public class GamificationQueryServiceImpl implements GamificationQueryService {
   private final CoinTransactionRepository transactions;
   private final PlayerAchievementRepository achievements;
 
+  /** Creates the {@code GamificationQueryServiceImpl} with the collaborators it depends on. */
   public GamificationQueryServiceImpl(
       PlayerProgressRepository p,
       MissionRepository m,

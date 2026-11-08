@@ -13,9 +13,11 @@ import com.safestep.platform.gamification.infrastructure.persistence.jpa.entitie
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.MissionPersistenceEntity;
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.PlayerProgressPersistenceEntity;
 
+/** Assembler that maps gamification domain objects to and from their persistence entities. */
 public final class GamificationPersistenceAssembler {
   private GamificationPersistenceAssembler() {}
 
+  /** Converts the given player progress persistence entity into a player progress. */
   public static PlayerProgress toDomain(PlayerProgressPersistenceEntity e) {
     return new PlayerProgress(
         e.getId(),
@@ -28,6 +30,7 @@ public final class GamificationPersistenceAssembler {
         e.getLastActivity());
   }
 
+  /** Converts the given mission persistence entity into a mission. */
   public static Mission toDomain(MissionPersistenceEntity e) {
     return new Mission(
         e.getId(),
@@ -42,6 +45,7 @@ public final class GamificationPersistenceAssembler {
         e.getUnlockRequirement());
   }
 
+  /** Converts the given badge persistence entity into a badge. */
   public static Badge toDomain(BadgePersistenceEntity e) {
     return new Badge(
         e.getId(),
@@ -52,6 +56,7 @@ public final class GamificationPersistenceAssembler {
         e.getUnlockRequirement());
   }
 
+  /** Converts the given coin transaction persistence entity into a coin transaction. */
   public static CoinTransaction toDomain(CoinTransactionPersistenceEntity e) {
     return new CoinTransaction(
         e.getId(),
@@ -67,6 +72,7 @@ public final class GamificationPersistenceAssembler {
         e.getOccurredAt());
   }
 
+  /** Converts the given coin spend persistence entity into a coin spend. */
   public static CoinSpend toDomain(CoinSpendPersistenceEntity e) {
     return new CoinSpend(
         e.getId(),
@@ -78,6 +84,7 @@ public final class GamificationPersistenceAssembler {
         e.getSpentAt());
   }
 
+  /** Converts the given player progress into a player progress persistence entity. */
   public static PlayerProgressPersistenceEntity toEntity(PlayerProgress d) {
     var e = new PlayerProgressPersistenceEntity();
     e.setId(d.getId());
@@ -91,6 +98,7 @@ public final class GamificationPersistenceAssembler {
     return e;
   }
 
+  /** Converts the given mission into a mission persistence entity. */
   public static MissionPersistenceEntity toEntity(Mission d) {
     var e = new MissionPersistenceEntity();
     e.setId(d.getId());
@@ -106,6 +114,7 @@ public final class GamificationPersistenceAssembler {
     return e;
   }
 
+  /** Converts the given badge into a badge persistence entity. */
   public static BadgePersistenceEntity toEntity(Badge d) {
     var e = new BadgePersistenceEntity();
     e.setId(d.getId());
@@ -117,6 +126,7 @@ public final class GamificationPersistenceAssembler {
     return e;
   }
 
+  /** Converts the given coin transaction into a coin transaction persistence entity. */
   public static CoinTransactionPersistenceEntity toEntity(CoinTransaction d) {
     var e = new CoinTransactionPersistenceEntity();
     e.setId(d.getId());
@@ -133,6 +143,7 @@ public final class GamificationPersistenceAssembler {
     return e;
   }
 
+  /** Converts the given coin spend into a coin spend persistence entity. */
   public static CoinSpendPersistenceEntity toEntity(CoinSpend d) {
     var e = new CoinSpendPersistenceEntity();
     e.setId(d.getId());

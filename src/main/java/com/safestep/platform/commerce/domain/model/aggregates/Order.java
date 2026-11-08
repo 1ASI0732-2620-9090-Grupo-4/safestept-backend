@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
+/** Aggregate root that models the order of the commerce bounded context. */
 public class Order extends AbstractDomainAggregateRoot<Order> {
   private Long id;
   private final String externalId;
@@ -25,6 +26,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
   private Integer appliedDiscountPercentage;
   private String redeemedCouponExternalId;
 
+  /** Creates a new {@code Order} with the given values. */
   public Order(
       Long id,
       String externalId,
@@ -48,6 +50,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
         null);
   }
 
+  /** Creates a new {@code Order} with the given values. */
   public Order(
       Long id,
       String externalId,
@@ -76,6 +79,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
         null);
   }
 
+  /** Creates a new {@code Order} with the given values. */
   public Order(
       Long id,
       String externalId,
@@ -108,10 +112,12 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
     this.redeemedCouponExternalId = redeemedCouponExternalId;
   }
 
+  /** Returns the sum of the item subtotals before any discount. */
   public BigDecimal total() {
     return items.stream().map(OrderItem::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
   }
 
+  /** Returns the order total after applying the coupon discount, if any. */
   public BigDecimal finalTotal() {
     var total = total();
     if (appliedDiscountPercentage == null || appliedDiscountPercentage <= 0) {
@@ -180,6 +186,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
     return redeemedCouponExternalId;
   }
 
+  /** Checks whether it can start stripe checkout. */
   public boolean canStartStripeCheckout() {
     return status != OrderStatus.PAID
         && status != OrderStatus.CANCELLED
@@ -187,6 +194,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
         && paymentStatus != PaymentStatus.PENDING;
   }
 
+  /** Starts the stripe checkout. */
   public void startStripeCheckout(String sessionId) {
     if (sessionId == null || sessionId.isBlank()) {
       throw new IllegalArgumentException("Stripe checkout session id is required");
@@ -200,6 +208,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
     status = OrderStatus.PAYMENT_PENDING;
   }
 
+  /** Marks the stripe payment paid. */
   public void markStripePaymentPaid(String paymentIntentId, Instant paidAt) {
     paymentProvider = "STRIPE";
     paymentStatus = PaymentStatus.PAID;
@@ -208,6 +217,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
     status = OrderStatus.PAID;
   }
 
+  /** Marks the stripe payment failed. */
   public void markStripePaymentFailed() {
     paymentProvider = "STRIPE";
     paymentStatus = PaymentStatus.FAILED;

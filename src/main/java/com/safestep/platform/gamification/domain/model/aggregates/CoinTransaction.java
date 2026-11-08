@@ -3,6 +3,7 @@ package com.safestep.platform.gamification.domain.model.aggregates;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import java.time.Instant;
 
+/** Aggregate root that models the coin transaction of the gamification bounded context. */
 public class CoinTransaction extends AbstractDomainAggregateRoot<CoinTransaction> {
   private Long id;
   private final String externalId;
@@ -16,6 +17,7 @@ public class CoinTransaction extends AbstractDomainAggregateRoot<CoinTransaction
   private final double accuracy;
   private final Instant createdAt;
 
+  /** Creates a new {@code CoinTransaction} with the given values. */
   public CoinTransaction(
       Long id,
       String externalId,

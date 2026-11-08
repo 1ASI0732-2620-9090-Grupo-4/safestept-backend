@@ -46,6 +46,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/** REST controller that exposes the commerce catalog endpoints. */
 @RestController
 @RequestMapping(value = "/api/v1/commerce", produces = MediaType.APPLICATION_JSON_VALUE)
 @Tag(
@@ -57,6 +58,7 @@ public class CommerceCatalogController {
   private final CommerceCommandService commerceCommandService;
   private final CurrentUserService currentUserService;
 
+  /** Creates the {@code CommerceCatalogController} with the collaborators it depends on. */
   public CommerceCatalogController(
       CommerceQueryService commerceQueryService,
       CommerceCommandService commerceCommandService,
@@ -82,6 +84,7 @@ public class CommerceCatalogController {
             .toList());
   }
 
+  /** Get store product by identifier. */
   @GetMapping("/products/{productId}")
   @Operation(summary = "Get store product by identifier")
   @ApiResponse(
@@ -100,6 +103,7 @@ public class CommerceCatalogController {
         .orElseGet(() -> ResponseEntity.notFound().build());
   }
 
+  /** Create store product. */
   @PostMapping("/products")
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Create store product")
@@ -118,6 +122,7 @@ public class CommerceCatalogController {
         result, CommerceResourceAssembler::toResource, HttpStatus.CREATED);
   }
 
+  /** Update store product. */
   @PutMapping("/products/{productId}")
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Update store product")
@@ -137,6 +142,7 @@ public class CommerceCatalogController {
         result, CommerceResourceAssembler::toResource, HttpStatus.OK);
   }
 
+  /** Delete store product. */
   @DeleteMapping({"/products/{productId}", "/products/"})
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete store product")
@@ -189,6 +195,7 @@ public class CommerceCatalogController {
             .toList());
   }
 
+  /** Create redeemable coupon. */
   @PostMapping("/coupons")
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Create redeemable coupon")
@@ -207,6 +214,7 @@ public class CommerceCatalogController {
         result, CommerceResourceAssembler::toResource, HttpStatus.CREATED);
   }
 
+  /** Update redeemable coupon. */
   @PutMapping("/coupons/{couponId}")
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Update redeemable coupon")
@@ -226,6 +234,7 @@ public class CommerceCatalogController {
         result, CommerceResourceAssembler::toResource, HttpStatus.OK);
   }
 
+  /** Delete redeemable coupon. */
   @DeleteMapping({"/coupons/{couponId}", "/coupons/"})
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete redeemable coupon")

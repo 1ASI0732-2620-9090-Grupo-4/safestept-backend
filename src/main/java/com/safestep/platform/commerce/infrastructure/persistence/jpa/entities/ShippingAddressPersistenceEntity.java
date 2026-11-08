@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+/** JPA entity that stores the shipping address data. */
 @Entity
 @Table(name = "shipping_addresses")
 public class ShippingAddressPersistenceEntity extends AuditableAbstractPersistenceEntity {

@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+/** JPA entity that stores the product recommendation data. */
 @Entity
 @Table(name = "product_recommendations")
 public class ProductRecommendationPersistenceEntity extends AuditableAbstractPersistenceEntity {

@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 
+/** JPA entity that stores the emergency kit data. */
 @Entity
 @Table(name = "emergency_kits")
 public class EmergencyKitPersistenceEntity extends AuditableAbstractPersistenceEntity {

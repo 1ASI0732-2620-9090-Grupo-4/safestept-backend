@@ -3,6 +3,7 @@ package com.safestep.platform.gamification.domain.model.aggregates;
 import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import java.time.Instant;
 
+/** Aggregate root that models the coin spend of the gamification bounded context. */
 public class CoinSpend extends AbstractDomainAggregateRoot<CoinSpend> {
   private Long id;
   private final String externalId;
@@ -12,6 +13,7 @@ public class CoinSpend extends AbstractDomainAggregateRoot<CoinSpend> {
   private final int amount;
   private final Instant spentAt;
 
+  /** Creates a new {@code CoinSpend} with the given values. */
   public CoinSpend(
       Long id,
       String externalId,

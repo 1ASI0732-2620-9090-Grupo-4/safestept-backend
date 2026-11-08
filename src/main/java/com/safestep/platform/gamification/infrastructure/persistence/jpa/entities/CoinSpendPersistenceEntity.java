@@ -6,6 +6,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.time.Instant;
 
+/** JPA entity that stores the coin spend data. */
 @Entity
 @Table(name = "coin_spends")
 public class CoinSpendPersistenceEntity extends AuditableAbstractPersistenceEntity {

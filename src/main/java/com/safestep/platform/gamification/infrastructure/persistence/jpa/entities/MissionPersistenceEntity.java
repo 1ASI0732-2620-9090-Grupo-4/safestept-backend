@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+/** JPA entity that stores the mission data. */
 @Entity
 @Table(name = "missions")
 public class MissionPersistenceEntity extends AuditableAbstractPersistenceEntity {

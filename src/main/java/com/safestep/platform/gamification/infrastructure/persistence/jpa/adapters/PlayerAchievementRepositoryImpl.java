@@ -10,17 +10,20 @@ import java.util.HashSet;
 import java.util.Set;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link PlayerAchievementRepository} on top of Spring Data. */
 @Repository
 public class PlayerAchievementRepositoryImpl implements PlayerAchievementRepository {
   private final UserMissionProgressPersistenceRepository missions;
   private final UserBadgePersistenceRepository badges;
 
+  /** Creates the {@code PlayerAchievementRepositoryImpl} with the collaborators it depends on. */
   public PlayerAchievementRepositoryImpl(
       UserMissionProgressPersistenceRepository m, UserBadgePersistenceRepository b) {
     missions = m;
     badges = b;
   }
 
+  /** Advances the mission. */
   public void advanceMission(String u, String id, int goal) {
     var e =
         missions
@@ -37,6 +40,7 @@ public class PlayerAchievementRepositoryImpl implements PlayerAchievementReposit
     missions.save(e);
   }
 
+  /** Returns the progress the given user has made on the given mission. */
   public int missionProgress(String u, String id) {
     return missions
         .findByUsernameAndMissionExternalId(u, id)
@@ -44,6 +48,7 @@ public class PlayerAchievementRepositoryImpl implements PlayerAchievementReposit
         .orElse(0);
   }
 
+  /** Unlocks the badge. */
   public void unlockBadge(String u, String id) {
     if (badges.existsByUsernameAndBadgeExternalId(u, id)) {
       return;
@@ -55,6 +60,7 @@ public class PlayerAchievementRepositoryImpl implements PlayerAchievementReposit
     badges.save(e);
   }
 
+  /** Returns the ids of the badges the given user has unlocked. */
   public Set<String> unlockedBadgeIds(String u) {
     var ids = new HashSet<String>();
     badges.findByUsername(u).forEach(e -> ids.add(e.getBadgeExternalId()));

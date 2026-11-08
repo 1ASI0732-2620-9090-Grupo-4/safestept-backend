@@ -12,6 +12,10 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Event handler of the gamification bounded context: simulation attempt completed integration
+ * event.
+ */
 @Component
 public class SimulationAttemptCompletedIntegrationEventHandler {
   private final PlayerProgressRepository progress;
@@ -20,6 +24,10 @@ public class SimulationAttemptCompletedIntegrationEventHandler {
   private final MissionRepository missions;
   private final BadgeRepository badges;
 
+  /**
+   * Creates the {@code SimulationAttemptCompletedIntegrationEventHandler} with the collaborators it
+   * depends on.
+   */
   public SimulationAttemptCompletedIntegrationEventHandler(
       PlayerProgressRepository p,
       CoinTransactionRepository t,
@@ -33,6 +41,7 @@ public class SimulationAttemptCompletedIntegrationEventHandler {
     badges = b;
   }
 
+  /** Handles the simulation attempt completed integration event. */
   @EventListener
   @Transactional
   public void on(SimulationAttemptCompletedIntegrationEvent event) {

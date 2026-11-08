@@ -7,14 +7,17 @@ import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositorie
 import java.util.List;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link PaymentMethodRepository} on top of Spring Data. */
 @Repository
 public class PaymentMethodRepositoryImpl implements PaymentMethodRepository {
   private final PaymentMethodPersistenceRepository repository;
 
+  /** Creates the {@code PaymentMethodRepositoryImpl} with the collaborators it depends on. */
   public PaymentMethodRepositoryImpl(PaymentMethodPersistenceRepository repository) {
     this.repository = repository;
   }
 
+  /** Finds all payment methods. */
   public List<PaymentMethod> findAll() {
     return repository.findAll().stream()
         .map(
@@ -30,6 +33,7 @@ public class PaymentMethodRepositoryImpl implements PaymentMethodRepository {
         .toList();
   }
 
+  /** Saves the given payment method. */
   public void save(PaymentMethod v) {
     var e = new PaymentMethodPersistenceEntity();
     e.setExternalId(v.externalId());
@@ -41,6 +45,7 @@ public class PaymentMethodRepositoryImpl implements PaymentMethodRepository {
     repository.save(e);
   }
 
+  /** Checks whether a payment method exists for the given external id. */
   public boolean existsByExternalId(String id) {
     return repository.existsByExternalId(id);
   }
