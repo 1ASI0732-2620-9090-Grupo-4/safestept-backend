@@ -90,7 +90,7 @@ public class AuthenticationController {
             description = "User not found with provided username",
             content = @Content(mediaType = "application/json"))
       })
-  public ResponseEntity<?> signIn(@Valid @RequestBody SignInResource signInResource) {
+  public ResponseEntity<Object> signIn(@Valid @RequestBody SignInResource signInResource) {
     var signInCommand = SignInCommandFromResourceAssembler.toCommandFromResource(signInResource);
     var result = userCommandService.handle(signInCommand);
     return ResponseEntityAssembler.toResponseEntityFromResult(
@@ -130,7 +130,7 @@ public class AuthenticationController {
             description = "Conflict - username already taken",
             content = @Content(mediaType = "application/json"))
       })
-  public ResponseEntity<?> signUp(@Valid @RequestBody SignUpResource signUpResource) {
+  public ResponseEntity<Object> signUp(@Valid @RequestBody SignUpResource signUpResource) {
     var signUpCommand = SignUpCommandFromResourceAssembler.toCommandFromResource(signUpResource);
     var result = userCommandService.handle(signUpCommand);
     return ResponseEntityAssembler.toResponseEntityFromResult(
@@ -157,7 +157,7 @@ public class AuthenticationController {
             description = "Invalid refresh token or malformed request",
             content = @Content(mediaType = "application/json"))
       })
-  public ResponseEntity<?> refreshToken(
+  public ResponseEntity<Object> refreshToken(
       @Valid @RequestBody RefreshTokenResource refreshTokenResource) {
     var command =
         RefreshTokenCommandFromResourceAssembler.toCommandFromResource(refreshTokenResource);
@@ -187,7 +187,7 @@ public class AuthenticationController {
             description = "Invalid refresh token or malformed request",
             content = @Content(mediaType = "application/json"))
       })
-  public ResponseEntity<?> logout(@Valid @RequestBody LogoutResource logoutResource) {
+  public ResponseEntity<Object> logout(@Valid @RequestBody LogoutResource logoutResource) {
     var command = LogoutCommandFromResourceAssembler.toCommandFromResource(logoutResource);
     var result = userCommandService.handle(command);
     return ResponseEntityAssembler.toResponseEntityFromResult(
@@ -219,7 +219,7 @@ public class AuthenticationController {
             description = "User not found",
             content = @Content(mediaType = "application/json"))
       })
-  public ResponseEntity<?> forgotPassword(
+  public ResponseEntity<Object> forgotPassword(
       @Valid @RequestBody ForgotPasswordResource forgotPasswordResource) {
     var command =
         ForgotPasswordCommandFromResourceAssembler.toCommandFromResource(forgotPasswordResource);
@@ -253,7 +253,7 @@ public class AuthenticationController {
             description = "Invalid reset token or malformed request",
             content = @Content(mediaType = "application/json"))
       })
-  public ResponseEntity<?> resetPassword(
+  public ResponseEntity<Object> resetPassword(
       @Valid @RequestBody ResetPasswordResource resetPasswordResource) {
     var command =
         ResetPasswordCommandFromResourceAssembler.toCommandFromResource(resetPasswordResource);

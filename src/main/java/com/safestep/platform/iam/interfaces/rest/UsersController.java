@@ -154,7 +154,7 @@ public class UsersController {
             content = @Content),
         @ApiResponse(responseCode = "404", description = "User not found", content = @Content)
       })
-  public ResponseEntity<?> updateUserStatus(
+  public ResponseEntity<Object> updateUserStatus(
       @PathVariable
           @Parameter(description = "Unique user identifier", example = "1", required = true)
           Long userId,
@@ -197,7 +197,7 @@ public class UsersController {
             description = "Business rule violation - self role removal or last admin removal",
             content = @Content)
       })
-  public ResponseEntity<?> updateUserRoles(
+  public ResponseEntity<Object> updateUserRoles(
       @PathVariable
           @Parameter(description = "Unique user identifier", example = "1", required = true)
           Long userId,

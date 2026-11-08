@@ -24,7 +24,7 @@ public final class ResponseEntityAssembler {
    * @param <R> success response resource type
    * @return response entity for success or failure
    */
-  public static <T, R> ResponseEntity<?> toResponseEntityFromResult(
+  public static <T, R> ResponseEntity<Object> toResponseEntityFromResult(
       Result<T, ApplicationError> result,
       Function<T, R> successResourceAssembler,
       HttpStatusCode successStatus) {

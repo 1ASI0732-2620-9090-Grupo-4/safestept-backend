@@ -82,10 +82,10 @@ public class SimulationsController {
               mediaType = "application/json",
               schema = @Schema(implementation = SimulationResource.class)))
   @ApiResponse(responseCode = "404", description = "Simulation not found")
-  public ResponseEntity<?> getSimulationById(@PathVariable String simulationId) {
+  public ResponseEntity<Object> getSimulationById(@PathVariable String simulationId) {
     return simulationQueryService
         .handle(new GetSimulationBySlugQuery(simulationId))
-        .<ResponseEntity<?>>map(
+        .<ResponseEntity<Object>>map(
             value -> ResponseEntity.ok(SimulationResourceAssembler.toResource(value)))
         .orElseGet(() -> ResponseEntity.notFound().build());
   }
@@ -101,7 +101,7 @@ public class SimulationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = SimulationResource.class)))
-  public ResponseEntity<?> createSimulation(@Valid @RequestBody SimulationResource resource) {
+  public ResponseEntity<Object> createSimulation(@Valid @RequestBody SimulationResource resource) {
     var result =
         simulationCommandService.handle(
             new CreateSimulationCommand(SimulationResourceAssembler.toSimulation(resource)));
@@ -120,7 +120,7 @@ public class SimulationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = SimulationResource.class)))
-  public ResponseEntity<?> updateSimulation(
+  public ResponseEntity<Object> updateSimulation(
       @PathVariable String simulationId, @Valid @RequestBody SimulationResource resource) {
     var result =
         simulationCommandService.handle(
@@ -135,7 +135,8 @@ public class SimulationsController {
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete medical simulation")
   @ApiResponse(responseCode = "204", description = "Simulation deleted")
-  public ResponseEntity<?> deleteSimulation(@PathVariable(required = false) String simulationId) {
+  public ResponseEntity<Object> deleteSimulation(
+      @PathVariable(required = false) String simulationId) {
     return noContentFromResult(
         simulationCommandService.handle(
             new DeleteSimulationCommand(simulationId == null ? "" : simulationId)));
@@ -151,7 +152,7 @@ public class SimulationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = SimulationAttemptResource.class)))
-  public ResponseEntity<?> createAttempt(
+  public ResponseEntity<Object> createAttempt(
       @PathVariable String simulationId, @Valid @RequestBody CreateAttemptResource resource) {
     var result =
         simulationAttemptCommandService.handle(
@@ -173,7 +174,7 @@ public class SimulationsController {
               mediaType = "application/json",
               array =
                   @ArraySchema(schema = @Schema(implementation = SimulationAttemptResource.class))))
-  public ResponseEntity<?> getMyAttempts() {
+  public ResponseEntity<Object> getMyAttempts() {
     return ResponseEntity.ok(
         simulationQueryService
             .handle(new GetAttemptsByUsernameQuery(currentUserService.username()))
@@ -182,7 +183,7 @@ public class SimulationsController {
             .toList());
   }
 
-  private ResponseEntity<?> noContentFromResult(Result<String, ApplicationError> result) {
+  private ResponseEntity<Object> noContentFromResult(Result<String, ApplicationError> result) {
     return switch (result) {
       case Result.Success<String, ApplicationError> ignored -> ResponseEntity.noContent().build();
       case Result.Failure<String, ApplicationError> failure ->

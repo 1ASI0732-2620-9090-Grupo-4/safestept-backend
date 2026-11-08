@@ -27,8 +27,7 @@ public final class ErrorResponseAssembler {
    * @param error the ApplicationError to map
    * @return a ResponseEntity with the appropriate HTTP status and error resource
    */
-  public static ResponseEntity<ErrorResource> toErrorResponseFromApplicationError(
-      ApplicationError error) {
+  public static ResponseEntity<Object> toErrorResponseFromApplicationError(ApplicationError error) {
     HttpStatusCode status = toStatusFromErrorCode(error.code());
     String localizedMessage = toLocalizedMessageFromApplicationError(error);
     ErrorResource resource = new ErrorResource(error.code(), localizedMessage, error.details());

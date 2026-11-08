@@ -77,7 +77,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = ProductResource.class))))
-  public ResponseEntity<?> getProducts() {
+  public ResponseEntity<Object> getProducts() {
     return ResponseEntity.ok(
         commerceQueryService.handle(new GetProductsQuery()).stream()
             .map(CommerceResourceAssembler::toResource)
@@ -95,11 +95,11 @@ public class CommerceCatalogController {
               mediaType = "application/json",
               schema = @Schema(implementation = ProductResource.class)))
   @ApiResponse(responseCode = "404", description = "Product not found")
-  public ResponseEntity<?> getProductById(@PathVariable String productId) {
+  public ResponseEntity<Object> getProductById(@PathVariable String productId) {
     return commerceQueryService
         .handle(new GetProductByIdQuery(productId))
         .map(CommerceResourceAssembler::toResource)
-        .<ResponseEntity<?>>map(ResponseEntity::ok)
+        .<ResponseEntity<Object>>map(ResponseEntity::ok)
         .orElseGet(() -> ResponseEntity.notFound().build());
   }
 
@@ -114,7 +114,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = ProductResource.class)))
-  public ResponseEntity<?> createProduct(@Valid @RequestBody ProductResource payload) {
+  public ResponseEntity<Object> createProduct(@Valid @RequestBody ProductResource payload) {
     var result =
         commerceCommandService.handle(
             new CreateProductCommand(CommerceResourceAssembler.toProduct(payload)));
@@ -133,7 +133,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = ProductResource.class)))
-  public ResponseEntity<?> updateProduct(
+  public ResponseEntity<Object> updateProduct(
       @PathVariable String productId, @Valid @RequestBody ProductResource payload) {
     var result =
         commerceCommandService.handle(
@@ -147,7 +147,7 @@ public class CommerceCatalogController {
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete store product")
   @ApiResponse(responseCode = "204", description = "Product deleted")
-  public ResponseEntity<?> deleteProduct(@PathVariable(required = false) String productId) {
+  public ResponseEntity<Object> deleteProduct(@PathVariable(required = false) String productId) {
     return noContentFromResult(
         commerceCommandService.handle(
             new DeleteProductCommand(productId == null ? "" : productId)));
@@ -162,7 +162,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = Category.class))))
-  public ResponseEntity<?> getCategories() {
+  public ResponseEntity<Object> getCategories() {
     return ResponseEntity.ok(commerceQueryService.handle(new GetCategoriesQuery()));
   }
 
@@ -175,7 +175,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = EmergencyKit.class))))
-  public ResponseEntity<?> getEmergencyKits() {
+  public ResponseEntity<Object> getEmergencyKits() {
     return ResponseEntity.ok(commerceQueryService.handle(new GetEmergencyKitsQuery()));
   }
 
@@ -188,7 +188,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = CouponResource.class))))
-  public ResponseEntity<?> getCoupons() {
+  public ResponseEntity<Object> getCoupons() {
     return ResponseEntity.ok(
         commerceQueryService.handle(new GetCouponsQuery()).stream()
             .map(CommerceResourceAssembler::toResource)
@@ -206,7 +206,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = CouponResource.class)))
-  public ResponseEntity<?> createCoupon(@Valid @RequestBody CouponResource payload) {
+  public ResponseEntity<Object> createCoupon(@Valid @RequestBody CouponResource payload) {
     var result =
         commerceCommandService.handle(
             new CreateCouponCommand(CommerceResourceAssembler.toCoupon(payload)));
@@ -225,7 +225,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = CouponResource.class)))
-  public ResponseEntity<?> updateCoupon(
+  public ResponseEntity<Object> updateCoupon(
       @PathVariable String couponId, @Valid @RequestBody CouponResource payload) {
     var result =
         commerceCommandService.handle(
@@ -239,7 +239,7 @@ public class CommerceCatalogController {
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete redeemable coupon")
   @ApiResponse(responseCode = "204", description = "Coupon deleted")
-  public ResponseEntity<?> deleteCoupon(@PathVariable(required = false) String couponId) {
+  public ResponseEntity<Object> deleteCoupon(@PathVariable(required = false) String couponId) {
     return noContentFromResult(
         commerceCommandService.handle(new DeleteCouponCommand(couponId == null ? "" : couponId)));
   }
@@ -253,7 +253,7 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = ProductRecommendation.class))))
-  public ResponseEntity<?> getMyRecommendations() {
+  public ResponseEntity<Object> getMyRecommendations() {
     return ResponseEntity.ok(
         commerceQueryService.handle(new GetRecommendationsQuery(currentUserService.username())));
   }
@@ -267,11 +267,11 @@ public class CommerceCatalogController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(type = "object"))))
-  public ResponseEntity<?> getReviews() {
+  public ResponseEntity<Object> getReviews() {
     return ResponseEntity.ok(List.of());
   }
 
-  private ResponseEntity<?> noContentFromResult(Result<String, ApplicationError> result) {
+  private ResponseEntity<Object> noContentFromResult(Result<String, ApplicationError> result) {
     return switch (result) {
       case Result.Success<String, ApplicationError> ignored -> ResponseEntity.noContent().build();
       case Result.Failure<String, ApplicationError> failure ->

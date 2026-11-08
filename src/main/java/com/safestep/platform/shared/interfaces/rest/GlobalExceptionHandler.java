@@ -1,7 +1,6 @@
 package com.safestep.platform.shared.interfaces.rest;
 
 import com.safestep.platform.shared.application.result.ApplicationError;
-import com.safestep.platform.shared.interfaces.rest.resources.ErrorResource;
 import com.safestep.platform.shared.interfaces.rest.transform.ErrorResponseAssembler;
 import java.text.MessageFormat;
 import java.util.MissingResourceException;
@@ -36,7 +35,7 @@ public class GlobalExceptionHandler {
    * @return error response with BAD_REQUEST status
    */
   @ExceptionHandler(MethodArgumentNotValidException.class)
-  public ResponseEntity<?> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
+  public ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
     var fieldErrors = ex.getBindingResult().getFieldErrors();
     var validationPrefix = resolveMessageOrDefault("validation.field.prefix", "Field");
     var errorDetails =
@@ -64,7 +63,7 @@ public class GlobalExceptionHandler {
    * @return error response with BAD_REQUEST status
    */
   @ExceptionHandler(IllegalArgumentException.class)
-  public ResponseEntity<?> handleIllegalArgumentException(IllegalArgumentException ex) {
+  public ResponseEntity<Object> handleIllegalArgumentException(IllegalArgumentException ex) {
     var applicationError =
         ApplicationError.validationError(
             resolveMessageOrDefault("validation.request.argument", "request-argument"),
@@ -83,8 +82,7 @@ public class GlobalExceptionHandler {
    * @return error response with BAD_REQUEST status
    */
   @ExceptionHandler(HttpMessageNotReadableException.class)
-  public ResponseEntity<ErrorResource> handleHttpMessageNotReadable(
-      HttpMessageNotReadableException ex) {
+  public ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex) {
     var applicationError =
         ApplicationError.validationError(
             "request-body",
@@ -95,7 +93,7 @@ public class GlobalExceptionHandler {
 
   /** Translates the handled exception into an error response. */
   @ExceptionHandler(AccessDeniedException.class)
-  public ResponseEntity<?> handleAccessDeniedException(AccessDeniedException ex) {
+  public ResponseEntity<Object> handleAccessDeniedException(AccessDeniedException ex) {
     var applicationError =
         ApplicationError.forbidden(
             "resource", ex.getMessage() != null ? ex.getMessage() : "Insufficient permissions");
@@ -110,7 +108,7 @@ public class GlobalExceptionHandler {
    * @return error response with INTERNAL_SERVER_ERROR status
    */
   @ExceptionHandler(RuntimeException.class)
-  public ResponseEntity<?> handleRuntimeException(RuntimeException ex) {
+  public ResponseEntity<Object> handleRuntimeException(RuntimeException ex) {
     LOGGER.error("Unexpected runtime exception", ex);
     var applicationError =
         ApplicationError.unexpected(
@@ -127,7 +125,7 @@ public class GlobalExceptionHandler {
    * @return error response with INTERNAL_SERVER_ERROR status
    */
   @ExceptionHandler(Exception.class)
-  public ResponseEntity<?> handleException(Exception ex) {
+  public ResponseEntity<Object> handleException(Exception ex) {
     LOGGER.error("Unexpected exception", ex);
     var applicationError =
         ApplicationError.unexpected(

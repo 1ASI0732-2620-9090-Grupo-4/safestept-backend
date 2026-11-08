@@ -76,7 +76,7 @@ public class ProfilesController {
               mediaType = "application/json",
               schema = @Schema(implementation = ProfileResource.class)))
   @ApiResponse(responseCode = "404", description = "Profile not found", content = @Content)
-  public ResponseEntity<?> getMyProfile() {
+  public ResponseEntity<Object> getMyProfile() {
     var profile =
         profileQueryService.handle(
             new GetProfileByEmailQuery(new EmailAddress(currentUserService.username())));
@@ -106,7 +106,7 @@ public class ProfilesController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = ProfileResource.class)))
-  public ResponseEntity<?> updateMyProfile(@Valid @RequestBody UpdateProfileResource payload) {
+  public ResponseEntity<Object> updateMyProfile(@Valid @RequestBody UpdateProfileResource payload) {
     var username = currentUserService.username();
     var email = payload.email() == null || payload.email().isBlank() ? username : payload.email();
     var profile =
@@ -166,7 +166,7 @@ public class ProfilesController {
             description = "Conflict - profile already exists",
             content = @Content)
       })
-  public ResponseEntity<?> createProfile(@Valid @RequestBody CreateProfileResource resource) {
+  public ResponseEntity<Object> createProfile(@Valid @RequestBody CreateProfileResource resource) {
     var createProfileCommand =
         CreateProfileCommandFromResourceAssembler.toCommandFromResource(resource);
     var result = profileCommandService.handle(createProfileCommand);
@@ -193,7 +193,7 @@ public class ProfilesController {
             content = @Content(schema = @Schema(implementation = ProfileResource.class))),
         @ApiResponse(responseCode = "404", description = "Profile not found", content = @Content)
       })
-  public ResponseEntity<?> getProfileById(
+  public ResponseEntity<Object> getProfileById(
       @PathVariable
           @Parameter(description = "Profile unique identifier", example = "1", required = true)
           Long profileId) {

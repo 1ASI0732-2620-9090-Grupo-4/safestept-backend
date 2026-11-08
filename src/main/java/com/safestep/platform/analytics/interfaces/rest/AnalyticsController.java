@@ -45,7 +45,7 @@ public class AnalyticsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = AnalyticsSummary.class)))
-  public ResponseEntity<?> getMySummary() {
+  public ResponseEntity<Object> getMySummary() {
     return ResponseEntity.ok(
         analyticsQueryService.handle(new GetSummaryQuery(currentUserService.username())));
   }
@@ -59,7 +59,7 @@ public class AnalyticsController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = ProgressVisual.class))))
-  public ResponseEntity<?> getMyProgress() {
+  public ResponseEntity<Object> getMyProgress() {
     return ResponseEntity.ok(
         analyticsQueryService.handle(new GetProgressQuery(currentUserService.username())));
   }
@@ -73,7 +73,7 @@ public class AnalyticsController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = Certificate.class))))
-  public ResponseEntity<?> getMyCertificates() {
+  public ResponseEntity<Object> getMyCertificates() {
     return ResponseEntity.ok(
         analyticsQueryService.handle(new GetCertificatesQuery(currentUserService.username())));
   }

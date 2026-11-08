@@ -81,7 +81,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = CartItemResource.class))))
-  public ResponseEntity<?> getMyCart() {
+  public ResponseEntity<Object> getMyCart() {
     return ResponseEntity.ok(
         commerceQueryService
             .handle(new GetCartByUsernameQuery(currentUserService.username()))
@@ -100,7 +100,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = CartItemResource.class)))
-  public ResponseEntity<?> addCartItem(@Valid @RequestBody AddCartItemResource payload) {
+  public ResponseEntity<Object> addCartItem(@Valid @RequestBody AddCartItemResource payload) {
     var result =
         commerceCommandService.handle(
             new AddCartItemCommand(
@@ -119,7 +119,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = CartItemResource.class)))
-  public ResponseEntity<?> updateCartItem(
+  public ResponseEntity<Object> updateCartItem(
       @PathVariable String itemId, @Valid @RequestBody UpdateCartItemResource payload) {
     var result =
         commerceCommandService.handle(
@@ -132,7 +132,7 @@ public class CommerceOperationsController {
   @DeleteMapping("/cart/items/{itemId}")
   @Operation(summary = "Delete current user cart item")
   @ApiResponse(responseCode = "204", description = "Cart item deleted")
-  public ResponseEntity<?> deleteCartItem(@PathVariable String itemId) {
+  public ResponseEntity<Object> deleteCartItem(@PathVariable String itemId) {
     commerceCommandService.deleteCartItem(currentUserService.username(), itemId);
     return ResponseEntity.noContent().build();
   }
@@ -146,7 +146,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = OrderResource.class))))
-  public ResponseEntity<?> getMyOrders() {
+  public ResponseEntity<Object> getMyOrders() {
     return ResponseEntity.ok(
         commerceQueryService
             .handle(new GetOrdersByUsernameQuery(currentUserService.username()))
@@ -165,7 +165,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = OrderResource.class)))
-  public ResponseEntity<?> createOrder(@Valid @RequestBody CreateOrderResource payload) {
+  public ResponseEntity<Object> createOrder(@Valid @RequestBody CreateOrderResource payload) {
     var result =
         commerceCommandService.handle(
             new CreateOrderCommand(
@@ -186,7 +186,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = RedeemedCouponResource.class)))
-  public ResponseEntity<?> redeemCoupon(@PathVariable String couponId) {
+  public ResponseEntity<Object> redeemCoupon(@PathVariable String couponId) {
     var result =
         commerceCommandService.handle(
             new RedeemCouponCommand(currentUserService.username(), couponId));
@@ -204,7 +204,7 @@ public class CommerceOperationsController {
               mediaType = "application/json",
               array =
                   @ArraySchema(schema = @Schema(implementation = RedeemedCouponResource.class))))
-  public ResponseEntity<?> getMyRedeemedCoupons() {
+  public ResponseEntity<Object> getMyRedeemedCoupons() {
     return ResponseEntity.ok(
         commerceQueryService
             .handle(new GetRedeemedCouponsByUsernameQuery(currentUserService.username()))
@@ -222,7 +222,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = ShippingAddress.class))))
-  public ResponseEntity<?> getMyShippingAddresses() {
+  public ResponseEntity<Object> getMyShippingAddresses() {
     return ResponseEntity.ok(
         commerceQueryService.handle(new GetShippingAddressesQuery(currentUserService.username())));
   }
@@ -236,7 +236,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = PaymentMethod.class))))
-  public ResponseEntity<?> getPaymentMethods() {
+  public ResponseEntity<Object> getPaymentMethods() {
     return ResponseEntity.ok(commerceQueryService.handle(new GetPaymentMethodsQuery()));
   }
 
@@ -250,7 +250,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = StripeCheckoutSessionResource.class)))
-  public ResponseEntity<?> createStripeCheckoutSession(@PathVariable String orderId) {
+  public ResponseEntity<Object> createStripeCheckoutSession(@PathVariable String orderId) {
     var result =
         commerceCommandService.handle(
             new CreateStripeCheckoutSessionCommand(currentUserService.username(), orderId));
@@ -270,7 +270,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = OrderResource.class)))
-  public ResponseEntity<?> confirmStripePayment(
+  public ResponseEntity<Object> confirmStripePayment(
       @PathVariable String orderId, @RequestParam("sessionId") String sessionId) {
     var result =
         commerceCommandService.handle(
@@ -289,7 +289,7 @@ public class CommerceOperationsController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = OrderResource.class)))
-  public ResponseEntity<?> cancelStripePayment(
+  public ResponseEntity<Object> cancelStripePayment(
       @PathVariable String orderId,
       @RequestParam(value = "sessionId", required = false) String sessionId) {
     var result =
@@ -310,7 +310,7 @@ public class CommerceOperationsController {
               mediaType = "application/json",
               schema = @Schema(implementation = StripeWebhookResponseResource.class)))
   @ApiResponse(responseCode = "204", description = "Event ignored")
-  public ResponseEntity<?> captureStripeWebhook(
+  public ResponseEntity<Object> captureStripeWebhook(
       @RequestBody String payload,
       @RequestHeader(value = "Stripe-Signature", required = false) String signature) {
     var result = commerceCommandService.handle(new CaptureStripeWebhookCommand(payload, signature));

@@ -75,7 +75,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = SummaryResource.class)))
-  public ResponseEntity<?> getMySummary() {
+  public ResponseEntity<Object> getMySummary() {
     return ResponseEntity.ok(
         GamificationResourceAssembler.toResource(
             gamificationQueryService.handle(new GetSummaryQuery(currentUserService.username()))));
@@ -91,7 +91,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = MissionResource.class))))
-  public ResponseEntity<?> getMissions() {
+  public ResponseEntity<Object> getMissions() {
     var username = currentUserService.username();
     return ResponseEntity.ok(
         gamificationQueryService.handle(new GetMissionsQuery()).stream()
@@ -115,7 +115,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = MissionResource.class)))
-  public ResponseEntity<?> createMission(@Valid @RequestBody MissionResource payload) {
+  public ResponseEntity<Object> createMission(@Valid @RequestBody MissionResource payload) {
     var result =
         gamificationCommandService.handle(
             new CreateMissionCommand(GamificationResourceAssembler.toMission(payload)));
@@ -136,7 +136,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = MissionResource.class)))
-  public ResponseEntity<?> updateMission(
+  public ResponseEntity<Object> updateMission(
       @PathVariable String missionId, @Valid @RequestBody MissionResource payload) {
     var result =
         gamificationCommandService.handle(
@@ -150,7 +150,7 @@ public class GamificationController {
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete mission")
   @ApiResponse(responseCode = "204", description = "Mission deleted")
-  public ResponseEntity<?> deleteMission(@PathVariable(required = false) String missionId) {
+  public ResponseEntity<Object> deleteMission(@PathVariable(required = false) String missionId) {
     return noContentFromResult(
         gamificationCommandService.handle(
             new DeleteMissionCommand(missionId == null ? "" : missionId)));
@@ -166,7 +166,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = BadgeResource.class))))
-  public ResponseEntity<?> getMyBadges() {
+  public ResponseEntity<Object> getMyBadges() {
     var username = currentUserService.username();
     var unlocked = gamificationQueryService.handle(new GetUnlockedBadgeIdsQuery(username));
     return ResponseEntity.ok(
@@ -189,7 +189,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = BadgeResource.class)))
-  public ResponseEntity<?> createBadge(@Valid @RequestBody BadgeResource payload) {
+  public ResponseEntity<Object> createBadge(@Valid @RequestBody BadgeResource payload) {
     var result =
         gamificationCommandService.handle(
             new CreateBadgeCommand(GamificationResourceAssembler.toBadge(payload)));
@@ -210,7 +210,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               schema = @Schema(implementation = BadgeResource.class)))
-  public ResponseEntity<?> updateBadge(
+  public ResponseEntity<Object> updateBadge(
       @PathVariable String badgeId, @Valid @RequestBody BadgeResource payload) {
     var result =
         gamificationCommandService.handle(
@@ -224,7 +224,7 @@ public class GamificationController {
   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
   @Operation(summary = "Delete badge")
   @ApiResponse(responseCode = "204", description = "Badge deleted")
-  public ResponseEntity<?> deleteBadge(@PathVariable(required = false) String badgeId) {
+  public ResponseEntity<Object> deleteBadge(@PathVariable(required = false) String badgeId) {
     return noContentFromResult(
         gamificationCommandService.handle(new DeleteBadgeCommand(badgeId == null ? "" : badgeId)));
   }
@@ -239,7 +239,7 @@ public class GamificationController {
           @Content(
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = LeaderboardResource.class))))
-  public ResponseEntity<?> getLeaderboard() {
+  public ResponseEntity<Object> getLeaderboard() {
     var players = gamificationQueryService.handle(new GetLeaderboardQuery());
     var resources =
         java.util.stream.IntStream.range(0, players.size())
@@ -259,7 +259,7 @@ public class GamificationController {
               mediaType = "application/json",
               array =
                   @ArraySchema(schema = @Schema(implementation = CoinTransactionResource.class))))
-  public ResponseEntity<?> getMyCoinTransactions() {
+  public ResponseEntity<Object> getMyCoinTransactions() {
     return ResponseEntity.ok(
         gamificationQueryService
             .handle(new GetCoinTransactionsQuery(currentUserService.username()))
@@ -268,7 +268,7 @@ public class GamificationController {
             .toList());
   }
 
-  private ResponseEntity<?> noContentFromResult(Result<String, ApplicationError> result) {
+  private ResponseEntity<Object> noContentFromResult(Result<String, ApplicationError> result) {
     return switch (result) {
       case Result.Success<String, ApplicationError> ignored -> ResponseEntity.noContent().build();
       case Result.Failure<String, ApplicationError> failure ->
