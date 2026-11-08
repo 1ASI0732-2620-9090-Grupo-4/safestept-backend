@@ -1,7 +1,7 @@
 package com.safestep.platform.iam.infrastructure.authorization.sfs.configuration;
 
 import com.safestep.platform.iam.infrastructure.authorization.sfs.pipeline.BearerAuthorizationRequestFilter;
-import com.safestep.platform.iam.infrastructure.hashing.bcrypt.BCryptHashingService;
+import com.safestep.platform.iam.infrastructure.hashing.bcrypt.BcryptHashingService;
 import com.safestep.platform.iam.infrastructure.tokens.jwt.BearerTokenService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -36,7 +36,7 @@ public class WebSecurityConfiguration {
 
   private final BearerTokenService tokenService;
 
-  private final BCryptHashingService hashingService;
+  private final BcryptHashingService hashingService;
 
   private final AuthenticationEntryPoint unauthorizedRequestHandler;
 
@@ -157,7 +157,7 @@ public class WebSecurityConfiguration {
   public WebSecurityConfiguration(
       @Qualifier("defaultUserDetailsService") UserDetailsService userDetailsService,
       BearerTokenService tokenService,
-      BCryptHashingService hashingService,
+      BcryptHashingService hashingService,
       AuthenticationEntryPoint authenticationEntryPoint,
       @Value("${safestep.cors.allowed-origins:http://localhost:4200}")
           List<String> allowedOrigins) {

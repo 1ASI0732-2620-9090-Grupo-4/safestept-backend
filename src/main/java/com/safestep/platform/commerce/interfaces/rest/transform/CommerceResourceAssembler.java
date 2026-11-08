@@ -31,22 +31,6 @@ public final class CommerceResourceAssembler {
         p.getDescription());
   }
 
-  public static Product toProduct(ProductResource r) {
-    return new Product(
-        null,
-        r.id(),
-        r.name(),
-        r.category(),
-        r.type(),
-        r.price(),
-        r.oldPrice(),
-        r.rating(),
-        r.stock(),
-        r.imageUrl(),
-        r.description(),
-        r.tags());
-  }
-
   public static CouponResource toResource(Coupon c) {
     return new CouponResource(
         c.getExternalId(),
@@ -55,17 +39,6 @@ public final class CommerceResourceAssembler {
         c.getType().name(),
         c.getDiscountPercentage(),
         c.getMinPurchaseAmount());
-  }
-
-  public static Coupon toCoupon(CouponResource r) {
-    return new Coupon(
-        null,
-        r.id(),
-        r.title(),
-        r.costCoins(),
-        CouponType.from(r.type()),
-        r.discountPercentage(),
-        r.minPurchaseAmount());
   }
 
   public static RedeemedCouponResource toResource(RedeemedCoupon c) {
@@ -106,5 +79,32 @@ public final class CommerceResourceAssembler {
         o.finalTotal(),
         o.getAppliedDiscountPercentage(),
         o.getRedeemedCouponExternalId());
+  }
+
+  public static Product toProduct(ProductResource r) {
+    return new Product(
+        null,
+        r.id(),
+        r.name(),
+        r.category(),
+        r.type(),
+        r.price(),
+        r.oldPrice(),
+        r.rating(),
+        r.stock(),
+        r.imageUrl(),
+        r.description(),
+        r.tags());
+  }
+
+  public static Coupon toCoupon(CouponResource r) {
+    return new Coupon(
+        null,
+        r.id(),
+        r.title(),
+        r.costCoins(),
+        CouponType.from(r.type()),
+        r.discountPercentage(),
+        r.minPurchaseAmount());
   }
 }

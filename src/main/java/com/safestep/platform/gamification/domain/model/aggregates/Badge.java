@@ -5,7 +5,10 @@ import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggreg
 
 public class Badge extends AbstractDomainAggregateRoot<Badge> {
   private Long id;
-  private final String externalId, name, description, unlockRequirement;
+  private final String externalId;
+  private final String name;
+  private final String description;
+  private final String unlockRequirement;
   private final BadgeRarity rarity;
 
   public Badge(

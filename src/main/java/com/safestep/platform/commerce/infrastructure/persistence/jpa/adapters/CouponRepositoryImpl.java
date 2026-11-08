@@ -11,18 +11,18 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class CouponRepositoryImpl implements CouponRepository {
-  private final CouponPersistenceRepository r;
+  private final CouponPersistenceRepository repository;
 
-  public CouponRepositoryImpl(CouponPersistenceRepository r) {
-    this.r = r;
+  public CouponRepositoryImpl(CouponPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   public List<Coupon> findAll() {
-    return r.findAll().stream().map(this::toDomain).toList();
+    return repository.findAll().stream().map(this::toDomain).toList();
   }
 
   public Optional<Coupon> findByExternalId(String id) {
-    return r.findByExternalId(id).map(this::toDomain);
+    return repository.findByExternalId(id).map(this::toDomain);
   }
 
   public Coupon save(Coupon v) {
@@ -34,7 +34,7 @@ public class CouponRepositoryImpl implements CouponRepository {
     e.setType(v.getType().name());
     e.setDiscountPercentage(v.getDiscountPercentage());
     e.setMinPurchaseAmount(v.getMinPurchaseAmount());
-    var s = r.save(e);
+    var s = repository.save(e);
     v.setId(s.getId());
     return v;
   }
@@ -51,10 +51,10 @@ public class CouponRepositoryImpl implements CouponRepository {
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 
   public void delete(Coupon coupon) {
-    r.deleteById(coupon.getId());
+    repository.deleteById(coupon.getId());
   }
 }

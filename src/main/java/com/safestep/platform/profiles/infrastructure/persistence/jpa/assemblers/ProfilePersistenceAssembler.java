@@ -21,15 +21,6 @@ public final class ProfilePersistenceAssembler {
         toDomainFromPersistence(entity.getStreetAddress()));
   }
 
-  public static ProfilePersistenceEntity toPersistenceFromDomain(Profile profile) {
-    var entity = new ProfilePersistenceEntity();
-    entity.setId(profile.getId());
-    entity.setName(toPersistenceFromDomain(profile.getName()));
-    entity.setEmailAddress(new EmailAddressValue(profile.getEmailAddressValue().address()));
-    entity.setStreetAddress(toPersistenceFromDomain(profile.getStreetAddressValue()));
-    return entity;
-  }
-
   private static PersonName toDomainFromPersistence(PersonNamePersistenceEmbeddable value) {
     return value == null ? null : new PersonName(value.getFirstName(), value.getLastName());
   }
@@ -43,6 +34,15 @@ public final class ProfilePersistenceAssembler {
             value.getCity(),
             value.getPostalCode(),
             value.getCountry());
+  }
+
+  public static ProfilePersistenceEntity toPersistenceFromDomain(Profile profile) {
+    var entity = new ProfilePersistenceEntity();
+    entity.setId(profile.getId());
+    entity.setName(toPersistenceFromDomain(profile.getName()));
+    entity.setEmailAddress(new EmailAddressValue(profile.getEmailAddressValue().address()));
+    entity.setStreetAddress(toPersistenceFromDomain(profile.getStreetAddressValue()));
+    return entity;
   }
 
   private static PersonNamePersistenceEmbeddable toPersistenceFromDomain(PersonName value) {

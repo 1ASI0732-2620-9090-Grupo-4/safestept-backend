@@ -5,10 +5,15 @@ import com.safestep.platform.shared.domain.model.aggregates.AbstractDomainAggreg
 
 public class Mission extends AbstractDomainAggregateRoot<Mission> {
   private Long id;
-  private final String externalId, title;
+  private final String externalId;
+  private final String title;
   private final MissionCadence cadence;
-  private final int goal, rewardXp, rewardCoins;
-  private final String status, instructions, unlockRequirement;
+  private final int goal;
+  private final int rewardXp;
+  private final int rewardCoins;
+  private final String status;
+  private final String instructions;
+  private final String unlockRequirement;
 
   public Mission(
       Long id,

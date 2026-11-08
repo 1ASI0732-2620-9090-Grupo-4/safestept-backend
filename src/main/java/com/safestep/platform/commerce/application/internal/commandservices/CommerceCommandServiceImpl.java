@@ -133,11 +133,6 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     return Result.success(carts.save(found.get()));
   }
 
-  @Override
-  public void deleteCartItem(String u, String id) {
-    carts.findByExternalIdAndUsername(id, u).ifPresent(carts::delete);
-  }
-
   @Transactional
   @Override
   public Result<Order, ApplicationError> handle(CreateOrderCommand c) {
@@ -302,19 +297,6 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     return Result.success(orders.save(order.get()));
   }
 
-  private void releaseRedeemedCoupon(Order order) {
-    if (order.getRedeemedCouponExternalId() == null) {
-      return;
-    }
-    redeemedCoupons
-        .findByExternalId(order.getRedeemedCouponExternalId())
-        .ifPresent(
-            rc -> {
-              rc.release();
-              redeemedCoupons.save(rc);
-            });
-  }
-
   @Transactional
   @Override
   public Result<String, ApplicationError> handle(CaptureStripeWebhookCommand c) {
@@ -421,22 +403,6 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     return Result.success(coupons.save(coupon));
   }
 
-  private ApplicationError validateCouponDiscount(Coupon coupon) {
-    if (coupon.getDiscountPercentage() < 1 || coupon.getDiscountPercentage() > 100) {
-      return ApplicationError.validationError(
-          "coupon", "Discount percentage must be between 1 and 100");
-    }
-    if (coupon.getType()
-            == com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects
-                .CouponType.PERCENTAGE_OFF_MIN_PURCHASE
-        && (coupon.getMinPurchaseAmount() == null || coupon.getMinPurchaseAmount().signum() <= 0)) {
-      return ApplicationError.validationError(
-          "coupon",
-          "Minimum purchase amount is required and must be positive for this coupon type");
-    }
-    return null;
-  }
-
   @Override
   public Result<Coupon, ApplicationError> handle(UpdateCouponCommand c) {
     if (c.couponId() == null || c.couponId().isBlank()) {
@@ -508,5 +474,39 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
             null,
             RedemptionStatus.AVAILABLE);
     return Result.success(redeemedCoupons.save(redeemed));
+  }
+
+  @Override
+  public void deleteCartItem(String u, String id) {
+    carts.findByExternalIdAndUsername(id, u).ifPresent(carts::delete);
+  }
+
+  private void releaseRedeemedCoupon(Order order) {
+    if (order.getRedeemedCouponExternalId() == null) {
+      return;
+    }
+    redeemedCoupons
+        .findByExternalId(order.getRedeemedCouponExternalId())
+        .ifPresent(
+            rc -> {
+              rc.release();
+              redeemedCoupons.save(rc);
+            });
+  }
+
+  private ApplicationError validateCouponDiscount(Coupon coupon) {
+    if (coupon.getDiscountPercentage() < 1 || coupon.getDiscountPercentage() > 100) {
+      return ApplicationError.validationError(
+          "coupon", "Discount percentage must be between 1 and 100");
+    }
+    if (coupon.getType()
+            == com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects
+                .CouponType.PERCENTAGE_OFF_MIN_PURCHASE
+        && (coupon.getMinPurchaseAmount() == null || coupon.getMinPurchaseAmount().signum() <= 0)) {
+      return ApplicationError.validationError(
+          "coupon",
+          "Minimum purchase amount is required and must be positive for this coupon type");
+    }
+    return null;
   }
 }

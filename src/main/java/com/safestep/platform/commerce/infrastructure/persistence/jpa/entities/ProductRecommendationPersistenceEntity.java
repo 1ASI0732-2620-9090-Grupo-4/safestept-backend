@@ -11,7 +11,11 @@ public class ProductRecommendationPersistenceEntity extends AuditableAbstractPer
   @Column(unique = true, nullable = false)
   private String externalId;
 
-  private String username, productId, reason, relatedSimulationId, priority;
+  private String username;
+  private String productId;
+  private String reason;
+  private String relatedSimulationId;
+  private String priority;
   private boolean dismissed;
 
   public String getExternalId() {

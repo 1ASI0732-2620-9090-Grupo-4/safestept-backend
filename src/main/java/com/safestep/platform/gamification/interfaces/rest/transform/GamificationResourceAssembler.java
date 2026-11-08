@@ -39,20 +39,6 @@ public final class GamificationResourceAssembler {
         m.getUnlockRequirement());
   }
 
-  public static Mission toMission(MissionResource r) {
-    return new Mission(
-        null,
-        r.id(),
-        r.title(),
-        MissionCadence.from(r.cadence()),
-        r.goal(),
-        r.rewardXp(),
-        r.rewardCoins(),
-        r.status(),
-        r.instructions(),
-        r.unlockRequirement());
-  }
-
   public static BadgeResource toResource(Badge b, boolean unlocked) {
     return new BadgeResource(
         b.getExternalId(),
@@ -61,16 +47,6 @@ public final class GamificationResourceAssembler {
         unlocked,
         b.getDescription(),
         b.getUnlockRequirement());
-  }
-
-  public static Badge toBadge(BadgeResource r) {
-    return new Badge(
-        null,
-        r.id(),
-        r.name(),
-        BadgeRarity.from(r.rarity()),
-        r.description(),
-        r.unlockRequirement());
   }
 
   public static LeaderboardResource toResource(PlayerProgress p, int rank) {
@@ -89,5 +65,29 @@ public final class GamificationResourceAssembler {
         t.getEarnedCoins(),
         true,
         t.getCreatedAt());
+  }
+
+  public static Mission toMission(MissionResource r) {
+    return new Mission(
+        null,
+        r.id(),
+        r.title(),
+        MissionCadence.from(r.cadence()),
+        r.goal(),
+        r.rewardXp(),
+        r.rewardCoins(),
+        r.status(),
+        r.instructions(),
+        r.unlockRequirement());
+  }
+
+  public static Badge toBadge(BadgeResource r) {
+    return new Badge(
+        null,
+        r.id(),
+        r.name(),
+        BadgeRarity.from(r.rarity()),
+        r.description(),
+        r.unlockRequirement());
   }
 }

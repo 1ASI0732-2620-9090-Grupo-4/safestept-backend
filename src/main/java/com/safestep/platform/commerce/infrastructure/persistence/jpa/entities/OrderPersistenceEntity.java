@@ -135,7 +135,8 @@ public class OrderPersistenceEntity extends AuditableAbstractPersistenceEntity {
 
   @Embeddable
   public static class OrderItemEmbeddable {
-    private String productId, productName;
+    private String productId;
+    private String productName;
     private BigDecimal unitPrice;
     private int quantity;
 

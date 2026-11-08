@@ -14,10 +14,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class OrderRepositoryImpl implements OrderRepository {
-  private final OrderPersistenceRepository r;
+  private final OrderPersistenceRepository repository;
 
-  public OrderRepositoryImpl(OrderPersistenceRepository r) {
-    this.r = r;
+  public OrderRepositoryImpl(OrderPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   private Order domain(OrderPersistenceEntity e) {
@@ -68,27 +68,27 @@ public class OrderRepositoryImpl implements OrderRepository {
 
   @Transactional(readOnly = true)
   public List<Order> findByUsername(String u) {
-    return r.findByUsernameOrderByOrderedAtDesc(u).stream().map(this::domain).toList();
+    return repository.findByUsernameOrderByOrderedAtDesc(u).stream().map(this::domain).toList();
   }
 
   @Transactional(readOnly = true)
   public Optional<Order> findByExternalId(String id) {
-    return r.findByExternalId(id).map(this::domain);
+    return repository.findByExternalId(id).map(this::domain);
   }
 
   @Transactional(readOnly = true)
   public Optional<Order> findByStripeCheckoutSessionId(String sessionId) {
-    return r.findByStripeCheckoutSessionId(sessionId).map(this::domain);
+    return repository.findByStripeCheckoutSessionId(sessionId).map(this::domain);
   }
 
   @Transactional
   public Order save(Order d) {
-    var s = r.save(entity(d));
+    var s = repository.save(entity(d));
     d.setId(s.getId());
     return d;
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

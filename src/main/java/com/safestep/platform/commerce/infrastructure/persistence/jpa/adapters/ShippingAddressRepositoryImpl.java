@@ -9,14 +9,14 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class ShippingAddressRepositoryImpl implements ShippingAddressRepository {
-  private final ShippingAddressPersistenceRepository r;
+  private final ShippingAddressPersistenceRepository repository;
 
-  public ShippingAddressRepositoryImpl(ShippingAddressPersistenceRepository r) {
-    this.r = r;
+  public ShippingAddressRepositoryImpl(ShippingAddressPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   public List<ShippingAddress> findByUsername(String u) {
-    return r.findByUsername(u).stream()
+    return repository.findByUsername(u).stream()
         .map(
             e ->
                 new ShippingAddress(
@@ -54,10 +54,10 @@ public class ShippingAddressRepositoryImpl implements ShippingAddressRepository 
     e.setStreetNumber(v.getStreetNumber());
     e.setReference(v.getReference());
     e.setDefaultAddress(v.isDefaultAddress());
-    r.save(e);
+    repository.save(e);
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

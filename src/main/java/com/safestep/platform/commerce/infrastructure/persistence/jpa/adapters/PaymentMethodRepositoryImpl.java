@@ -9,14 +9,14 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class PaymentMethodRepositoryImpl implements PaymentMethodRepository {
-  private final PaymentMethodPersistenceRepository r;
+  private final PaymentMethodPersistenceRepository repository;
 
-  public PaymentMethodRepositoryImpl(PaymentMethodPersistenceRepository r) {
-    this.r = r;
+  public PaymentMethodRepositoryImpl(PaymentMethodPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   public List<PaymentMethod> findAll() {
-    return r.findAll().stream()
+    return repository.findAll().stream()
         .map(
             e ->
                 new PaymentMethod(
@@ -38,10 +38,10 @@ public class PaymentMethodRepositoryImpl implements PaymentMethodRepository {
     e.setDescription(v.description());
     e.setProcessingFee(v.processingFee());
     e.setAvailable(v.available());
-    r.save(e);
+    repository.save(e);
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

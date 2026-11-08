@@ -9,10 +9,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class CertificateRepositoryImpl implements CertificateRepository {
-  private final CertificatePersistenceRepository r;
+  private final CertificatePersistenceRepository repository;
 
-  public CertificateRepositoryImpl(CertificatePersistenceRepository r) {
-    this.r = r;
+  public CertificateRepositoryImpl(CertificatePersistenceRepository repository) {
+    this.repository = repository;
   }
 
   private Certificate domain(CertificatePersistenceEntity e) {
@@ -29,7 +29,7 @@ public class CertificateRepositoryImpl implements CertificateRepository {
   }
 
   public List<Certificate> findByUsername(String u) {
-    return r.findByUsernameOrderByIssuedAtDesc(u).stream().map(this::domain).toList();
+    return repository.findByUsernameOrderByIssuedAtDesc(u).stream().map(this::domain).toList();
   }
 
   public Certificate save(Certificate d) {
@@ -43,10 +43,10 @@ public class CertificateRepositoryImpl implements CertificateRepository {
     e.setVerificationCode(d.getVerificationCode());
     e.setQrCodeUrl(d.getQrCodeUrl());
     e.setDownloadablePdfUrl(d.getDownloadablePdfUrl());
-    return domain(r.save(e));
+    return domain(repository.save(e));
   }
 
   public boolean existsByVerificationCode(String c) {
-    return r.existsByVerificationCode(c);
+    return repository.existsByVerificationCode(c);
   }
 }

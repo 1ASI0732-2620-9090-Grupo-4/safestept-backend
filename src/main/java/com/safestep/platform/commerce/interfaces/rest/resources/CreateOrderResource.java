@@ -6,7 +6,8 @@ import jakarta.validation.constraints.Pattern;
 public record CreateOrderResource(
     @Pattern(
             regexp =
-                "PENDING|PAID|SHIPPED|DELIVERED|CANCELLED|Comprado|Pendiente|Enviado|Entregado|Cancelado",
+                "PENDING|PAID|SHIPPED|DELIVERED|CANCELLED|"
+                    + "Comprado|Pendiente|Enviado|Entregado|Cancelado",
             message = "{validation.pattern}")
         @Schema(
             description = "Initial order status",

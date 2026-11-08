@@ -12,18 +12,20 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class RedeemedCouponRepositoryImpl implements RedeemedCouponRepository {
-  private final RedeemedCouponPersistenceRepository r;
+  private final RedeemedCouponPersistenceRepository repository;
 
-  public RedeemedCouponRepositoryImpl(RedeemedCouponPersistenceRepository r) {
-    this.r = r;
+  public RedeemedCouponRepositoryImpl(RedeemedCouponPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   public Optional<RedeemedCoupon> findByExternalId(String id) {
-    return r.findByExternalId(id).map(this::toDomain);
+    return repository.findByExternalId(id).map(this::toDomain);
   }
 
   public List<RedeemedCoupon> findByUsername(String username) {
-    return r.findByUsernameOrderByRedeemedAtDesc(username).stream().map(this::toDomain).toList();
+    return repository.findByUsernameOrderByRedeemedAtDesc(username).stream()
+        .map(this::toDomain)
+        .toList();
   }
 
   public RedeemedCoupon save(RedeemedCoupon v) {
@@ -39,7 +41,7 @@ public class RedeemedCouponRepositoryImpl implements RedeemedCouponRepository {
     e.setRedeemedAt(v.getRedeemedAt());
     e.setUsedAt(v.getUsedAt());
     e.setStatus(v.getStatus().name());
-    var s = r.save(e);
+    var s = repository.save(e);
     v.setId(s.getId());
     return v;
   }
@@ -60,6 +62,6 @@ public class RedeemedCouponRepositoryImpl implements RedeemedCouponRepository {
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

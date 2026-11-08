@@ -8,8 +8,14 @@ import java.util.List;
 
 public class Product extends AbstractDomainAggregateRoot<Product> {
   private Long id;
-  private final String externalId, name, category, type, imageUrl, description;
-  private final BigDecimal price, oldPrice;
+  private final String externalId;
+  private final String name;
+  private final String category;
+  private final String type;
+  private final String imageUrl;
+  private final String description;
+  private final BigDecimal price;
+  private final BigDecimal oldPrice;
   private final double rating;
   private int stock;
   private final List<String> tags;

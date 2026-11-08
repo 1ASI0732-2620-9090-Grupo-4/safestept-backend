@@ -28,19 +28,6 @@ public final class GamificationPersistenceAssembler {
         e.getLastActivity());
   }
 
-  public static PlayerProgressPersistenceEntity toEntity(PlayerProgress d) {
-    var e = new PlayerProgressPersistenceEntity();
-    e.setId(d.getId());
-    e.setUsername(d.getUsername());
-    e.setLevel(d.getLevel());
-    e.setXp(d.getXp());
-    e.setSafeCoins(d.getSafeCoins());
-    e.setStreakDays(d.getStreakDays());
-    e.setCompletedSimulations(d.getCompletedSimulations());
-    e.setLastActivity(d.getLastActivity());
-    return e;
-  }
-
   public static Mission toDomain(MissionPersistenceEntity e) {
     return new Mission(
         e.getId(),
@@ -55,21 +42,6 @@ public final class GamificationPersistenceAssembler {
         e.getUnlockRequirement());
   }
 
-  public static MissionPersistenceEntity toEntity(Mission d) {
-    var e = new MissionPersistenceEntity();
-    e.setId(d.getId());
-    e.setExternalId(d.getExternalId());
-    e.setTitle(d.getTitle());
-    e.setCadence(d.getCadence().name());
-    e.setGoal(d.getGoal());
-    e.setRewardXp(d.getRewardXp());
-    e.setRewardCoins(d.getRewardCoins());
-    e.setStatus(d.getStatus());
-    e.setInstructions(d.getInstructions());
-    e.setUnlockRequirement(d.getUnlockRequirement());
-    return e;
-  }
-
   public static Badge toDomain(BadgePersistenceEntity e) {
     return new Badge(
         e.getId(),
@@ -78,17 +50,6 @@ public final class GamificationPersistenceAssembler {
         BadgeRarity.from(e.getRarity()),
         e.getDescription(),
         e.getUnlockRequirement());
-  }
-
-  public static BadgePersistenceEntity toEntity(Badge d) {
-    var e = new BadgePersistenceEntity();
-    e.setId(d.getId());
-    e.setExternalId(d.getExternalId());
-    e.setName(d.getName());
-    e.setRarity(d.getRarity().name());
-    e.setDescription(d.getDescription());
-    e.setUnlockRequirement(d.getUnlockRequirement());
-    return e;
   }
 
   public static CoinTransaction toDomain(CoinTransactionPersistenceEntity e) {
@@ -106,6 +67,56 @@ public final class GamificationPersistenceAssembler {
         e.getOccurredAt());
   }
 
+  public static CoinSpend toDomain(CoinSpendPersistenceEntity e) {
+    return new CoinSpend(
+        e.getId(),
+        e.getExternalId(),
+        e.getUsername(),
+        e.getCouponId(),
+        e.getCouponTitle(),
+        e.getAmount(),
+        e.getSpentAt());
+  }
+
+  public static PlayerProgressPersistenceEntity toEntity(PlayerProgress d) {
+    var e = new PlayerProgressPersistenceEntity();
+    e.setId(d.getId());
+    e.setUsername(d.getUsername());
+    e.setLevel(d.getLevel());
+    e.setXp(d.getXp());
+    e.setSafeCoins(d.getSafeCoins());
+    e.setStreakDays(d.getStreakDays());
+    e.setCompletedSimulations(d.getCompletedSimulations());
+    e.setLastActivity(d.getLastActivity());
+    return e;
+  }
+
+  public static MissionPersistenceEntity toEntity(Mission d) {
+    var e = new MissionPersistenceEntity();
+    e.setId(d.getId());
+    e.setExternalId(d.getExternalId());
+    e.setTitle(d.getTitle());
+    e.setCadence(d.getCadence().name());
+    e.setGoal(d.getGoal());
+    e.setRewardXp(d.getRewardXp());
+    e.setRewardCoins(d.getRewardCoins());
+    e.setStatus(d.getStatus());
+    e.setInstructions(d.getInstructions());
+    e.setUnlockRequirement(d.getUnlockRequirement());
+    return e;
+  }
+
+  public static BadgePersistenceEntity toEntity(Badge d) {
+    var e = new BadgePersistenceEntity();
+    e.setId(d.getId());
+    e.setExternalId(d.getExternalId());
+    e.setName(d.getName());
+    e.setRarity(d.getRarity().name());
+    e.setDescription(d.getDescription());
+    e.setUnlockRequirement(d.getUnlockRequirement());
+    return e;
+  }
+
   public static CoinTransactionPersistenceEntity toEntity(CoinTransaction d) {
     var e = new CoinTransactionPersistenceEntity();
     e.setId(d.getId());
@@ -120,17 +131,6 @@ public final class GamificationPersistenceAssembler {
     e.setAccuracy(d.getAccuracy());
     e.setOccurredAt(d.getCreatedAt());
     return e;
-  }
-
-  public static CoinSpend toDomain(CoinSpendPersistenceEntity e) {
-    return new CoinSpend(
-        e.getId(),
-        e.getExternalId(),
-        e.getUsername(),
-        e.getCouponId(),
-        e.getCouponTitle(),
-        e.getAmount(),
-        e.getSpentAt());
   }
 
   public static CoinSpendPersistenceEntity toEntity(CoinSpend d) {

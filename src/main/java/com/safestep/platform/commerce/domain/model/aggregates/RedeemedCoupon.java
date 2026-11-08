@@ -8,7 +8,10 @@ import java.time.Instant;
 
 public class RedeemedCoupon extends AbstractDomainAggregateRoot<RedeemedCoupon> {
   private Long id;
-  private final String externalId, username, couponId, title;
+  private final String externalId;
+  private final String username;
+  private final String couponId;
+  private final String title;
   private final CouponType type;
   private final int discountPercentage;
   private final BigDecimal minPurchaseAmount;

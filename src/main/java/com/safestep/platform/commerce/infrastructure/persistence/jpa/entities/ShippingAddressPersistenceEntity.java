@@ -11,18 +11,18 @@ public class ShippingAddressPersistenceEntity extends AuditableAbstractPersisten
   @Column(unique = true, nullable = false)
   private String externalId;
 
-  private String username,
-      label,
-      recipientName,
-      phone,
-      country,
-      region,
-      city,
-      district,
-      postalCode,
-      street,
-      streetNumber,
-      reference;
+  private String username;
+  private String label;
+  private String recipientName;
+  private String phone;
+  private String country;
+  private String region;
+  private String city;
+  private String district;
+  private String postalCode;
+  private String street;
+  private String streetNumber;
+  private String reference;
   private boolean defaultAddress;
 
   public String getExternalId() {

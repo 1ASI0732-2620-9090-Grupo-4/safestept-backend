@@ -1,15 +1,15 @@
 package com.safestep.platform.iam.infrastructure.hashing.bcrypt.services;
 
-import com.safestep.platform.iam.infrastructure.hashing.bcrypt.BCryptHashingService;
+import com.safestep.platform.iam.infrastructure.hashing.bcrypt.BcryptHashingService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /**
- * This class implements the {@link BCryptHashingService} interface. It is used to hash passwords
+ * This class implements the {@link BcryptHashingService} interface. It is used to hash passwords
  * using the BCrypt algorithm.
  */
 @Service
-public class HashingServiceImpl implements BCryptHashingService {
+public class HashingServiceImpl implements BcryptHashingService {
   private final BCryptPasswordEncoder passwordEncoder;
 
   HashingServiceImpl() {

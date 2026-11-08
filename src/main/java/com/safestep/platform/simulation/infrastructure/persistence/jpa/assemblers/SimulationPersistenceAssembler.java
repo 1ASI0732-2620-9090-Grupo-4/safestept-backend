@@ -48,6 +48,25 @@ public final class SimulationPersistenceAssembler {
             .toList());
   }
 
+  public static SimulationAttempt toDomain(SimulationAttemptPersistenceEntity e) {
+    return new SimulationAttempt(
+        e.getId(),
+        e.getExternalId(),
+        e.getUsername(),
+        e.getSimulationSlug(),
+        AttemptMode.from(e.getMode()),
+        e.getStartedAt(),
+        e.getCompletedAt(),
+        e.getScore(),
+        e.getTotalSteps(),
+        e.getCorrectSteps(),
+        e.getTimeElapsed(),
+        AttemptStatus.valueOf(e.getStatus()),
+        e.getErrors().stream()
+            .map(x -> new AttemptError(x.getStepNumber(), x.getDescription(), x.getSeverity()))
+            .toList());
+  }
+
   public static MedicalSimulationPersistenceEntity toPersistence(MedicalSimulation d) {
     var e = new MedicalSimulationPersistenceEntity();
     e.setId(d.getId());
@@ -100,25 +119,6 @@ public final class SimulationPersistenceAssembler {
                 })
             .toList());
     return e;
-  }
-
-  public static SimulationAttempt toDomain(SimulationAttemptPersistenceEntity e) {
-    return new SimulationAttempt(
-        e.getId(),
-        e.getExternalId(),
-        e.getUsername(),
-        e.getSimulationSlug(),
-        AttemptMode.from(e.getMode()),
-        e.getStartedAt(),
-        e.getCompletedAt(),
-        e.getScore(),
-        e.getTotalSteps(),
-        e.getCorrectSteps(),
-        e.getTimeElapsed(),
-        AttemptStatus.valueOf(e.getStatus()),
-        e.getErrors().stream()
-            .map(x -> new AttemptError(x.getStepNumber(), x.getDescription(), x.getSeverity()))
-            .toList());
   }
 
   public static SimulationAttemptPersistenceEntity toPersistence(SimulationAttempt d) {

@@ -48,6 +48,24 @@ public final class SimulationResourceAssembler {
         s.getReward().coins());
   }
 
+  public static SimulationAttemptResource toResource(SimulationAttempt a) {
+    return new SimulationAttemptResource(
+        a.getExternalId(),
+        a.getUsername(),
+        a.getSimulationSlug(),
+        a.getMode().name().toLowerCase(),
+        a.getStartedAt(),
+        a.getCompletedAt(),
+        a.getScore(),
+        a.getTotalSteps(),
+        a.getCorrectSteps(),
+        a.getTimeElapsed(),
+        a.getErrors().stream()
+            .map(x -> new AttemptErrorResource(x.stepNumber(), x.description(), x.severity()))
+            .toList(),
+        a.getSimulationSlug());
+  }
+
   public static CreateSimulationAttemptCommand toCommand(
       String slug, String username, CreateAttemptResource r) {
     return new CreateSimulationAttemptCommand(
@@ -107,23 +125,5 @@ public final class SimulationResourceAssembler {
                         new MedicalSimulation.ProductSuggestion(
                             product.productId(), product.reason()))
                 .toList());
-  }
-
-  public static SimulationAttemptResource toResource(SimulationAttempt a) {
-    return new SimulationAttemptResource(
-        a.getExternalId(),
-        a.getUsername(),
-        a.getSimulationSlug(),
-        a.getMode().name().toLowerCase(),
-        a.getStartedAt(),
-        a.getCompletedAt(),
-        a.getScore(),
-        a.getTotalSteps(),
-        a.getCorrectSteps(),
-        a.getTimeElapsed(),
-        a.getErrors().stream()
-            .map(x -> new AttemptErrorResource(x.stepNumber(), x.description(), x.severity()))
-            .toList(),
-        a.getSimulationSlug());
   }
 }

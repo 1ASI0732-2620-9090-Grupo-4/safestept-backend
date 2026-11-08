@@ -18,12 +18,16 @@ public class ProductPersistenceEntity extends AuditableAbstractPersistenceEntity
   @Column(nullable = false, unique = true)
   private String externalId;
 
-  private String name, category, type, imageUrl;
+  private String name;
+  private String category;
+  private String type;
+  private String imageUrl;
 
   @Column(length = 2000)
   private String description;
 
-  private BigDecimal price, oldPrice;
+  private BigDecimal price;
+  private BigDecimal oldPrice;
   private double rating;
   private int stock;
 

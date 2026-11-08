@@ -9,14 +9,14 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class EmergencyKitRepositoryImpl implements EmergencyKitRepository {
-  private final EmergencyKitPersistenceRepository r;
+  private final EmergencyKitPersistenceRepository repository;
 
-  public EmergencyKitRepositoryImpl(EmergencyKitPersistenceRepository r) {
-    this.r = r;
+  public EmergencyKitRepositoryImpl(EmergencyKitPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   public List<EmergencyKit> findAll() {
-    return r.findAll().stream()
+    return repository.findAll().stream()
         .map(
             e ->
                 new EmergencyKit(
@@ -46,10 +46,10 @@ public class EmergencyKitRepositoryImpl implements EmergencyKitRepository {
     e.setSavingsPercentage(v.savingsPercentage());
     e.setImageUrl(v.imageUrl());
     e.setPopular(v.popular());
-    r.save(e);
+    repository.save(e);
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

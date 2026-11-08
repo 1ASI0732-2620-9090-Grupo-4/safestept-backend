@@ -12,12 +12,16 @@ public class EmergencyKitPersistenceEntity extends AuditableAbstractPersistenceE
   @Column(unique = true, nullable = false)
   private String externalId;
 
-  private String name, level, imageUrl;
+  private String name;
+  private String level;
+  private String imageUrl;
 
   @Column(length = 2000)
   private String description;
 
-  private BigDecimal individualPrice, kitPrice, savings;
+  private BigDecimal individualPrice;
+  private BigDecimal kitPrice;
+  private BigDecimal savings;
   private int savingsPercentage;
   private boolean popular;
 

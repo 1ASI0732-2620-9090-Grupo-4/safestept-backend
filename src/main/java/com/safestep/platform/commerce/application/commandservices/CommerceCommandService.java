@@ -28,8 +28,6 @@ public interface CommerceCommandService {
 
   Result<CartItem, ApplicationError> handle(UpdateCartItemCommand command);
 
-  void deleteCartItem(String username, String itemId);
-
   Result<Order, ApplicationError> handle(CreateOrderCommand command);
 
   Result<StripeCheckoutSession, ApplicationError> handle(
@@ -54,4 +52,6 @@ public interface CommerceCommandService {
   Result<String, ApplicationError> handle(DeleteCouponCommand command);
 
   Result<RedeemedCoupon, ApplicationError> handle(RedeemCouponCommand command);
+
+  void deleteCartItem(String username, String itemId);
 }

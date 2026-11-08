@@ -9,14 +9,14 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class CategoryRepositoryImpl implements CategoryRepository {
-  private final CategoryPersistenceRepository r;
+  private final CategoryPersistenceRepository repository;
 
-  public CategoryRepositoryImpl(CategoryPersistenceRepository r) {
-    this.r = r;
+  public CategoryRepositoryImpl(CategoryPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   public List<Category> findAll() {
-    return r.findAll().stream()
+    return repository.findAll().stream()
         .map(e -> new Category(e.getId(), e.getExternalId(), e.getName(), e.getProductCount()))
         .toList();
   }
@@ -26,10 +26,10 @@ public class CategoryRepositoryImpl implements CategoryRepository {
     e.setExternalId(v.externalId());
     e.setName(v.name());
     e.setProductCount(v.productCount());
-    r.save(e);
+    repository.save(e);
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

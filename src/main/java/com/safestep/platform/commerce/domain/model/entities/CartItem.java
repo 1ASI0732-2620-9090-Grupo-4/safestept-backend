@@ -4,7 +4,9 @@ import java.time.Instant;
 
 public class CartItem {
   private Long id;
-  private final String externalId, username, productId;
+  private final String externalId;
+  private final String username;
+  private final String productId;
   private int quantity;
   private final Instant addedAt;
 

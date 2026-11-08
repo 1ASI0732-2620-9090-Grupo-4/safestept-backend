@@ -10,10 +10,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class ShoppingCartRepositoryImpl implements ShoppingCartRepository {
-  private final CartItemPersistenceRepository r;
+  private final CartItemPersistenceRepository repository;
 
-  public ShoppingCartRepositoryImpl(CartItemPersistenceRepository r) {
-    this.r = r;
+  public ShoppingCartRepositoryImpl(CartItemPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   private CartItem domain(CartItemPersistenceEntity e) {
@@ -38,28 +38,28 @@ public class ShoppingCartRepositoryImpl implements ShoppingCartRepository {
   }
 
   public List<CartItem> findByUsername(String u) {
-    return r.findByUsername(u).stream().map(this::domain).toList();
+    return repository.findByUsername(u).stream().map(this::domain).toList();
   }
 
   public Optional<CartItem> findByExternalIdAndUsername(String id, String u) {
-    return r.findByExternalIdAndUsername(id, u).map(this::domain);
+    return repository.findByExternalIdAndUsername(id, u).map(this::domain);
   }
 
   public CartItem save(CartItem d) {
-    var s = r.save(entity(d));
+    var s = repository.save(entity(d));
     d.setId(s.getId());
     return d;
   }
 
   public void delete(CartItem d) {
-    r.delete(entity(d));
+    repository.delete(entity(d));
   }
 
   public void deleteByUsername(String u) {
-    r.deleteByUsername(u);
+    repository.deleteByUsername(u);
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

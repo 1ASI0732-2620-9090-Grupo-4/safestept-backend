@@ -12,14 +12,16 @@ public class CertificatePersistenceEntity extends AuditableAbstractPersistenceEn
   @Column(nullable = false)
   private String username;
 
-  private String moduleName, achievementLevel;
+  private String moduleName;
+  private String achievementLevel;
   private int score;
   private Instant issuedAt;
 
   @Column(nullable = false, unique = true)
   private String verificationCode;
 
-  private String qrCodeUrl, downloadablePdfUrl;
+  private String qrCodeUrl;
+  private String downloadablePdfUrl;
 
   public String getUsername() {
     return username;

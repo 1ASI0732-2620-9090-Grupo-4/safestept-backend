@@ -12,7 +12,9 @@ public class PaymentMethodPersistenceEntity extends AuditableAbstractPersistence
   @Column(unique = true, nullable = false)
   private String externalId;
 
-  private String type, label, description;
+  private String type;
+  private String label;
+  private String description;
   private BigDecimal processingFee;
   private boolean available;
 

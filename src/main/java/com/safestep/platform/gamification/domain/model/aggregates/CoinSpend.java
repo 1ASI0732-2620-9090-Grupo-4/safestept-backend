@@ -5,7 +5,10 @@ import java.time.Instant;
 
 public class CoinSpend extends AbstractDomainAggregateRoot<CoinSpend> {
   private Long id;
-  private final String externalId, username, couponId, couponTitle;
+  private final String externalId;
+  private final String username;
+  private final String couponId;
+  private final String couponTitle;
   private final int amount;
   private final Instant spentAt;
 

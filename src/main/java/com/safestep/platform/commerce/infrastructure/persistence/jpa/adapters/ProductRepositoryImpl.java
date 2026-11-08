@@ -12,10 +12,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class ProductRepositoryImpl implements ProductRepository {
-  private final ProductPersistenceRepository r;
+  private final ProductPersistenceRepository repository;
 
-  public ProductRepositoryImpl(ProductPersistenceRepository r) {
-    this.r = r;
+  public ProductRepositoryImpl(ProductPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   private Product domain(ProductPersistenceEntity e) {
@@ -53,27 +53,27 @@ public class ProductRepositoryImpl implements ProductRepository {
 
   @Transactional(readOnly = true)
   public List<Product> findAll() {
-    return r.findAll().stream().map(this::domain).toList();
+    return repository.findAll().stream().map(this::domain).toList();
   }
 
   @Transactional(readOnly = true)
   public Optional<Product> findByExternalId(String id) {
-    return r.findByExternalId(id).map(this::domain);
+    return repository.findByExternalId(id).map(this::domain);
   }
 
   @Transactional
   public Product save(Product d) {
-    var s = r.save(entity(d));
+    var s = repository.save(entity(d));
     d.setId(s.getId());
     return d;
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 
   @Transactional
   public void delete(Product product) {
-    r.delete(entity(product));
+    repository.delete(entity(product));
   }
 }

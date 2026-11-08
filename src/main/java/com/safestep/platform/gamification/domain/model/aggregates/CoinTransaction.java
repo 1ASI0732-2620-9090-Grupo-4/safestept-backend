@@ -5,9 +5,15 @@ import java.time.Instant;
 
 public class CoinTransaction extends AbstractDomainAggregateRoot<CoinTransaction> {
   private Long id;
-  private final String externalId, username, simulationId, simulationTitle;
-  private final int baseCoins, earnedCoins, score;
-  private final double multiplier, accuracy;
+  private final String externalId;
+  private final String username;
+  private final String simulationId;
+  private final String simulationTitle;
+  private final int baseCoins;
+  private final int earnedCoins;
+  private final int score;
+  private final double multiplier;
+  private final double accuracy;
   private final Instant createdAt;
 
   public CoinTransaction(

@@ -9,14 +9,15 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class ProductRecommendationRepositoryImpl implements ProductRecommendationRepository {
-  private final ProductRecommendationPersistenceRepository r;
+  private final ProductRecommendationPersistenceRepository repository;
 
-  public ProductRecommendationRepositoryImpl(ProductRecommendationPersistenceRepository r) {
-    this.r = r;
+  public ProductRecommendationRepositoryImpl(
+      ProductRecommendationPersistenceRepository repository) {
+    this.repository = repository;
   }
 
   public List<ProductRecommendation> findByUsername(String u) {
-    return r.findByUsername(u).stream()
+    return repository.findByUsername(u).stream()
         .map(
             e ->
                 new ProductRecommendation(
@@ -32,7 +33,7 @@ public class ProductRecommendationRepositoryImpl implements ProductRecommendatio
   }
 
   public List<ProductRecommendation> findAll() {
-    return r.findAll().stream()
+    return repository.findAll().stream()
         .map(
             e ->
                 new ProductRecommendation(
@@ -56,10 +57,10 @@ public class ProductRecommendationRepositoryImpl implements ProductRecommendatio
     e.setRelatedSimulationId(v.relatedSimulationId());
     e.setPriority(v.priority());
     e.setDismissed(v.dismissed());
-    r.save(e);
+    repository.save(e);
   }
 
   public boolean existsByExternalId(String id) {
-    return r.existsByExternalId(id);
+    return repository.existsByExternalId(id);
   }
 }

@@ -12,7 +12,8 @@ import java.util.List;
 
 public class Order extends AbstractDomainAggregateRoot<Order> {
   private Long id;
-  private final String externalId, username;
+  private final String externalId;
+  private final String username;
   private final List<OrderItem> items;
   private OrderStatus status;
   private final LocalDate createdAt;
