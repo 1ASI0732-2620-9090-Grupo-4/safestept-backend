@@ -40,6 +40,8 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -150,72 +152,9 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     if (cart.isEmpty()) {
       return Result.failure(ApplicationError.businessRuleViolation(ORDER, "Cart is empty"));
     }
-    var items = new ArrayList<OrderItem>();
-    for (var item : cart) {
-      var p = products.findByExternalId(item.getProductId());
-      if (p.isEmpty()) {
-        return Result.failure(ApplicationError.notFound(PRODUCT, item.getProductId()));
-      }
-      try {
-        p.get().reduceStock(item.getQuantity());
-      } catch (IllegalArgumentException e) {
-        return Result.failure(ApplicationError.businessRuleViolation("stock", e.getMessage()));
-      }
-      products.save(p.get());
-      items.add(
-          new OrderItem(
-              p.get().getExternalId(), p.get().getName(), p.get().getPrice(), item.getQuantity()));
-    }
-
-    RedeemedCoupon redeemed = null;
-    if (c.redeemedCouponExternalId() != null && !c.redeemedCouponExternalId().isBlank()) {
-      var found = redeemedCoupons.findByExternalId(c.redeemedCouponExternalId());
-      if (found.isEmpty()) {
-        return Result.failure(
-            ApplicationError.notFound("redeemed coupon", c.redeemedCouponExternalId()));
-      }
-      redeemed = found.get();
-      if (!redeemed.getUsername().equals(c.username())) {
-        return Result.failure(
-            ApplicationError.businessRuleViolation(
-                "coupon ownership", "Redeemed coupon does not belong to current user"));
-      }
-      if (redeemed.getStatus() != RedemptionStatus.AVAILABLE) {
-        return Result.failure(
-            ApplicationError.businessRuleViolation(COUPON, "Redeemed coupon is not available"));
-      }
-      var subtotal =
-          items.stream().map(OrderItem::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
-      if (redeemed.getType() == CouponType.PERCENTAGE_OFF_MIN_PURCHASE
-          && subtotal.compareTo(redeemed.getMinPurchaseAmount()) < 0) {
-        return Result.failure(
-            ApplicationError.businessRuleViolation(
-                COUPON, "Order total does not reach the coupon's minimum purchase amount"));
-      }
-    }
-
-    var order =
-        new Order(
-            null,
-            "ord-" + UUID.randomUUID(),
-            c.username(),
-            items,
-            OrderStatus.from(c.status()),
-            LocalDate.now(),
-            null,
-            PaymentStatus.NONE,
-            null,
-            null,
-            null,
-            redeemed == null ? null : redeemed.getDiscountPercentage(),
-            redeemed == null ? null : redeemed.getExternalId());
-    orders.save(order);
-    if (redeemed != null) {
-      redeemed.markUsed(Instant.now());
-      redeemedCoupons.save(redeemed);
-    }
-    carts.deleteByUsername(c.username());
-    return Result.success(order);
+    return reserveStock(cart)
+        .flatMap(
+            items -> findApplicableCoupon(c, items).map(coupon -> createOrder(c, items, coupon)));
   }
 
   @Transactional
@@ -512,5 +451,85 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
           COUPON, "Minimum purchase amount is required and must be positive for this coupon type");
     }
     return null;
+  }
+
+  /** Reduces the stock of every cart product and returns the order items that were reserved. */
+  private Result<List<OrderItem>, ApplicationError> reserveStock(List<CartItem> cart) {
+    var items = new ArrayList<OrderItem>();
+    for (var item : cart) {
+      var p = products.findByExternalId(item.getProductId());
+      if (p.isEmpty()) {
+        return Result.failure(ApplicationError.notFound(PRODUCT, item.getProductId()));
+      }
+      try {
+        p.get().reduceStock(item.getQuantity());
+      } catch (IllegalArgumentException e) {
+        return Result.failure(ApplicationError.businessRuleViolation("stock", e.getMessage()));
+      }
+      products.save(p.get());
+      items.add(
+          new OrderItem(
+              p.get().getExternalId(), p.get().getName(), p.get().getPrice(), item.getQuantity()));
+    }
+    return Result.success(items);
+  }
+
+  /** Finds the redeemed coupon requested by the command and checks that it can be applied. */
+  private Result<Optional<RedeemedCoupon>, ApplicationError> findApplicableCoupon(
+      CreateOrderCommand c, List<OrderItem> items) {
+    if (c.redeemedCouponExternalId() == null || c.redeemedCouponExternalId().isBlank()) {
+      return Result.success(Optional.empty());
+    }
+    var found = redeemedCoupons.findByExternalId(c.redeemedCouponExternalId());
+    if (found.isEmpty()) {
+      return Result.failure(
+          ApplicationError.notFound("redeemed coupon", c.redeemedCouponExternalId()));
+    }
+    var redeemed = found.get();
+    if (!redeemed.getUsername().equals(c.username())) {
+      return Result.failure(
+          ApplicationError.businessRuleViolation(
+              "coupon ownership", "Redeemed coupon does not belong to current user"));
+    }
+    if (redeemed.getStatus() != RedemptionStatus.AVAILABLE) {
+      return Result.failure(
+          ApplicationError.businessRuleViolation(COUPON, "Redeemed coupon is not available"));
+    }
+    var subtotal = items.stream().map(OrderItem::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+    if (redeemed.getType() == CouponType.PERCENTAGE_OFF_MIN_PURCHASE
+        && subtotal.compareTo(redeemed.getMinPurchaseAmount()) < 0) {
+      return Result.failure(
+          ApplicationError.businessRuleViolation(
+              COUPON, "Order total does not reach the coupon's minimum purchase amount"));
+    }
+    return Result.success(Optional.of(redeemed));
+  }
+
+  /** Saves the order, marks the coupon as used and empties the cart of the user. */
+  private Order createOrder(
+      CreateOrderCommand c, List<OrderItem> items, Optional<RedeemedCoupon> coupon) {
+    var order =
+        new Order(
+            null,
+            "ord-" + UUID.randomUUID(),
+            c.username(),
+            items,
+            OrderStatus.from(c.status()),
+            LocalDate.now(),
+            null,
+            PaymentStatus.NONE,
+            null,
+            null,
+            null,
+            coupon.map(RedeemedCoupon::getDiscountPercentage).orElse(null),
+            coupon.map(RedeemedCoupon::getExternalId).orElse(null));
+    orders.save(order);
+    coupon.ifPresent(
+        redeemed -> {
+          redeemed.markUsed(Instant.now());
+          redeemedCoupons.save(redeemed);
+        });
+    carts.deleteByUsername(c.username());
+    return order;
   }
 }
