@@ -33,15 +33,20 @@ public interface UserCommandService {
    */
   Result<User, ApplicationError> handle(SignUpCommand command);
 
+  /** Handles the refresh token command. */
   Result<ImmutablePair<User, AuthenticationTokens>, ApplicationError> handle(
       RefreshTokenCommand command);
 
+  /** Handles the logout command. */
   Result<String, ApplicationError> handle(LogoutCommand command);
 
+  /** Handles the forgot password command. */
   Result<PasswordResetTokenIssue, ApplicationError> handle(ForgotPasswordCommand command);
 
+  /** Handles the reset password command. */
   Result<String, ApplicationError> handle(ResetPasswordCommand command);
 
+  /** Handles the update user status command. */
   Result<User, ApplicationError> handle(UpdateUserStatusCommand command);
 
   /**

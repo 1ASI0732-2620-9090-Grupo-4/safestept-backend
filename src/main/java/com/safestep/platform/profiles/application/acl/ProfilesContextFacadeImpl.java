@@ -19,6 +19,7 @@ public class ProfilesContextFacadeImpl implements ProfilesContextFacade {
   private final ProfileCommandService profileCommandService;
   private final ProfileQueryService profileQueryService;
 
+  /** Creates the {@code ProfilesContextFacadeImpl} with the collaborators it depends on. */
   public ProfilesContextFacadeImpl(
       ProfileCommandService profileCommandService, ProfileQueryService profileQueryService) {
     this.profileCommandService = profileCommandService;

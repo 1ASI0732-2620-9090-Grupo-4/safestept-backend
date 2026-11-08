@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 public class UserQueryServiceImpl implements UserQueryService {
   private final UserRepository userRepository;
 
+  /** Creates the {@code UserQueryServiceImpl} with the collaborators it depends on. */
   public UserQueryServiceImpl(UserRepository userRepository) {
     this.userRepository = userRepository;
   }

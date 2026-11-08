@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** JPA entity that stores the refresh token data. */
 @Entity
 @Table(name = "refresh_tokens")
 @Getter

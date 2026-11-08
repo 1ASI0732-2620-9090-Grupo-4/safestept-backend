@@ -1,7 +1,7 @@
 package com.safestep.platform.iam.domain.model.commands;
 
 /**
- * Sign in command
+ * Sign in command.
  *
  * <p>This class represents the command to sign in a user.
  *

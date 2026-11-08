@@ -49,6 +49,7 @@ public class UserCommandServiceImpl implements UserCommandService {
   private final int refreshTokenExpirationDays;
   private final int passwordResetExpirationMinutes;
 
+  /** Creates the {@code UserCommandServiceImpl} with the collaborators it depends on. */
   public UserCommandServiceImpl(
       UserRepository userRepository,
       HashingService hashingService,

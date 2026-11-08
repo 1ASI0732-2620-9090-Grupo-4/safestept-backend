@@ -1,7 +1,7 @@
 package com.safestep.platform.iam.domain.model.queries;
 
 /**
- * Get user by username query
+ * Get user by username query.
  *
  * <p>This class represents the query to get a user by its username.
  *

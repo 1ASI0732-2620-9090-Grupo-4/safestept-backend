@@ -15,6 +15,7 @@ public class RoleRepositoryImpl implements RoleRepository {
 
   private final RolePersistenceRepository rolePersistenceRepository;
 
+  /** Creates the {@code RoleRepositoryImpl} with the collaborators it depends on. */
   public RoleRepositoryImpl(RolePersistenceRepository rolePersistenceRepository) {
     this.rolePersistenceRepository = rolePersistenceRepository;
   }

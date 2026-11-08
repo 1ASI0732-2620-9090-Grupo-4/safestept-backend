@@ -36,7 +36,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * AuthenticationController
+ * AuthenticationController.
  *
  * <p>This controller is responsible for handling authentication requests. It exposes authentication
  * endpoints:
@@ -56,6 +56,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthenticationController {
   private final UserCommandService userCommandService;
 
+  /** Creates the {@code AuthenticationController} with the collaborators it depends on. */
   public AuthenticationController(UserCommandService userCommandService) {
     this.userCommandService = userCommandService;
   }
@@ -136,6 +137,7 @@ public class AuthenticationController {
         result, UserResourceFromEntityAssembler::toResourceFromEntity, HttpStatus.CREATED);
   }
 
+  /** Refresh authentication tokens. */
   @PostMapping("/refresh-token")
   @Operation(
       summary = "Refresh authentication tokens",
@@ -168,6 +170,7 @@ public class AuthenticationController {
         HttpStatus.OK);
   }
 
+  /** Logout. */
   @PostMapping("/logout")
   @Operation(summary = "Logout", description = "Revokes the provided refresh token.")
   @ApiResponses(
@@ -191,6 +194,7 @@ public class AuthenticationController {
         result, MessageResource::new, HttpStatus.OK);
   }
 
+  /** Request password reset token. */
   @PostMapping("/forgot-password")
   @Operation(
       summary = "Request password reset token",
@@ -228,6 +232,7 @@ public class AuthenticationController {
         HttpStatus.OK);
   }
 
+  /** Reset password. */
   @PostMapping("/reset-password")
   @Operation(
       summary = "Reset password",

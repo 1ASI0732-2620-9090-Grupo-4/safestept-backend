@@ -40,7 +40,7 @@ public class TokenServiceImpl implements BearerTokenService {
   private int expirationDays;
 
   /**
-   * This method generates a JWT token from an authentication object
+   * This method generates a JWT token from an authentication object.
    *
    * @param authentication the authentication object
    * @return String the JWT token
@@ -52,7 +52,7 @@ public class TokenServiceImpl implements BearerTokenService {
   }
 
   /**
-   * This method generates a JWT token from a username
+   * This method generates a JWT token from a username.
    *
    * @param username the username
    * @return String the JWT token
@@ -81,7 +81,7 @@ public class TokenServiceImpl implements BearerTokenService {
   }
 
   /**
-   * This method extracts the username from a JWT token
+   * This method extracts the username from a JWT token.
    *
    * @param token the token
    * @return String the username
@@ -92,7 +92,7 @@ public class TokenServiceImpl implements BearerTokenService {
   }
 
   /**
-   * This method validates a JWT token
+   * This method validates a JWT token.
    *
    * @param token the token
    * @return boolean true if the token is valid, false otherwise
@@ -118,7 +118,7 @@ public class TokenServiceImpl implements BearerTokenService {
   }
 
   /**
-   * Extract a claim from a token
+   * Extract a claim from a token.
    *
    * @param token the token
    * @param claimsResolvers the claims resolver
@@ -131,7 +131,7 @@ public class TokenServiceImpl implements BearerTokenService {
   }
 
   /**
-   * Extract all claims from a token
+   * Extract all claims from a token.
    *
    * @param token the token
    * @return Claims the claims
@@ -141,7 +141,7 @@ public class TokenServiceImpl implements BearerTokenService {
   }
 
   /**
-   * Get the signing key
+   * Get the signing key.
    *
    * @return SecretKey the signing key
    */

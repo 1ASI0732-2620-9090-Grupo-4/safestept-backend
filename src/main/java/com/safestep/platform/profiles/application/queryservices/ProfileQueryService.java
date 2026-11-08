@@ -10,7 +10,7 @@ import java.util.Optional;
 /** Application service contract for Profiles bounded-context read queries. */
 public interface ProfileQueryService {
   /**
-   * Handle Get Profile By ID Query
+   * Handle Get Profile By ID Query.
    *
    * @param query The {@link GetProfileByIdQuery} Query
    * @return A {@link Profile} instance if the query is valid, otherwise empty
@@ -18,7 +18,7 @@ public interface ProfileQueryService {
   Optional<Profile> handle(GetProfileByIdQuery query);
 
   /**
-   * Handle Get Profile By Email Query
+   * Handle Get Profile By Email Query.
    *
    * @param query The {@link GetProfileByEmailQuery} Query
    * @return A {@link Profile} instance if the query is valid, otherwise empty
@@ -26,7 +26,7 @@ public interface ProfileQueryService {
   Optional<Profile> handle(GetProfileByEmailQuery query);
 
   /**
-   * Handle Get All Profiles Query
+   * Handle Get All Profiles Query.
    *
    * @param query The {@link GetAllProfilesQuery} Query
    * @return A list of {@link Profile} instances

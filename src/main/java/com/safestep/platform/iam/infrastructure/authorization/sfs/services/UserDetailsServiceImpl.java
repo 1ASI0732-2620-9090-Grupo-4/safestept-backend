@@ -16,6 +16,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
   private final UserRepository userRepository;
 
+  /** Creates the {@code UserDetailsServiceImpl} with the collaborators it depends on. */
   public UserDetailsServiceImpl(UserRepository userRepository) {
     this.userRepository = userRepository;
   }

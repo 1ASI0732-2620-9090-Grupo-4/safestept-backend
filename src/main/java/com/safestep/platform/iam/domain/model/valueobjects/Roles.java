@@ -1,7 +1,7 @@
 package com.safestep.platform.iam.domain.model.valueobjects;
 
 /**
- * Roles
+ * Roles.
  *
  * <p>This enum represents the roles in the system.
  */

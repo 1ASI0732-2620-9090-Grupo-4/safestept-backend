@@ -1,5 +1,6 @@
 package com.safestep.platform.profiles.domain.model.commands;
 
+/** Command to update profile. */
 public record UpdateProfileCommand(
     Long profileId,
     String firstName,

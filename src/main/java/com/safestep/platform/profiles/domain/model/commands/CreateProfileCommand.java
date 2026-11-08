@@ -1,6 +1,6 @@
 package com.safestep.platform.profiles.domain.model.commands;
 
-/** Create Profile Command */
+/** Create Profile Command. */
 public record CreateProfileCommand(
     String firstName,
     String lastName,

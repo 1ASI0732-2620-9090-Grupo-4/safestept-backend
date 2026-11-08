@@ -1,4 +1,4 @@
 package com.safestep.platform.profiles.domain.model.queries;
 
-/** Get All Profiles Query */
+/** Get All Profiles Query. */
 public record GetAllProfilesQuery() {}

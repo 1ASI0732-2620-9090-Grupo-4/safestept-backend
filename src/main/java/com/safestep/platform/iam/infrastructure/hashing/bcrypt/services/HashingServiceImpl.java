@@ -17,7 +17,7 @@ public class HashingServiceImpl implements BcryptHashingService {
   }
 
   /**
-   * Hash a password using the BCrypt algorithm
+   * Hash a password using the BCrypt algorithm.
    *
    * @param rawPassword the password to hash
    * @return String the hashed password
@@ -28,7 +28,7 @@ public class HashingServiceImpl implements BcryptHashingService {
   }
 
   /**
-   * Check if a raw password matches a hashed password
+   * Check if a raw password matches a hashed password.
    *
    * @param rawPassword the raw password
    * @param encodedPassword the hashed password

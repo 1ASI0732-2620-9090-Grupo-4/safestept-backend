@@ -19,6 +19,7 @@ public class IamContextFacade {
   private final UserCommandService userCommandService;
   private final UserQueryService userQueryService;
 
+  /** Creates the {@code IamContextFacade} with the collaborators it depends on. */
   public IamContextFacade(
       UserCommandService userCommandService, UserQueryService userQueryService) {
     this.userCommandService = userCommandService;

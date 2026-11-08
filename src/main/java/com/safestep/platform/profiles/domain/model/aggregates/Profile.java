@@ -81,6 +81,7 @@ public class Profile extends AbstractDomainAggregateRoot<Profile> {
     this.name = Objects.requireNonNull(name, "name must not be null");
   }
 
+  /** Replaces the name, email and street address of the profile. */
   public void update(
       String firstName,
       String lastName,

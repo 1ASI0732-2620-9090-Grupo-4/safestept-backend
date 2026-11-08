@@ -11,12 +11,14 @@ import java.util.Optional;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link ProfileRepository} on top of Spring Data. */
 @Repository
 public class ProfileRepositoryImpl implements ProfileRepository {
 
   private final ProfilePersistenceRepository profilePersistenceRepository;
   private final ApplicationEventPublisher eventPublisher;
 
+  /** Creates the {@code ProfileRepositoryImpl} with the collaborators it depends on. */
   public ProfileRepositoryImpl(
       ProfilePersistenceRepository profilePersistenceRepository,
       ApplicationEventPublisher eventPublisher) {

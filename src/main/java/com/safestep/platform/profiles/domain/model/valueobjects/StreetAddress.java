@@ -5,7 +5,7 @@ public record StreetAddress(
     String street, String number, String city, String postalCode, String country) {
 
   /**
-   * StreetAddress constructor with validation
+   * StreetAddress constructor with validation.
    *
    * @param street Street
    * @param number Number
@@ -29,7 +29,7 @@ public record StreetAddress(
   }
 
   /**
-   * StreetAddress constructor with street, number, city, postal code and country
+   * StreetAddress constructor with street, number, city, postal code and country.
    *
    * @param street Street
    * @param city City
@@ -41,7 +41,7 @@ public record StreetAddress(
   }
 
   /**
-   * Get street address as a single value
+   * Get street address as a single value.
    *
    * @return Street address as a string
    */

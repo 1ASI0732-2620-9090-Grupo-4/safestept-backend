@@ -3,6 +3,7 @@ package com.safestep.platform.profiles.interfaces.rest.resources;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
+/** REST resource for update profile. */
 public record UpdateProfileResource(
     @NotBlank String firstName,
     @NotBlank String lastName,

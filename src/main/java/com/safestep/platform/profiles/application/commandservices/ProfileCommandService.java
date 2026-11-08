@@ -6,10 +6,10 @@ import com.safestep.platform.profiles.domain.model.commands.UpdateProfileCommand
 import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 
-/** Profile Command Service */
+/** Profile Command Service. */
 public interface ProfileCommandService {
   /**
-   * Handle Create Profile Command
+   * Handle Create Profile Command.
    *
    * @param command The {@link CreateProfileCommand} Command
    * @return A {@link Result} containing the created {@link Profile} on success, or an {@link
@@ -17,5 +17,6 @@ public interface ProfileCommandService {
    */
   Result<Profile, ApplicationError> handle(CreateProfileCommand command);
 
+  /** Handles the update profile command. */
   Result<Profile, ApplicationError> handle(UpdateProfileCommand command);
 }

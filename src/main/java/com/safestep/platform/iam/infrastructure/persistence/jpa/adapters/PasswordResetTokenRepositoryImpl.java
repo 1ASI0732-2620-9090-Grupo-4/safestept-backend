@@ -7,10 +7,12 @@ import com.safestep.platform.iam.infrastructure.persistence.jpa.repositories.Pas
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link PasswordResetTokenRepository} on top of Spring Data. */
 @Repository
 public class PasswordResetTokenRepositoryImpl implements PasswordResetTokenRepository {
   private final PasswordResetTokenPersistenceRepository passwordResetTokenPersistenceRepository;
 
+  /** Creates the {@code PasswordResetTokenRepositoryImpl} with the collaborators it depends on. */
   public PasswordResetTokenRepositoryImpl(
       PasswordResetTokenPersistenceRepository passwordResetTokenPersistenceRepository) {
     this.passwordResetTokenPersistenceRepository = passwordResetTokenPersistenceRepository;

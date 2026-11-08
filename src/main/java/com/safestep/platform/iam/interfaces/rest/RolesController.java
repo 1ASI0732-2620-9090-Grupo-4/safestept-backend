@@ -28,6 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class RolesController {
   private final RoleQueryService roleQueryService;
 
+  /** Creates the {@code RolesController} with the collaborators it depends on. */
   public RolesController(RoleQueryService roleQueryService) {
     this.roleQueryService = roleQueryService;
   }

@@ -9,6 +9,7 @@ public final class UserPersistenceAssembler {
 
   private UserPersistenceAssembler() {}
 
+  /** Converts the given user persistence entity into a user. */
   public static User toDomainFromPersistence(UserPersistenceEntity entity) {
     if (entity == null) {
       return null;
@@ -28,6 +29,7 @@ public final class UserPersistenceAssembler {
     return domain;
   }
 
+  /** Converts the given user into a user persistence entity. */
   public static UserPersistenceEntity toPersistenceFromDomain(User user) {
     if (user == null) {
       return null;

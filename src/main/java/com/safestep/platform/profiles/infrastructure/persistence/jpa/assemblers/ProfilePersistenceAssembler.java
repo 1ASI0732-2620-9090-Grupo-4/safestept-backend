@@ -9,10 +9,12 @@ import com.safestep.platform.profiles.infrastructure.persistence.jpa.embeddables
 import com.safestep.platform.profiles.infrastructure.persistence.jpa.embeddables.StreetAddressPersistenceEmbeddable;
 import com.safestep.platform.profiles.infrastructure.persistence.jpa.entities.ProfilePersistenceEntity;
 
+/** Assembler that maps profile domain objects to and from their persistence entities. */
 public final class ProfilePersistenceAssembler {
 
   private ProfilePersistenceAssembler() {}
 
+  /** Converts the given profile persistence entity into a profile. */
   public static Profile toDomainFromPersistence(ProfilePersistenceEntity entity) {
     return new Profile(
         entity.getId(),
@@ -36,6 +38,7 @@ public final class ProfilePersistenceAssembler {
             value.getCountry());
   }
 
+  /** Converts the given profile into a profile persistence entity. */
   public static ProfilePersistenceEntity toPersistenceFromDomain(Profile profile) {
     var entity = new ProfilePersistenceEntity();
     entity.setId(profile.getId());

@@ -28,6 +28,7 @@ public class AdminSeedCommandServiceImpl implements AdminSeedCommandService {
   private final String adminUsername;
   private final String adminPassword;
 
+  /** Creates the {@code AdminSeedCommandServiceImpl} with the collaborators it depends on. */
   public AdminSeedCommandServiceImpl(
       UserRepository userRepository,
       RoleRepository roleRepository,

@@ -49,7 +49,7 @@ public class ProfilesController {
   private final CurrentUserService currentUserService;
 
   /**
-   * Constructor
+   * Constructor.
    *
    * @param profileCommandService The {@link ProfileCommandService} instance
    * @param profileQueryService The {@link ProfileQueryService} instance
@@ -63,6 +63,7 @@ public class ProfilesController {
     this.currentUserService = currentUserService;
   }
 
+  /** Get current SafeStep profile. */
   @GetMapping("/me")
   @Operation(
       summary = "Get current SafeStep profile",
@@ -86,6 +87,7 @@ public class ProfilesController {
         ProfileResourceFromEntityAssembler.toResourceFromEntity(profile.get()));
   }
 
+  /** Update current SafeStep profile. */
   @PutMapping("/me")
   @Operation(
       summary = "Update current SafeStep profile",
@@ -143,7 +145,7 @@ public class ProfilesController {
   }
 
   /**
-   * Create a new profile
+   * Create a new profile.
    *
    * @param resource The {@link CreateProfileResource} instance
    * @return A {@link ProfileResource} resource for the created profile
@@ -174,7 +176,7 @@ public class ProfilesController {
   }
 
   /**
-   * Get a profile by ID
+   * Get a profile by ID.
    *
    * @param profileId The profile ID
    * @return A {@link ProfileResource} resource for the profile
@@ -207,7 +209,7 @@ public class ProfilesController {
   }
 
   /**
-   * Get all profiles
+   * Get all profiles.
    *
    * @return A list of {@link ProfileResource} resources for all profiles
    */

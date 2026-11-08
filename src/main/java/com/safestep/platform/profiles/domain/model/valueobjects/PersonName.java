@@ -4,7 +4,7 @@ package com.safestep.platform.profiles.domain.model.valueobjects;
 public record PersonName(String firstName, String lastName) {
 
   /**
-   * Full name getter
+   * Full name getter.
    *
    * @return Full name
    */
@@ -13,7 +13,7 @@ public record PersonName(String firstName, String lastName) {
   }
 
   /**
-   * Constructor with validation
+   * Constructor with validation.
    *
    * @param firstName First name
    * @param lastName Last name

@@ -8,10 +8,12 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
+/** JPA adapter that implements {@link RefreshTokenRepository} on top of Spring Data. */
 @Repository
 public class RefreshTokenRepositoryImpl implements RefreshTokenRepository {
   private final RefreshTokenPersistenceRepository refreshTokenPersistenceRepository;
 
+  /** Creates the {@code RefreshTokenRepositoryImpl} with the collaborators it depends on. */
   public RefreshTokenRepositoryImpl(
       RefreshTokenPersistenceRepository refreshTokenPersistenceRepository) {
     this.refreshTokenPersistenceRepository = refreshTokenPersistenceRepository;

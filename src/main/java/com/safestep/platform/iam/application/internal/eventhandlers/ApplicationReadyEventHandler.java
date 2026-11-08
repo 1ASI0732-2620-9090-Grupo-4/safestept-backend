@@ -19,6 +19,7 @@ public class ApplicationReadyEventHandler {
   private final RoleCommandService roleCommandService;
   private final AdminSeedCommandService adminSeedCommandService;
 
+  /** Creates the {@code ApplicationReadyEventHandler} with the collaborators it depends on. */
   public ApplicationReadyEventHandler(
       RoleCommandService roleCommandService, AdminSeedCommandService adminSeedCommandService) {
     this.roleCommandService = roleCommandService;

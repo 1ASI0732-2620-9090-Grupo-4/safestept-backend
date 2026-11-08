@@ -13,6 +13,7 @@ import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
+/** JPA entity that stores the profile data. */
 @Entity
 @Table(name = "profiles")
 public class ProfilePersistenceEntity extends AuditableAbstractPersistenceEntity {
@@ -38,6 +39,7 @@ public class ProfilePersistenceEntity extends AuditableAbstractPersistenceEntity
   })
   private StreetAddressPersistenceEmbeddable streetAddress;
 
+  /** Creates an empty {@code ProfilePersistenceEntity} for use by the persistence framework. */
   public ProfilePersistenceEntity() {}
 
   public PersonNamePersistenceEmbeddable getName() {

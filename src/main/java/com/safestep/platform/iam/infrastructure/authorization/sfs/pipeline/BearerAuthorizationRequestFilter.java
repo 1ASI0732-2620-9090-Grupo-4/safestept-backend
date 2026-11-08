@@ -30,6 +30,7 @@ public class BearerAuthorizationRequestFilter extends OncePerRequestFilter {
   @Qualifier("defaultUserDetailsService")
   private final UserDetailsService userDetailsService;
 
+  /** Creates the {@code BearerAuthorizationRequestFilter} with the collaborators it depends on. */
   public BearerAuthorizationRequestFilter(
       BearerTokenService tokenService, UserDetailsService userDetailsService) {
     this.tokenService = tokenService;

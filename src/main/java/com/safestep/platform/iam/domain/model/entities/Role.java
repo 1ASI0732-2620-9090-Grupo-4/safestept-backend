@@ -22,6 +22,7 @@ public class Role {
   private Long id;
   private Roles name;
 
+  /** Creates a new {@code Role} with the given values. */
   public Role(Roles name) {
     this.name = name;
   }

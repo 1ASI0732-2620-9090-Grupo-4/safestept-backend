@@ -10,13 +10,13 @@ import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 import org.springframework.stereotype.Service;
 
-/** Profile Command Service Implementation */
+/** Profile Command Service Implementation. */
 @Service
 public class ProfileCommandServiceImpl implements ProfileCommandService {
   private final ProfileRepository profileRepository;
 
   /**
-   * Constructor
+   * Constructor.
    *
    * @param profileRepository The {@link ProfileRepository} instance
    */

@@ -2,6 +2,7 @@ package com.safestep.platform.iam.interfaces.rest.resources;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 
+/** REST resource for update user status. */
 @Schema(
     name = "UpdateUserStatusRequest",
     description = "Admin request to update Spring Security user account flags")

@@ -22,8 +22,13 @@ public class StreetAddressPersistenceEmbeddable {
   @Column(name = "street_address_country")
   private String country;
 
+  /**
+   * Creates an empty {@code StreetAddressPersistenceEmbeddable} for use by the persistence
+   * framework.
+   */
   public StreetAddressPersistenceEmbeddable() {}
 
+  /** Creates a new {@code StreetAddressPersistenceEmbeddable} with the given values. */
   public StreetAddressPersistenceEmbeddable(
       String street, String number, String city, String postalCode, String country) {
     this.street = street;

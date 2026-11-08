@@ -21,16 +21,19 @@ public class User extends AbstractDomainAggregateRoot<User> {
   @Setter private boolean accountNonExpired = true;
   @Setter private boolean credentialsNonExpired = true;
 
+  /** Creates an empty {@code User} for use by the persistence framework. */
   public User() {
     this.roles = new HashSet<>();
   }
 
+  /** Creates a new {@code User} with the given values. */
   public User(String username, String password) {
     this.username = username;
     this.password = password;
     this.roles = new HashSet<>();
   }
 
+  /** Creates a new {@code User} with the given values. */
   public User(String username, String password, List<Role> roles) {
     this(username, password);
     addRoles(roles);
@@ -71,6 +74,7 @@ public class User extends AbstractDomainAggregateRoot<User> {
     return this;
   }
 
+  /** Updates the status. */
   public User updateStatus(
       boolean enabled,
       boolean accountNonLocked,

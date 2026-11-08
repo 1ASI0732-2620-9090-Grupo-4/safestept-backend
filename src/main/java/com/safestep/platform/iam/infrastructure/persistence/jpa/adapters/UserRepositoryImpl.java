@@ -14,6 +14,7 @@ public class UserRepositoryImpl implements UserRepository {
 
   private final UserPersistenceRepository userPersistenceRepository;
 
+  /** Creates the {@code UserRepositoryImpl} with the collaborators it depends on. */
   public UserRepositoryImpl(UserPersistenceRepository userPersistenceRepository) {
     this.userPersistenceRepository = userPersistenceRepository;
   }

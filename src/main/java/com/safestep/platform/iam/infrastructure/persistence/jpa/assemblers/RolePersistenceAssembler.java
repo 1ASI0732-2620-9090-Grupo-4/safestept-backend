@@ -8,6 +8,7 @@ public final class RolePersistenceAssembler {
 
   private RolePersistenceAssembler() {}
 
+  /** Converts the given role persistence entity into a role. */
   public static Role toDomainFromPersistence(RolePersistenceEntity entity) {
     if (entity == null) {
       return null;
@@ -15,6 +16,7 @@ public final class RolePersistenceAssembler {
     return new Role(entity.getId(), entity.getName());
   }
 
+  /** Converts the given role into a role persistence entity. */
   public static RolePersistenceEntity toPersistenceFromDomain(Role role) {
     if (role == null) {
       return null;

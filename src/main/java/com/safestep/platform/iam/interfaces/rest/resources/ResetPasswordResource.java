@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+/** REST resource for reset password. */
 @Schema(
     name = "ResetPasswordRequest",
     description = "Password reset request using a temporary token")

@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** JPA entity that stores the password reset token data. */
 @Entity
 @Table(name = "password_reset_tokens")
 @Getter

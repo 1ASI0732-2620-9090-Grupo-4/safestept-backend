@@ -14,6 +14,7 @@ public class RoleCommandServiceImpl implements RoleCommandService {
 
   private final RoleRepository roleRepository;
 
+  /** Creates the {@code RoleCommandServiceImpl} with the collaborators it depends on. */
   public RoleCommandServiceImpl(RoleRepository roleRepository) {
     this.roleRepository = roleRepository;
   }

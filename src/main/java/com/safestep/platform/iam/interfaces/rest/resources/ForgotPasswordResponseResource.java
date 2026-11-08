@@ -3,6 +3,7 @@ package com.safestep.platform.iam.interfaces.rest.resources;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.Instant;
 
+/** REST resource for forgot password response. */
 @Schema(name = "ForgotPasswordResponse", description = "Local/dev password reset token response")
 public record ForgotPasswordResponseResource(
     @Schema(description = "Username that requested the reset", example = "john.doe")

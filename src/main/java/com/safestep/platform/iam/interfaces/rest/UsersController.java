@@ -44,6 +44,7 @@ public class UsersController {
   private final UserCommandService userCommandService;
   private final CurrentUserService currentUserService;
 
+  /** Creates the {@code UsersController} with the collaborators it depends on. */
   public UsersController(
       UserQueryService userQueryService,
       UserCommandService userCommandService,
@@ -131,6 +132,7 @@ public class UsersController {
     return ResponseEntity.ok(userResource);
   }
 
+  /** Update user account status. */
   @PutMapping(value = "/{userId}/status")
   @Operation(
       summary = "Update user account status",
@@ -164,6 +166,7 @@ public class UsersController {
         result, UserResourceFromEntityAssembler::toResourceFromEntity, HttpStatus.OK);
   }
 
+  /** Update user roles. */
   @PutMapping(value = "/{userId}/roles")
   @Operation(
       summary = "Update user roles",

@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 public class RoleQueryServiceImpl implements RoleQueryService {
   private final RoleRepository roleRepository;
 
+  /** Creates the {@code RoleQueryServiceImpl} with the collaborators it depends on. */
   public RoleQueryServiceImpl(RoleRepository roleRepository) {
     this.roleRepository = roleRepository;
   }
