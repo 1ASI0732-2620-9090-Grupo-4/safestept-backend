@@ -28,10 +28,10 @@ pipeline {
       }
     }
 
-    // Stock Google checks, report only: the baseline has thousands of findings, so it must not break the build
-    stage('Checkstyle Report') {
+    // Stock Google checks as a quality gate: any violation fails the build before the tests run
+    stage('Validate Checkstyle') {
       steps {
-        sh 'mvn -B -ntp checkstyle:checkstyle'
+        sh 'mvn -B -ntp checkstyle:check'
       }
       post {
         always {
