@@ -48,6 +48,12 @@ import org.springframework.transaction.annotation.Transactional;
 /** Implementation of {@link CommerceCommandService}. */
 @Service
 public class CommerceCommandServiceImpl implements CommerceCommandService {
+  private static final String COUPON = "coupon";
+  private static final String PRODUCT = "product";
+  private static final String ORDER = "order";
+  private static final String ORDER_OWNERSHIP = "order ownership";
+  private static final String ORDER_NOT_OWNED_MESSAGE = "Order does not belong to current user";
+
   private final ProductRepository products;
   private final CouponRepository coupons;
   private final RedeemedCouponRepository redeemedCoupons;
@@ -103,7 +109,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<CartItem, ApplicationError> handle(AddCartItemCommand c) {
     var p = products.findByExternalId(c.productId());
     if (p.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("product", c.productId()));
+      return Result.failure(ApplicationError.notFound(PRODUCT, c.productId()));
     }
     if (c.quantity() < 1 || c.quantity() > p.get().getStock()) {
       return Result.failure(
@@ -142,13 +148,13 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<Order, ApplicationError> handle(CreateOrderCommand c) {
     var cart = carts.findByUsername(c.username());
     if (cart.isEmpty()) {
-      return Result.failure(ApplicationError.businessRuleViolation("order", "Cart is empty"));
+      return Result.failure(ApplicationError.businessRuleViolation(ORDER, "Cart is empty"));
     }
     var items = new ArrayList<OrderItem>();
     for (var item : cart) {
       var p = products.findByExternalId(item.getProductId());
       if (p.isEmpty()) {
-        return Result.failure(ApplicationError.notFound("product", item.getProductId()));
+        return Result.failure(ApplicationError.notFound(PRODUCT, item.getProductId()));
       }
       try {
         p.get().reduceStock(item.getQuantity());
@@ -176,7 +182,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
       }
       if (redeemed.getStatus() != RedemptionStatus.AVAILABLE) {
         return Result.failure(
-            ApplicationError.businessRuleViolation("coupon", "Redeemed coupon is not available"));
+            ApplicationError.businessRuleViolation(COUPON, "Redeemed coupon is not available"));
       }
       var subtotal =
           items.stream().map(OrderItem::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -184,7 +190,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
           && subtotal.compareTo(redeemed.getMinPurchaseAmount()) < 0) {
         return Result.failure(
             ApplicationError.businessRuleViolation(
-                "coupon", "Order total does not reach the coupon's minimum purchase amount"));
+                COUPON, "Order total does not reach the coupon's minimum purchase amount"));
       }
     }
 
@@ -218,12 +224,11 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
       CreateStripeCheckoutSessionCommand c) {
     var order = orders.findByExternalId(c.orderExternalId());
     if (order.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("order", c.orderExternalId()));
+      return Result.failure(ApplicationError.notFound(ORDER, c.orderExternalId()));
     }
     if (!order.get().getUsername().equals(c.username())) {
       return Result.failure(
-          ApplicationError.businessRuleViolation(
-              "order ownership", "Order does not belong to current user"));
+          ApplicationError.businessRuleViolation(ORDER_OWNERSHIP, ORDER_NOT_OWNED_MESSAGE));
     }
     if (!order.get().canStartStripeCheckout()) {
       return Result.failure(
@@ -245,12 +250,11 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<Order, ApplicationError> handle(ConfirmStripePaymentCommand c) {
     var order = orders.findByExternalId(c.orderExternalId());
     if (order.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("order", c.orderExternalId()));
+      return Result.failure(ApplicationError.notFound(ORDER, c.orderExternalId()));
     }
     if (!order.get().getUsername().equals(c.username())) {
       return Result.failure(
-          ApplicationError.businessRuleViolation(
-              "order ownership", "Order does not belong to current user"));
+          ApplicationError.businessRuleViolation(ORDER_OWNERSHIP, ORDER_NOT_OWNED_MESSAGE));
     }
     if (!c.stripeSessionId().equals(order.get().getStripeCheckoutSessionId())) {
       return Result.failure(
@@ -280,12 +284,11 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<Order, ApplicationError> handle(CancelStripePaymentCommand c) {
     var order = orders.findByExternalId(c.orderExternalId());
     if (order.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("order", c.orderExternalId()));
+      return Result.failure(ApplicationError.notFound(ORDER, c.orderExternalId()));
     }
     if (!order.get().getUsername().equals(c.username())) {
       return Result.failure(
-          ApplicationError.businessRuleViolation(
-              "order ownership", "Order does not belong to current user"));
+          ApplicationError.businessRuleViolation(ORDER_OWNERSHIP, ORDER_NOT_OWNED_MESSAGE));
     }
     if (c.stripeSessionId() != null
         && !c.stripeSessionId().isBlank()
@@ -315,7 +318,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     var order = orders.findByStripeCheckoutSessionId(event.sessionId());
     if (order.isEmpty()) {
       return Result.failure(
-          ApplicationError.notFound("order", "stripe session " + event.sessionId()));
+          ApplicationError.notFound(ORDER, "stripe session " + event.sessionId()));
     }
     if (event.isCheckoutSessionCompleted()) {
       if (order.get().getStatus() != OrderStatus.PAID) {
@@ -334,15 +337,14 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     try {
       var product = c.product();
       if (product.getExternalId() == null || product.getExternalId().isBlank()) {
-        return Result.failure(
-            ApplicationError.validationError("product", "Product id is required"));
+        return Result.failure(ApplicationError.validationError(PRODUCT, "Product id is required"));
       }
       if (products.existsByExternalId(product.getExternalId())) {
-        return Result.failure(ApplicationError.conflict("product", "Product id already exists"));
+        return Result.failure(ApplicationError.conflict(PRODUCT, "Product id already exists"));
       }
       return Result.success(products.save(product));
     } catch (IllegalArgumentException e) {
-      return Result.failure(ApplicationError.validationError("product", e.getMessage()));
+      return Result.failure(ApplicationError.validationError(PRODUCT, e.getMessage()));
     }
   }
 
@@ -350,12 +352,11 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<Product, ApplicationError> handle(UpdateProductCommand c) {
     try {
       if (c.productId() == null || c.productId().isBlank()) {
-        return Result.failure(
-            ApplicationError.validationError("product", "Product id is required"));
+        return Result.failure(ApplicationError.validationError(PRODUCT, "Product id is required"));
       }
       var found = products.findByExternalId(c.productId());
       if (found.isEmpty()) {
-        return Result.failure(ApplicationError.notFound("product", c.productId()));
+        return Result.failure(ApplicationError.notFound(PRODUCT, c.productId()));
       }
       var product =
           new Product(
@@ -373,7 +374,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
               c.product().getTags());
       return Result.success(products.save(product));
     } catch (IllegalArgumentException e) {
-      return Result.failure(ApplicationError.validationError("product", e.getMessage()));
+      return Result.failure(ApplicationError.validationError(PRODUCT, e.getMessage()));
     }
   }
 
@@ -381,7 +382,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<String, ApplicationError> handle(DeleteProductCommand c) {
     var found = products.findByExternalId(c.productId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("product", c.productId()));
+      return Result.failure(ApplicationError.notFound(PRODUCT, c.productId()));
     }
     products.delete(found.get());
     return Result.success("Product deleted");
@@ -391,18 +392,18 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<Coupon, ApplicationError> handle(CreateCouponCommand c) {
     var coupon = c.coupon();
     if (coupon.getExternalId() == null || coupon.getExternalId().isBlank()) {
-      return Result.failure(ApplicationError.validationError("coupon", "Coupon id is required"));
+      return Result.failure(ApplicationError.validationError(COUPON, "Coupon id is required"));
     }
     if (coupon.getCostCoins() < 0) {
       return Result.failure(
-          ApplicationError.validationError("coupon", "Cost coins cannot be negative"));
+          ApplicationError.validationError(COUPON, "Cost coins cannot be negative"));
     }
     var discountError = validateCouponDiscount(coupon);
     if (discountError != null) {
       return Result.failure(discountError);
     }
     if (coupons.existsByExternalId(coupon.getExternalId())) {
-      return Result.failure(ApplicationError.conflict("coupon", "Coupon id already exists"));
+      return Result.failure(ApplicationError.conflict(COUPON, "Coupon id already exists"));
     }
     return Result.success(coupons.save(coupon));
   }
@@ -410,15 +411,15 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   @Override
   public Result<Coupon, ApplicationError> handle(UpdateCouponCommand c) {
     if (c.couponId() == null || c.couponId().isBlank()) {
-      return Result.failure(ApplicationError.validationError("coupon", "Coupon id is required"));
+      return Result.failure(ApplicationError.validationError(COUPON, "Coupon id is required"));
     }
     var found = coupons.findByExternalId(c.couponId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("coupon", c.couponId()));
+      return Result.failure(ApplicationError.notFound(COUPON, c.couponId()));
     }
     if (c.coupon().getCostCoins() < 0) {
       return Result.failure(
-          ApplicationError.validationError("coupon", "Cost coins cannot be negative"));
+          ApplicationError.validationError(COUPON, "Cost coins cannot be negative"));
     }
     var discountError = validateCouponDiscount(c.coupon());
     if (discountError != null) {
@@ -440,7 +441,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<String, ApplicationError> handle(DeleteCouponCommand c) {
     var found = coupons.findByExternalId(c.couponId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("coupon", c.couponId()));
+      return Result.failure(ApplicationError.notFound(COUPON, c.couponId()));
     }
     coupons.delete(found.get());
     return Result.success("Coupon deleted");
@@ -451,7 +452,7 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   public Result<RedeemedCoupon, ApplicationError> handle(RedeemCouponCommand c) {
     var coupon = coupons.findByExternalId(c.couponId());
     if (coupon.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("coupon", c.couponId()));
+      return Result.failure(ApplicationError.notFound(COUPON, c.couponId()));
     }
     var spent =
         gamification.spendCoins(
@@ -501,15 +502,14 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
   private ApplicationError validateCouponDiscount(Coupon coupon) {
     if (coupon.getDiscountPercentage() < 1 || coupon.getDiscountPercentage() > 100) {
       return ApplicationError.validationError(
-          "coupon", "Discount percentage must be between 1 and 100");
+          COUPON, "Discount percentage must be between 1 and 100");
     }
     if (coupon.getType()
             == com.safestep.platform.commerce.domain.model.valueobjects.CommerceValueObjects
                 .CouponType.PERCENTAGE_OFF_MIN_PURCHASE
         && (coupon.getMinPurchaseAmount() == null || coupon.getMinPurchaseAmount().signum() <= 0)) {
       return ApplicationError.validationError(
-          "coupon",
-          "Minimum purchase amount is required and must be positive for this coupon type");
+          COUPON, "Minimum purchase amount is required and must be positive for this coupon type");
     }
     return null;
   }

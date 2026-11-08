@@ -38,6 +38,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserCommandServiceImpl implements UserCommandService {
 
+  private static final String ROLE_ADMIN = "ROLE_ADMIN";
+
   private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
   private final UserRepository userRepository;
@@ -223,9 +225,8 @@ public class UserCommandServiceImpl implements UserCommandService {
     var resolvedRoles = roles.stream().map(java.util.Optional::get).toList();
 
     var targetHasAdminToday =
-        target.get().getRoles().stream()
-            .anyMatch(role -> role.getStringName().equals("ROLE_ADMIN"));
-    var newRolesKeepAdmin = command.roleNames().contains("ROLE_ADMIN");
+        target.get().getRoles().stream().anyMatch(role -> role.getStringName().equals(ROLE_ADMIN));
+    var newRolesKeepAdmin = command.roleNames().contains(ROLE_ADMIN);
     var isRemovingAdminFromTarget = targetHasAdminToday && !newRolesKeepAdmin;
 
     if (isRemovingAdminFromTarget) {
@@ -243,7 +244,7 @@ public class UserCommandServiceImpl implements UserCommandService {
               .anyMatch(
                   candidate ->
                       candidate.getRoles().stream()
-                          .anyMatch(role -> role.getStringName().equals("ROLE_ADMIN")));
+                          .anyMatch(role -> role.getStringName().equals(ROLE_ADMIN)));
       if (!remainingAdmins) {
         return Result.failure(
             ApplicationError.businessRuleViolation(

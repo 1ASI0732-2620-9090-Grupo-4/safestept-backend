@@ -14,6 +14,10 @@ public class StripeConfiguration {
   /** Initializes the component after its dependencies are injected. */
   @PostConstruct
   public void init() {
-    Stripe.apiKey = stripeSecretKey;
+    configureApiKey(stripeSecretKey);
+  }
+
+  private static void configureApiKey(String apiKey) {
+    Stripe.apiKey = apiKey;
   }
 }

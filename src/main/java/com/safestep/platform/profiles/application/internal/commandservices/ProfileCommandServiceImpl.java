@@ -13,6 +13,8 @@ import org.springframework.stereotype.Service;
 /** Profile Command Service Implementation. */
 @Service
 public class ProfileCommandServiceImpl implements ProfileCommandService {
+  private static final String PROFILE = "Profile";
+
   private final ProfileRepository profileRepository;
 
   /**
@@ -32,7 +34,7 @@ public class ProfileCommandServiceImpl implements ProfileCommandService {
       if (profileRepository.existsByEmailAddress(emailAddress)) {
         return Result.failure(
             ApplicationError.conflict(
-                "Profile",
+                PROFILE,
                 "A profile with email address '%s' already exists".formatted(command.email())));
       }
 
@@ -40,7 +42,7 @@ public class ProfileCommandServiceImpl implements ProfileCommandService {
       var savedProfile = profileRepository.save(profile);
       return Result.success(savedProfile);
     } catch (IllegalArgumentException e) {
-      return Result.failure(ApplicationError.validationError("Profile", e.getMessage()));
+      return Result.failure(ApplicationError.validationError(PROFILE, e.getMessage()));
     } catch (Exception e) {
       return Result.failure(ApplicationError.unexpected("Profile creation", e.getMessage()));
     }
@@ -51,7 +53,7 @@ public class ProfileCommandServiceImpl implements ProfileCommandService {
     try {
       var profile = profileRepository.findById(command.profileId());
       if (profile.isEmpty()) {
-        return Result.failure(ApplicationError.notFound("Profile", command.profileId().toString()));
+        return Result.failure(ApplicationError.notFound(PROFILE, command.profileId().toString()));
       }
       profile
           .get()
@@ -66,7 +68,7 @@ public class ProfileCommandServiceImpl implements ProfileCommandService {
               command.country());
       return Result.success(profileRepository.save(profile.get()));
     } catch (IllegalArgumentException e) {
-      return Result.failure(ApplicationError.validationError("Profile", e.getMessage()));
+      return Result.failure(ApplicationError.validationError(PROFILE, e.getMessage()));
     }
   }
 }

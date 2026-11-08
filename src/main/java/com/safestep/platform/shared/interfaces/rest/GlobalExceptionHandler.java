@@ -24,6 +24,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 @NullMarked
 public class GlobalExceptionHandler {
+  private static final String REQUEST_VALIDATION_FAILED = "Request validation failed";
+  private static final String REQUEST_VALIDATION_FAILED_KEY = "validation.request.failed";
+
   private static final Logger LOGGER = LoggerFactory.getLogger(GlobalExceptionHandler.class);
   private static final String MESSAGES_BASENAME = "messages";
 
@@ -40,7 +43,7 @@ public class GlobalExceptionHandler {
     var validationPrefix = resolveMessageOrDefault("validation.field.prefix", "Field");
     var errorDetails =
         fieldErrors.isEmpty()
-            ? resolveMessageOrDefault("validation.request.failed", "Request validation failed")
+            ? resolveMessageOrDefault(REQUEST_VALIDATION_FAILED_KEY, REQUEST_VALIDATION_FAILED)
             : fieldErrors.stream()
                 .map(
                     error ->
@@ -50,7 +53,7 @@ public class GlobalExceptionHandler {
                 .reduce((a, b) -> a + "; " + b)
                 .orElse(
                     resolveMessageOrDefault(
-                        "validation.request.failed", "Request validation failed"));
+                        REQUEST_VALIDATION_FAILED_KEY, REQUEST_VALIDATION_FAILED));
 
     var applicationError = ApplicationError.validationError("request-body", errorDetails);
     return ErrorResponseAssembler.toErrorResponseFromApplicationError(applicationError);
@@ -70,7 +73,7 @@ public class GlobalExceptionHandler {
             ex.getMessage() != null
                 ? ex.getMessage()
                 : resolveMessageOrDefault(
-                    "validation.request.failed", "Request validation failed"));
+                    REQUEST_VALIDATION_FAILED_KEY, REQUEST_VALIDATION_FAILED));
     return ErrorResponseAssembler.toErrorResponseFromApplicationError(applicationError);
   }
 

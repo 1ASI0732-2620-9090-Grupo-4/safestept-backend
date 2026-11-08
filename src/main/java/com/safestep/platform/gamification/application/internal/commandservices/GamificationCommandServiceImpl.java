@@ -18,6 +18,9 @@ import org.springframework.stereotype.Service;
 /** Implementation of {@link GamificationCommandService}. */
 @Service
 public class GamificationCommandServiceImpl implements GamificationCommandService {
+  private static final String MISSION = "mission";
+  private static final String BADGE = "badge";
+
   private final MissionRepository missions;
   private final BadgeRepository badges;
 
@@ -31,14 +34,14 @@ public class GamificationCommandServiceImpl implements GamificationCommandServic
   public Result<Mission, ApplicationError> handle(CreateMissionCommand command) {
     var mission = command.mission();
     if (mission.getExternalId() == null || mission.getExternalId().isBlank()) {
-      return Result.failure(ApplicationError.validationError("mission", "Mission id is required"));
+      return Result.failure(ApplicationError.validationError(MISSION, "Mission id is required"));
     }
     var validation = validateMission(mission);
     if (validation != null) {
       return Result.failure(validation);
     }
     if (missions.existsByExternalId(mission.getExternalId())) {
-      return Result.failure(ApplicationError.conflict("mission", "Mission id already exists"));
+      return Result.failure(ApplicationError.conflict(MISSION, "Mission id already exists"));
     }
     return Result.success(missions.save(mission));
   }
@@ -46,11 +49,11 @@ public class GamificationCommandServiceImpl implements GamificationCommandServic
   @Override
   public Result<Mission, ApplicationError> handle(UpdateMissionCommand command) {
     if (command.missionId() == null || command.missionId().isBlank()) {
-      return Result.failure(ApplicationError.validationError("mission", "Mission id is required"));
+      return Result.failure(ApplicationError.validationError(MISSION, "Mission id is required"));
     }
     var found = missions.findByExternalId(command.missionId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("mission", command.missionId()));
+      return Result.failure(ApplicationError.notFound(MISSION, command.missionId()));
     }
     var source = command.mission();
     var validation = validateMission(source);
@@ -76,7 +79,7 @@ public class GamificationCommandServiceImpl implements GamificationCommandServic
   public Result<String, ApplicationError> handle(DeleteMissionCommand command) {
     var found = missions.findByExternalId(command.missionId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("mission", command.missionId()));
+      return Result.failure(ApplicationError.notFound(MISSION, command.missionId()));
     }
     missions.delete(found.get());
     return Result.success("Mission deleted");
@@ -86,10 +89,10 @@ public class GamificationCommandServiceImpl implements GamificationCommandServic
   public Result<Badge, ApplicationError> handle(CreateBadgeCommand command) {
     var badge = command.badge();
     if (badge.getExternalId() == null || badge.getExternalId().isBlank()) {
-      return Result.failure(ApplicationError.validationError("badge", "Badge id is required"));
+      return Result.failure(ApplicationError.validationError(BADGE, "Badge id is required"));
     }
     if (badges.existsByExternalId(badge.getExternalId())) {
-      return Result.failure(ApplicationError.conflict("badge", "Badge id already exists"));
+      return Result.failure(ApplicationError.conflict(BADGE, "Badge id already exists"));
     }
     return Result.success(badges.save(badge));
   }
@@ -97,11 +100,11 @@ public class GamificationCommandServiceImpl implements GamificationCommandServic
   @Override
   public Result<Badge, ApplicationError> handle(UpdateBadgeCommand command) {
     if (command.badgeId() == null || command.badgeId().isBlank()) {
-      return Result.failure(ApplicationError.validationError("badge", "Badge id is required"));
+      return Result.failure(ApplicationError.validationError(BADGE, "Badge id is required"));
     }
     var found = badges.findByExternalId(command.badgeId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("badge", command.badgeId()));
+      return Result.failure(ApplicationError.notFound(BADGE, command.badgeId()));
     }
     var source = command.badge();
     var badge =
@@ -119,7 +122,7 @@ public class GamificationCommandServiceImpl implements GamificationCommandServic
   public Result<String, ApplicationError> handle(DeleteBadgeCommand command) {
     var found = badges.findByExternalId(command.badgeId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("badge", command.badgeId()));
+      return Result.failure(ApplicationError.notFound(BADGE, command.badgeId()));
     }
     badges.delete(found.get());
     return Result.success("Badge deleted");
@@ -127,13 +130,13 @@ public class GamificationCommandServiceImpl implements GamificationCommandServic
 
   private ApplicationError validateMission(Mission mission) {
     if (mission.getGoal() < 0) {
-      return ApplicationError.validationError("mission", "Goal cannot be negative");
+      return ApplicationError.validationError(MISSION, "Goal cannot be negative");
     }
     if (mission.getRewardXp() < 0) {
-      return ApplicationError.validationError("mission", "XP reward cannot be negative");
+      return ApplicationError.validationError(MISSION, "XP reward cannot be negative");
     }
     if (mission.getRewardCoins() < 0) {
-      return ApplicationError.validationError("mission", "Coin reward cannot be negative");
+      return ApplicationError.validationError(MISSION, "Coin reward cannot be negative");
     }
     return null;
   }

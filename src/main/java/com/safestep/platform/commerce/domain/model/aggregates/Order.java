@@ -12,6 +12,8 @@ import java.util.List;
 
 /** Aggregate root that models the order of the commerce bounded context. */
 public class Order extends AbstractDomainAggregateRoot<Order> {
+  private static final String STRIPE_PROVIDER = "STRIPE";
+
   private Long id;
   private final String externalId;
   private final String username;
@@ -202,7 +204,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
     if (!canStartStripeCheckout()) {
       throw new IllegalStateException("Order cannot start a Stripe checkout session");
     }
-    paymentProvider = "STRIPE";
+    paymentProvider = STRIPE_PROVIDER;
     paymentStatus = PaymentStatus.PENDING;
     stripeCheckoutSessionId = sessionId;
     status = OrderStatus.PAYMENT_PENDING;
@@ -210,7 +212,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
 
   /** Marks the stripe payment paid. */
   public void markStripePaymentPaid(String paymentIntentId, Instant paidAt) {
-    paymentProvider = "STRIPE";
+    paymentProvider = STRIPE_PROVIDER;
     paymentStatus = PaymentStatus.PAID;
     stripePaymentIntentId = paymentIntentId;
     this.paidAt = paidAt == null ? Instant.now() : paidAt;
@@ -219,7 +221,7 @@ public class Order extends AbstractDomainAggregateRoot<Order> {
 
   /** Marks the stripe payment failed. */
   public void markStripePaymentFailed() {
-    paymentProvider = "STRIPE";
+    paymentProvider = STRIPE_PROVIDER;
     paymentStatus = PaymentStatus.FAILED;
     status = OrderStatus.PAYMENT_FAILED;
   }

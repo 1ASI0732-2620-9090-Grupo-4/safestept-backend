@@ -16,6 +16,9 @@ import org.springframework.http.ResponseEntity;
 /** Assembler for converting application errors to HTTP responses. */
 @NullMarked
 public final class ErrorResponseAssembler {
+  private static final String NOT_FOUND_SUFFIX = "_NOT_FOUND";
+  private static final String CONFLICT_SUFFIX = "_CONFLICT";
+
   private static final String MESSAGES_BASENAME = "messages";
 
   private ErrorResponseAssembler() {}
@@ -58,18 +61,18 @@ public final class ErrorResponseAssembler {
       case "BUSINESS_RULE_VIOLATION" -> "error.business-rule.message";
       case "UNEXPECTED_ERROR" -> "error.unexpected.message";
       case "FORBIDDEN" -> "error.generic.message";
-      case String s when s.endsWith("_NOT_FOUND") -> "error.not-found.message";
-      case String s when s.endsWith("_CONFLICT") -> "error.conflict.message";
+      case String s when s.endsWith(NOT_FOUND_SUFFIX) -> "error.not-found.message";
+      case String s when s.endsWith(CONFLICT_SUFFIX) -> "error.conflict.message";
       default -> "error.generic.message";
     };
   }
 
   private static String toEntityNameFromErrorCode(String errorCode) {
-    if (errorCode.endsWith("_NOT_FOUND")) {
-      return errorCode.replace("_NOT_FOUND", "").toLowerCase(Locale.ROOT);
+    if (errorCode.endsWith(NOT_FOUND_SUFFIX)) {
+      return errorCode.replace(NOT_FOUND_SUFFIX, "").toLowerCase(Locale.ROOT);
     }
-    if (errorCode.endsWith("_CONFLICT")) {
-      return errorCode.replace("_CONFLICT", "").toLowerCase(Locale.ROOT);
+    if (errorCode.endsWith(CONFLICT_SUFFIX)) {
+      return errorCode.replace(CONFLICT_SUFFIX, "").toLowerCase(Locale.ROOT);
     }
     return "resource";
   }
@@ -113,9 +116,9 @@ public final class ErrorResponseAssembler {
     return switch (errorCode) {
       case "VALIDATION_ERROR" -> HttpStatus.BAD_REQUEST;
       case "FORBIDDEN" -> HttpStatus.FORBIDDEN;
-      case String s when s.endsWith("_NOT_FOUND") -> HttpStatus.NOT_FOUND;
+      case String s when s.endsWith(NOT_FOUND_SUFFIX) -> HttpStatus.NOT_FOUND;
       case "BUSINESS_RULE_VIOLATION" -> HttpStatusCode.valueOf(422);
-      case String s when s.endsWith("_CONFLICT") -> HttpStatus.CONFLICT;
+      case String s when s.endsWith(CONFLICT_SUFFIX) -> HttpStatus.CONFLICT;
       case "UNEXPECTED_ERROR" -> HttpStatus.INTERNAL_SERVER_ERROR;
       default -> HttpStatus.INTERNAL_SERVER_ERROR;
     };

@@ -40,7 +40,9 @@ public class ProfilePersistenceEntity extends AuditableAbstractPersistenceEntity
   private StreetAddressPersistenceEmbeddable streetAddress;
 
   /** Creates an empty {@code ProfilePersistenceEntity} for use by the persistence framework. */
-  public ProfilePersistenceEntity() {}
+  public ProfilePersistenceEntity() {
+    // Required by JPA: the persistence framework fills the fields through reflection.
+  }
 
   public PersonNamePersistenceEmbeddable getName() {
     return name;

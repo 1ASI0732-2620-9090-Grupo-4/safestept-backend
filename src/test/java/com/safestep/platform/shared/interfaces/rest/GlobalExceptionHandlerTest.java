@@ -58,6 +58,7 @@ class GlobalExceptionHandlerTest {
 
     @SuppressWarnings("unused")
     private void dummyHandlerMethod(String payload) {
+        // Only its signature is used, to build a MethodParameter for the validation test.
     }
 
     @Test

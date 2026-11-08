@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 /** Implementation of {@link SimulationCommandService}. */
 @Service
 public class SimulationCommandServiceImpl implements SimulationCommandService {
+  private static final String SIMULATION = "simulation";
+
   private final MedicalSimulationRepository simulations;
 
   /** Creates the {@code SimulationCommandServiceImpl} with the collaborators it depends on. */
@@ -27,11 +29,11 @@ public class SimulationCommandServiceImpl implements SimulationCommandService {
       var simulation = command.simulation();
       if (simulations.existsBySlug(simulation.getSlug())) {
         return Result.failure(
-            ApplicationError.conflict("simulation", "Simulation id already exists"));
+            ApplicationError.conflict(SIMULATION, "Simulation id already exists"));
       }
       return Result.success(simulations.save(simulation));
     } catch (IllegalArgumentException e) {
-      return Result.failure(ApplicationError.validationError("simulation", e.getMessage()));
+      return Result.failure(ApplicationError.validationError(SIMULATION, e.getMessage()));
     }
   }
 
@@ -40,11 +42,11 @@ public class SimulationCommandServiceImpl implements SimulationCommandService {
     try {
       if (command.simulationId() == null || command.simulationId().isBlank()) {
         return Result.failure(
-            ApplicationError.validationError("simulation", "Simulation id is required"));
+            ApplicationError.validationError(SIMULATION, "Simulation id is required"));
       }
       var found = simulations.findBySlug(command.simulationId());
       if (found.isEmpty()) {
-        return Result.failure(ApplicationError.notFound("simulation", command.simulationId()));
+        return Result.failure(ApplicationError.notFound(SIMULATION, command.simulationId()));
       }
       var source = command.simulation();
       var simulation =
@@ -65,7 +67,7 @@ public class SimulationCommandServiceImpl implements SimulationCommandService {
               source.getProductSuggestions());
       return Result.success(simulations.save(simulation));
     } catch (IllegalArgumentException e) {
-      return Result.failure(ApplicationError.validationError("simulation", e.getMessage()));
+      return Result.failure(ApplicationError.validationError(SIMULATION, e.getMessage()));
     }
   }
 
@@ -73,7 +75,7 @@ public class SimulationCommandServiceImpl implements SimulationCommandService {
   public Result<String, ApplicationError> handle(DeleteSimulationCommand command) {
     var found = simulations.findBySlug(command.simulationId());
     if (found.isEmpty()) {
-      return Result.failure(ApplicationError.notFound("simulation", command.simulationId()));
+      return Result.failure(ApplicationError.notFound(SIMULATION, command.simulationId()));
     }
     simulations.delete(found.get());
     return Result.success("Simulation deleted");

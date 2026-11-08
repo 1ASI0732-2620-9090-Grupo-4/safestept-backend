@@ -35,6 +35,8 @@ import tools.jackson.databind.ObjectMapper;
 /** Seeds the commerce reference data when the application starts. */
 @Component
 public class CommerceSeedEventHandler {
+  private static final String DESCRIPTION = "description";
+
   private final ObjectMapper mapper;
   private final ProductRepository products;
   private final ShoppingCartRepository carts;
@@ -101,7 +103,7 @@ public class CommerceSeedEventHandler {
                   n.path("rating").asDouble(),
                   n.path("stock").asInt(),
                   n.path("imageUrl").asText(),
-                  n.path("description").asText(),
+                  n.path(DESCRIPTION).asText(),
                   tags));
         }
       }
@@ -120,7 +122,7 @@ public class CommerceSeedEventHandler {
                   null,
                   id,
                   n.path("name").asText(),
-                  n.path("description").asText(),
+                  n.path(DESCRIPTION).asText(),
                   n.path("level").asText(),
                   money(n, "individualPrice"),
                   money(n, "kitPrice"),
@@ -175,7 +177,7 @@ public class CommerceSeedEventHandler {
                   id,
                   n.path("type").asText(),
                   n.path("label").asText(),
-                  n.path("description").asText(),
+                  n.path(DESCRIPTION).asText(),
                   money(n, "processingFee"),
                   n.path("isAvailable").asBoolean()));
         }
