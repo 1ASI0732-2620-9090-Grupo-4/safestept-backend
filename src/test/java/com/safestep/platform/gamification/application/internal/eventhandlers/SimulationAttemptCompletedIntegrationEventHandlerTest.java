@@ -85,12 +85,13 @@ class SimulationAttemptCompletedIntegrationEventHandlerTest {
         // Assert
         var savedProgress = ArgumentCaptor.forClass(PlayerProgress.class);
         verify(progress).save(savedProgress.capture());
-        assertEquals(30, savedProgress.getValue().getSafeCoins());
-        assertEquals(120, savedProgress.getValue().getXp());
+        assertEquals(27, savedProgress.getValue().getSafeCoins());
+        assertEquals(108, savedProgress.getValue().getXp());
         var savedTransaction = ArgumentCaptor.forClass(CoinTransaction.class);
         verify(transactions).save(savedTransaction.capture());
         assertEquals("attempt-att-1", savedTransaction.getValue().getExternalId());
-        assertEquals(30, savedTransaction.getValue().getEarnedCoins());
+        assertEquals(27, savedTransaction.getValue().getEarnedCoins());
+        assertEquals(1.0, savedTransaction.getValue().getMultiplier());
         verify(achievements).advanceMission("ana", "daily", 3);
         verify(achievements).unlockBadge("ana", "first-aid");
     }
@@ -109,10 +110,76 @@ class SimulationAttemptCompletedIntegrationEventHandlerTest {
         handler.on(event);
 
         // Assert
-        assertEquals(130, existing.getSafeCoins());
-        assertEquals(620, existing.getXp());
+        assertEquals(127, existing.getSafeCoins());
+        assertEquals(608, existing.getXp());
         assertEquals(5, existing.getCompletedSimulations());
         verify(achievements, never()).advanceMission(anyString(), anyString(), anyInt());
         verify(achievements, never()).unlockBadge(anyString(), anyString());
+    }
+
+    @Test
+    @DisplayName("on should pay half of the previous reward for each earlier successful attempt of the same simulation (AAA)")
+    void on_RepeatedSuccessfulAttempt_PaysHalf() {
+        // Arrange
+        var at = Instant.parse("2026-09-13T15:00:00Z");
+        var existing = new PlayerProgress(9L, "ana", 1, 0, 0, 0, 0, null);
+        when(transactions.existsByExternalId("attempt-att-1")).thenReturn(false);
+        when(transactions.findByUsername("ana")).thenReturn(List.of(
+                new CoinTransaction(1L, "attempt-a", "ana", "cpr-adult", "Adult CPR", 30, 27, 90, 1.0, 0.9, at),
+                new CoinTransaction(2L, "attempt-b", "ana", "cpr-adult", "Adult CPR", 30, 13, 90, 0.5, 0.9, at)));
+        when(progress.findByUsername("ana")).thenReturn(Optional.of(existing));
+        when(missions.findAll()).thenReturn(List.of());
+        when(badges.findAll()).thenReturn(List.of());
+
+        // Act
+        handler.on(event);
+
+        // Assert: two earlier successful attempts give a multiplier of 1/4, so floor(30 * 0.9 / 4) = 6
+        assertEquals(6, existing.getSafeCoins());
+        var savedTransaction = ArgumentCaptor.forClass(CoinTransaction.class);
+        verify(transactions).save(savedTransaction.capture());
+        assertEquals(0.25, savedTransaction.getValue().getMultiplier());
+    }
+
+    @Test
+    @DisplayName("on should not count attempts below the threshold, nor attempts of other simulations, as earlier successes (AAA)")
+    void on_EarlierFailuresAndOtherSimulations_DoNotReduceTheReward() {
+        // Arrange
+        var at = Instant.parse("2026-09-13T15:00:00Z");
+        var existing = new PlayerProgress(9L, "ana", 1, 0, 0, 0, 0, null);
+        when(transactions.existsByExternalId("attempt-att-1")).thenReturn(false);
+        when(transactions.findByUsername("ana")).thenReturn(List.of(
+                new CoinTransaction(1L, "attempt-a", "ana", "cpr-adult", "Adult CPR", 30, 0, 60, 0.0, 0.6, at),
+                new CoinTransaction(2L, "attempt-b", "ana", "bleeding", "Bleeding", 30, 30, 100, 1.0, 1.0, at)));
+        when(progress.findByUsername("ana")).thenReturn(Optional.of(existing));
+        when(missions.findAll()).thenReturn(List.of());
+        when(badges.findAll()).thenReturn(List.of());
+
+        // Act
+        handler.on(event);
+
+        // Assert
+        assertEquals(27, existing.getSafeCoins());
+    }
+
+    @Test
+    @DisplayName("on should pay no coins but still pay proportional XP when the accuracy is below the threshold (AAA)")
+    void on_AttemptBelowThreshold_PaysOnlyXp() {
+        // Arrange
+        var weak = new SimulationAttemptCompletedIntegrationEvent(
+                "att-2", "ana", "cpr-adult", "Adult CPR", 60, 0.6, 120, 30, Instant.parse("2026-09-14T15:00:00Z"));
+        var existing = new PlayerProgress(9L, "ana", 1, 0, 0, 0, 0, null);
+        when(transactions.existsByExternalId("attempt-att-2")).thenReturn(false);
+        when(progress.findByUsername("ana")).thenReturn(Optional.of(existing));
+        when(missions.findAll()).thenReturn(List.of());
+        when(badges.findAll()).thenReturn(List.of());
+
+        // Act
+        handler.on(weak);
+
+        // Assert
+        assertEquals(0, existing.getSafeCoins());
+        assertEquals(72, existing.getXp());
+        assertEquals(1, existing.getCompletedSimulations());
     }
 }

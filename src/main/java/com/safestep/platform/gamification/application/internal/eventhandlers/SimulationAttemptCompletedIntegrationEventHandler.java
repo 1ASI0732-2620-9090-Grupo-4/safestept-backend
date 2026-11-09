@@ -2,6 +2,7 @@ package com.safestep.platform.gamification.application.internal.eventhandlers;
 
 import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
 import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress;
+import com.safestep.platform.gamification.domain.model.valueobjects.RewardPolicy;
 import com.safestep.platform.gamification.domain.repositories.BadgeRepository;
 import com.safestep.platform.gamification.domain.repositories.CoinTransactionRepository;
 import com.safestep.platform.gamification.domain.repositories.MissionRepository;
@@ -53,7 +54,15 @@ public class SimulationAttemptCompletedIntegrationEventHandler {
         progress
             .findByUsername(event.username())
             .orElseGet(() -> new PlayerProgress(null, event.username(), 1, 0, 0, 0, 0, null));
-    player.reward(event.xpReward(), event.coinReward());
+    long earlierSuccessfulAttempts =
+        transactions.findByUsername(event.username()).stream()
+            .filter(t -> event.simulationSlug().equals(t.getSimulationId()))
+            .filter(t -> RewardPolicy.isSuccessful(t.getAccuracy()))
+            .count();
+    var reward =
+        RewardPolicy.calculate(
+            event.coinReward(), event.xpReward(), event.accuracy(), earlierSuccessfulAttempts);
+    player.reward(reward.xp(), reward.coins());
     progress.save(player);
     transactions.save(
         new CoinTransaction(
@@ -63,9 +72,9 @@ public class SimulationAttemptCompletedIntegrationEventHandler {
             event.simulationSlug(),
             event.simulationTitle(),
             event.coinReward(),
-            event.coinReward(),
+            reward.coins(),
             event.score(),
-            1.0,
+            reward.multiplier(),
             event.accuracy(),
             event.occurredOn()));
     missions.findAll().stream()

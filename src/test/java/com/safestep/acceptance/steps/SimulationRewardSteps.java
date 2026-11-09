@@ -29,6 +29,15 @@ public class SimulationRewardSteps {
         context.response(api.post("/api/v1/simulations/%s/attempts".formatted(simulationId), payload, context.token()));
     }
 
+    @When("the player completes the simulation {string} answering {int} of {int} steps correctly")
+    public void thePlayerCompletesTheSimulationAnsweringSteps(String simulationId, int correct, int total) {
+        var startedAt = Instant.now().minusSeconds(300);
+        var payload = Map.of("mode", "evaluation", "startedAt", startedAt.toString(), "completedAt",
+                Instant.now().toString(), "score", correct * 100 / total, "totalSteps", total,
+                "correctSteps", correct, "timeElapsed", 300, "errors", List.of());
+        context.response(api.post("/api/v1/simulations/%s/attempts".formatted(simulationId), payload, context.token()));
+    }
+
     @Then("the player's summary shows {int} SafeCoins and {int} XP")
     public void thePlayersSummaryShowsSafeCoinsAndXp(int coins, int xp) {
         var summary = api.get("/api/v1/gamification/summary/me", context.token()).body();

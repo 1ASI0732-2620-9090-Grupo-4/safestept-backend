@@ -6,6 +6,7 @@ import com.safestep.platform.gamification.domain.model.aggregates.Mission;
 import com.safestep.platform.gamification.domain.model.aggregates.PlayerProgress;
 import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.BadgeRarity;
 import com.safestep.platform.gamification.domain.model.valueobjects.GamificationValueObjects.MissionCadence;
+import com.safestep.platform.gamification.domain.model.valueobjects.RewardPolicy;
 import com.safestep.platform.gamification.interfaces.rest.resources.BadgeResource;
 import com.safestep.platform.gamification.interfaces.rest.resources.CoinTransactionResource;
 import com.safestep.platform.gamification.interfaces.rest.resources.LeaderboardResource;
@@ -69,7 +70,7 @@ public final class GamificationResourceAssembler {
         t.getMultiplier(),
         t.getAccuracy(),
         t.getEarnedCoins(),
-        true,
+        RewardPolicy.isSuccessful(t.getAccuracy()),
         t.getCreatedAt());
   }
 
