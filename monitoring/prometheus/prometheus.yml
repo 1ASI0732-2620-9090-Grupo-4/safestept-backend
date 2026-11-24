@@ -8,6 +8,12 @@ global:
 rule_files:
   - /etc/prometheus/alerts.yml
 
+# Where the firing alerts are sent (7.4.4)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
 scrape_configs:
   # The SafeStep REST API. 8093 is its management port (MANAGEMENT_PORT), only reachable inside the Docker network
   - job_name: safestep-api

@@ -3,9 +3,9 @@
 # (docker-compose.yml in the parent folder), which creates the safestep_default network used below.
 #
 # Usage (from this folder):
-#   1. copy .env.example to .env and set GRAFANA_ADMIN_PASSWORD (.env is git-ignored)
+#   1. copy .env.example to .env and set GRAFANA_ADMIN_PASSWORD and DISCORD_WEBHOOK_URL (.env is git-ignored)
 #   2. docker compose up -d
-#   3. Prometheus: http://localhost:9090   Grafana: http://localhost:3000
+#   3. Prometheus: http://localhost:9090   Alertmanager: http://localhost:9093   Grafana: http://localhost:3000
 name: safestep-monitoring
 
 services:
@@ -23,6 +23,21 @@ services:
       # Bound to this computer only: Prometheus has no authentication
       - "127.0.0.1:9090:9090"
     networks: [monitoring, safestep]
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    container_name: safestep-alertmanager
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    secrets:
+      - discord_webhook
+    ports:
+      - "127.0.0.1:9093:9093"
+    networks: [monitoring]
 
   grafana:
     image: grafana/grafana:12.1.0
@@ -44,6 +59,11 @@ services:
       - "127.0.0.1:3000:3000"
     networks: [monitoring]
 
+# The Discord webhook URL comes from DISCORD_WEBHOOK_URL in .env and reaches Alertmanager as a file, never in the image
+secrets:
+  discord_webhook:
+    environment: DISCORD_WEBHOOK_URL
+
 networks:
   monitoring:
   # Network of the application stack (safestep-api); it must exist before this stack starts
@@ -52,5 +72,6 @@ networks:
     external: true
 
 volumes:
+  alertmanager_data:
   prometheus_data:
   grafana_data:
