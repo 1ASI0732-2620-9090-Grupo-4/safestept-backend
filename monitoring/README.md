@@ -28,9 +28,23 @@ Prometheus :9090 ──► Grafana :3000 (dashboards)
 | Ruta | Para qué sirve |
 |------|----------------|
 | `prometheus/prometheus.yml` | Qué se recolecta (job `safestep-api`) y cada cuánto |
+| `prometheus/alerts.yml` | Reglas de alerta: API caída, tasa de 5xx, latencia p95, heap y pool de conexiones |
+| `prometheus/tests/alerts_test.yml` | Pruebas unitarias de las reglas (`promtool test rules`) |
 | `grafana/provisioning/` | Fuente de datos y proveedor de dashboards, cargados al arrancar (sin configurar a mano) |
 | `grafana/dashboards/safestep-api.json` | Dashboard propio: disponibilidad, tráfico, errores 5xx, latencia p95, heap, conexiones a la BD y CPU |
 | `grafana/dashboards/jvm-micrometer-4701.json` | Dashboard de la comunidad 4701 (JVM / Micrometer). El 10280 de la guía se descartó: está hecho para Spring Boot 2.1 y la mitad de sus paneles no encuentran las métricas actuales |
+
+## Alertas
+
+Las reglas están en `prometheus/alerts.yml`; sus estados se ven en <http://localhost:9090/alerts>. Para probarlas sin
+esperar a que ocurra un fallo real (desde esta carpeta, en PowerShell):
+
+```powershell
+docker run --rm -v "${PWD}/prometheus:/rules:ro" --entrypoint promtool prom/prometheus:v3.5.0 test rules /rules/tests/alerts_test.yml
+```
+
+Prueba real de `SafeStepApiDown`: `docker stop safestep-api` y esperar unos 90 s (queda *Pending* y luego *Firing*);
+`docker start safestep-api` y la alerta se resuelve sola.
 
 ## Seguridad
 

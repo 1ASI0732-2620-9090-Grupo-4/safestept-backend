@@ -4,6 +4,10 @@ global:
   scrape_interval: 15s       # how often the metrics are collected
   evaluation_interval: 15s   # how often the alert rules are evaluated
 
+# Alert rules (7.4.3), unit-tested in prometheus/tests/alerts_test.yml
+rule_files:
+  - /etc/prometheus/alerts.yml
+
 scrape_configs:
   # The SafeStep REST API. 8093 is its management port (MANAGEMENT_PORT), only reachable inside the Docker network
   - job_name: safestep-api
