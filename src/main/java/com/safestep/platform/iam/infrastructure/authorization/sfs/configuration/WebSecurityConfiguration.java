@@ -6,6 +6,7 @@ import com.safestep.platform.iam.infrastructure.tokens.jwt.BearerTokenService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.security.autoconfigure.actuate.web.servlet.EndpointRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -128,6 +129,11 @@ public class WebSecurityConfiguration {
                         "/api/v1/users", "/api/v1/users/**", "/api/v1/roles", "/api/v1/roles/**")
                     .authenticated()
                     .requestMatchers("/api/v1/commerce/payments/stripe/webhook")
+                    .permitAll()
+                    // Monitoring (7.4): only what Prometheus and the health checks need. EndpointRequest matches
+                    // these endpoints on the management port only, which is not published outside the monitoring
+                    // network, so the public API port still answers 401/404 for /actuator/**
+                    .requestMatchers(EndpointRequest.to("health", "info", "prometheus"))
                     .permitAll()
                     .requestMatchers(
                         "/api/v1/authentication/**",
