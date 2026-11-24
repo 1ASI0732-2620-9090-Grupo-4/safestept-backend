@@ -1,0 +1,40 @@
+# Monitoreo continuo de SafeStep (Prometheus + Grafana)
+
+Stack local que recolecta y muestra las métricas del backend (sección 7.4 del informe).
+
+```
+safestep-api (Actuator + Micrometer, puerto interno 8093)
+      │  /actuator/prometheus cada 15 s
+      ▼
+Prometheus :9090 ──► Grafana :3000 (dashboards)
+```
+
+## Requisitos
+
+- Docker Desktop en ejecución.
+- La pila de la aplicación levantada (`docker compose up -d --build` en la carpeta del backend): crea la red
+  `safestep_default` y el contenedor `safestep-api`. Prometheus y Grafana necesitan una aplicación a la que monitorear.
+
+## Uso (desde esta carpeta)
+
+1. Copiar `.env.example` a `.env` y definir `GRAFANA_ADMIN_PASSWORD` (`.env` no se versiona).
+2. `docker compose up -d`
+3. Prometheus: <http://localhost:9090> (Status → Target health: el job `safestep-api` debe estar **UP**).
+4. Grafana: <http://localhost:3000> (usuario `admin` y la contraseña del `.env`). Abre directamente el dashboard
+   **SafeStep API**; en *Dashboards* está además el de la comunidad 4701 (JVM).
+
+## Contenido
+
+| Ruta | Para qué sirve |
+|------|----------------|
+| `prometheus/prometheus.yml` | Qué se recolecta (job `safestep-api`) y cada cuánto |
+| `grafana/provisioning/` | Fuente de datos y proveedor de dashboards, cargados al arrancar (sin configurar a mano) |
+| `grafana/dashboards/safestep-api.json` | Dashboard propio: disponibilidad, tráfico, errores 5xx, latencia p95, heap, conexiones a la BD y CPU |
+| `grafana/dashboards/jvm-micrometer-4701.json` | Dashboard de la comunidad 4701 (JVM / Micrometer). El 10280 de la guía se descartó: está hecho para Spring Boot 2.1 y la mitad de sus paneles no encuentran las métricas actuales |
+
+## Seguridad
+
+- Las métricas salen por el puerto de gestión `8093`, distinto del puerto público de la API (`8092`); la API pública
+  responde 401/404 en `/actuator/**`. Solo se exponen `health`, `info` y `prometheus`.
+- Prometheus y Grafana publican sus puertos solo en `127.0.0.1` (esta computadora).
+- La contraseña de Grafana vive en `.env`, que está en `.gitignore`.

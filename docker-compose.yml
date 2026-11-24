@@ -50,6 +50,9 @@ services:
       STRIPE_WEBHOOK_SECRET: "${STRIPE_WEBHOOK_SECRET:-}"
     ports:
       - "8092:8092"
+      # Management port (health and Prometheus metrics): bound to this computer only. The monitoring stack
+      # (monitoring/docker-compose.yml) reaches it through the Docker network without needing this mapping
+      - "127.0.0.1:8093:8093"
 
 volumes:
   pgdata:
