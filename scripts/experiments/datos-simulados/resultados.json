@@ -1,0 +1,245 @@
+{
+  "source": "eventos-simulados.csv",
+  "events": 3584,
+  "users": 527,
+  "Q1": {
+    "main": {
+      "comparison": "M1 activación: B (con guía) frente a A (control)",
+      "n": 91,
+      "successes": 62,
+      "rate": 68.1,
+      "control_n": 91,
+      "control_successes": 47,
+      "control_rate": 51.6,
+      "difference_points": 16.5,
+      "z": 2.269,
+      "p_value": 0.0233,
+      "ci_low_points": 2.4,
+      "ci_high_points": 30.5,
+      "alpha": 0.05,
+      "significant": true,
+      "reaches_mde": false
+    },
+    "health": {
+      "comparison": "M4 retención día 2-7: B frente a A",
+      "n": 91,
+      "successes": 35,
+      "rate": 38.5,
+      "control_n": 91,
+      "control_successes": 36,
+      "control_rate": 39.6,
+      "difference_points": -1.1,
+      "z": -0.152,
+      "p_value": 0.8792,
+      "ci_low_points": -15.3,
+      "ci_high_points": 13.1,
+      "alpha": 0.05,
+      "significant": false,
+      "reaches_mde": true
+    },
+    "health_ok": true,
+    "decision": "Iterar (efecto menor que el MDE)",
+    "m13_median_hours": {
+      "A": 30.8,
+      "B": 28.0
+    },
+    "m14_skip_rate": {
+      "viewed": 91,
+      "skipped": 34,
+      "rate": 37.4
+    },
+    "groups": {
+      "A": {
+        "n": 91,
+        "activated": 47,
+        "rate": 51.6,
+        "wilson": [
+          41.5,
+          61.6
+        ]
+      },
+      "B": {
+        "n": 91,
+        "activated": 62,
+        "rate": 68.1,
+        "wilson": [
+          58.0,
+          76.8
+        ]
+      }
+    }
+  },
+  "Q7": {
+    "comparisons": {
+      "A": {
+        "main": {
+          "comparison": "M6 canje a 30 días: 100 monedas (A) frente a 150 (B)",
+          "n": 115,
+          "successes": 73,
+          "rate": 63.5,
+          "control_n": 115,
+          "control_successes": 51,
+          "control_rate": 44.3,
+          "difference_points": 19.1,
+          "z": 2.91,
+          "p_value": 0.0036,
+          "ci_low_points": 4.7,
+          "ci_high_points": 33.6,
+          "alpha": 0.025,
+          "significant": true,
+          "reaches_mde": false
+        },
+        "health": {
+          "comparison": "M4 retención día 2-7: A frente a B",
+          "n": 115,
+          "successes": 51,
+          "rate": 44.3,
+          "control_n": 115,
+          "control_successes": 42,
+          "control_rate": 36.5,
+          "difference_points": 7.8,
+          "z": 1.209,
+          "p_value": 0.2266,
+          "ci_low_points": -6.6,
+          "ci_high_points": 22.3,
+          "alpha": 0.025,
+          "significant": false,
+          "reaches_mde": true
+        },
+        "health_ok": true,
+        "decision": "Iterar (efecto menor que el MDE)"
+      },
+      "C": {
+        "main": {
+          "comparison": "M6 canje a 30 días: 200 monedas (C) frente a 150 (B)",
+          "n": 115,
+          "successes": 34,
+          "rate": 29.6,
+          "control_n": 115,
+          "control_successes": 51,
+          "control_rate": 44.3,
+          "difference_points": -14.8,
+          "z": -2.322,
+          "p_value": 0.0202,
+          "ci_low_points": -28.9,
+          "ci_high_points": -0.7,
+          "alpha": 0.025,
+          "significant": true,
+          "reaches_mde": false
+        },
+        "health": {
+          "comparison": "M4 retención día 2-7: C frente a B",
+          "n": 115,
+          "successes": 34,
+          "rate": 29.6,
+          "control_n": 115,
+          "control_successes": 42,
+          "control_rate": 36.5,
+          "difference_points": -7.0,
+          "z": -1.121,
+          "p_value": 0.2621,
+          "ci_low_points": -20.8,
+          "ci_high_points": 6.9,
+          "alpha": 0.025,
+          "significant": false,
+          "reaches_mde": true
+        },
+        "health_ok": false,
+        "decision": "Confirma el sentido de H1 (a mayor precio, menos canje); no es candidata a adoptarse"
+      }
+    },
+    "m5_earned_over_spent": {
+      "A": 2.23,
+      "B": 2.1,
+      "C": 2.41
+    },
+    "groups": {
+      "A": {
+        "n": 115,
+        "redeemed": 73,
+        "rate": 63.5,
+        "wilson": [
+          54.4,
+          71.7
+        ]
+      },
+      "B": {
+        "n": 115,
+        "redeemed": 51,
+        "rate": 44.3,
+        "wilson": [
+          35.6,
+          53.5
+        ]
+      },
+      "C": {
+        "n": 115,
+        "redeemed": 34,
+        "rate": 29.6,
+        "wilson": [
+          22.0,
+          38.5
+        ]
+      }
+    }
+  },
+  "Q5": {
+    "prompted": 27,
+    "responses": 16,
+    "m11_response_rate": 59.3,
+    "m10": [
+      {
+        "reason": "interrupted",
+        "count": 5,
+        "percent": 31.2,
+        "ci_low": 14.2,
+        "ci_high": 55.6,
+        "act": true
+      },
+      {
+        "reason": "coins-unclear",
+        "count": 4,
+        "percent": 25.0,
+        "ci_low": 10.2,
+        "ci_high": 49.5,
+        "act": false
+      },
+      {
+        "reason": "too-hard",
+        "count": 4,
+        "percent": 25.0,
+        "ci_low": 10.2,
+        "ci_high": 49.5,
+        "act": false
+      },
+      {
+        "reason": "too-long",
+        "count": 3,
+        "percent": 18.8,
+        "ci_low": 6.6,
+        "ci_high": 43.0,
+        "act": false
+      }
+    ],
+    "m12_step": {
+      "1": {
+        "count": 6,
+        "percent": 22.2
+      },
+      "2": {
+        "count": 6,
+        "percent": 22.2
+      },
+      "3": {
+        "count": 9,
+        "percent": 33.3
+      },
+      "4": {
+        "count": 6,
+        "percent": 22.2
+      }
+    },
+    "with_free_text": 3,
+    "sufficient": false
+  }
+}
