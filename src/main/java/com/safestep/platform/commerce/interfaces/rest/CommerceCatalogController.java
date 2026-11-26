@@ -1,6 +1,7 @@
 package com.safestep.platform.commerce.interfaces.rest;
 
 import com.safestep.platform.commerce.application.commandservices.CommerceCommandService;
+import com.safestep.platform.commerce.application.internal.domainservices.CouponPricing;
 import com.safestep.platform.commerce.application.queryservices.CommerceQueryService;
 import com.safestep.platform.commerce.domain.model.commands.CreateCouponCommand;
 import com.safestep.platform.commerce.domain.model.commands.CreateProductCommand;
@@ -57,15 +58,18 @@ public class CommerceCatalogController {
   private final CommerceQueryService commerceQueryService;
   private final CommerceCommandService commerceCommandService;
   private final CurrentUserService currentUserService;
+  private final CouponPricing couponPricing;
 
   /** Creates the {@code CommerceCatalogController} with the collaborators it depends on. */
   public CommerceCatalogController(
       CommerceQueryService commerceQueryService,
       CommerceCommandService commerceCommandService,
-      CurrentUserService currentUserService) {
+      CurrentUserService currentUserService,
+      CouponPricing couponPricing) {
     this.commerceQueryService = commerceQueryService;
     this.commerceCommandService = commerceCommandService;
     this.currentUserService = currentUserService;
+    this.couponPricing = couponPricing;
   }
 
   @GetMapping("/products")
@@ -179,6 +183,7 @@ public class CommerceCatalogController {
     return ResponseEntity.ok(commerceQueryService.handle(new GetEmergencyKitsQuery()));
   }
 
+  /** Get redeemable coupons, priced for the current user (coupon price experiment). */
   @GetMapping("/coupons")
   @Operation(summary = "Get redeemable coupons")
   @ApiResponse(
@@ -189,9 +194,21 @@ public class CommerceCatalogController {
               mediaType = "application/json",
               array = @ArraySchema(schema = @Schema(implementation = CouponResource.class))))
   public ResponseEntity<Object> getCoupons() {
+    var username = currentUserService.username();
+    var eligible = !"anonymous".equals(username) && !currentUserService.isAdmin();
     return ResponseEntity.ok(
         commerceQueryService.handle(new GetCouponsQuery()).stream()
-            .map(CommerceResourceAssembler::toResource)
+            .map(
+                coupon -> {
+                  var resource = CommerceResourceAssembler.toResource(coupon);
+                  return new CouponResource(
+                      resource.id(),
+                      resource.title(),
+                      couponPricing.priceFor(coupon, username, eligible),
+                      resource.type(),
+                      resource.discountPercentage(),
+                      resource.minPurchaseAmount());
+                })
             .toList());
   }
 

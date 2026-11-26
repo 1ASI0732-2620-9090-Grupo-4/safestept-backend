@@ -1,6 +1,7 @@
 package com.safestep.platform.commerce.interfaces.rest;
 
 import com.safestep.platform.commerce.application.commandservices.CommerceCommandService;
+import com.safestep.platform.commerce.application.internal.domainservices.CouponPricing;
 import com.safestep.platform.commerce.application.queryservices.CommerceQueryService;
 import com.safestep.platform.commerce.domain.model.aggregates.ShippingAddress;
 import com.safestep.platform.commerce.domain.model.commands.AddCartItemCommand;
@@ -12,6 +13,7 @@ import com.safestep.platform.commerce.domain.model.commands.CreateStripeCheckout
 import com.safestep.platform.commerce.domain.model.commands.RedeemCouponCommand;
 import com.safestep.platform.commerce.domain.model.commands.UpdateCartItemCommand;
 import com.safestep.platform.commerce.domain.model.queries.GetCartByUsernameQuery;
+import com.safestep.platform.commerce.domain.model.queries.GetCouponsQuery;
 import com.safestep.platform.commerce.domain.model.queries.GetOrdersByUsernameQuery;
 import com.safestep.platform.commerce.domain.model.queries.GetPaymentMethodsQuery;
 import com.safestep.platform.commerce.domain.model.queries.GetRedeemedCouponsByUsernameQuery;
@@ -61,15 +63,18 @@ public class CommerceOperationsController {
   private final CommerceQueryService commerceQueryService;
   private final CommerceCommandService commerceCommandService;
   private final CurrentUserService currentUserService;
+  private final CouponPricing couponPricing;
 
   /** Creates the {@code CommerceOperationsController} with the collaborators it depends on. */
   public CommerceOperationsController(
       CommerceQueryService commerceQueryService,
       CommerceCommandService commerceCommandService,
-      CurrentUserService currentUserService) {
+      CurrentUserService currentUserService,
+      CouponPricing couponPricing) {
     this.commerceQueryService = commerceQueryService;
     this.commerceCommandService = commerceCommandService;
     this.currentUserService = currentUserService;
+    this.couponPricing = couponPricing;
   }
 
   @GetMapping("/cart/me")
@@ -187,9 +192,15 @@ public class CommerceOperationsController {
               mediaType = "application/json",
               schema = @Schema(implementation = RedeemedCouponResource.class)))
   public ResponseEntity<Object> redeemCoupon(@PathVariable String couponId) {
-    var result =
-        commerceCommandService.handle(
-            new RedeemCouponCommand(currentUserService.username(), couponId));
+    var username = currentUserService.username();
+    var eligible = !currentUserService.isAdmin();
+    var price =
+        commerceQueryService.handle(new GetCouponsQuery()).stream()
+            .filter(coupon -> couponId.equals(coupon.getExternalId()))
+            .findFirst()
+            .map(coupon -> couponPricing.priceFor(coupon, username, eligible))
+            .orElse(null);
+    var result = commerceCommandService.handle(new RedeemCouponCommand(username, couponId, price));
     return ResponseEntityAssembler.toResponseEntityFromResult(
         result, CommerceResourceAssembler::toResource, HttpStatus.CREATED);
   }

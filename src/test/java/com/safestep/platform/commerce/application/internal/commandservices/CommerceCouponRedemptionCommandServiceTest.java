@@ -54,6 +54,24 @@ class CommerceCouponRedemptionCommandServiceTest {
     }
 
     @Test
+    void redeemCouponChargesThePriceOfTheExperimentVariantWhenGiven() {
+        var coupons = mock(CouponRepository.class);
+        var redeemedCoupons = mock(RedeemedCouponRepository.class);
+        var gamification = mock(GamificationContextFacade.class);
+        when(coupons.findByExternalId("cpn-5"))
+                .thenReturn(Optional.of(coupon("cpn-5", "5% off", 150, CouponType.PERCENTAGE_OFF, 5, null)));
+        when(gamification.spendCoins("ana", 100, "cpn-5", "5% off")).thenReturn(true);
+        when(redeemedCoupons.save(any(RedeemedCoupon.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        var service = service(coupons, redeemedCoupons, gamification);
+
+        var result = service.handle(new RedeemCouponCommand("ana", "cpn-5", 100));
+
+        assertTrue(result.isSuccess());
+        verify(gamification).spendCoins("ana", 100, "cpn-5", "5% off");
+        verify(gamification, never()).spendCoins("ana", 150, "cpn-5", "5% off");
+    }
+
+    @Test
     void redeemCouponFailsWhenCoinsAreInsufficient() {
         var coupons = mock(CouponRepository.class);
         var redeemedCoupons = mock(RedeemedCouponRepository.class);

@@ -393,10 +393,11 @@ public class CommerceCommandServiceImpl implements CommerceCommandService {
     if (coupon.isEmpty()) {
       return Result.failure(ApplicationError.notFound(COUPON, c.couponId()));
     }
+    var price = c.priceCoins() == null ? coupon.get().getCostCoins() : c.priceCoins();
     var spent =
         gamification.spendCoins(
             c.username(),
-            coupon.get().getCostCoins(),
+            price,
             coupon.get().getExternalId(),
             coupon.get().getTitle());
     if (!spent) {
