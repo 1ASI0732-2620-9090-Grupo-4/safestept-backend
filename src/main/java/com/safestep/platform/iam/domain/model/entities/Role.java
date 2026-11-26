@@ -1,13 +1,16 @@
 package com.safestep.platform.iam.domain.model.entities;
 
 import com.safestep.platform.iam.domain.model.valueobjects.Roles;
-import lombok.*;
-
 import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+import lombok.With;
 
-/**
- * Role domain entity.
- */
+/** Role domain entity. */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,55 +19,52 @@ import java.util.List;
 @EqualsAndHashCode
 @ToString
 public class Role {
-    private Long id;
-    private Roles name;
+  private Long id;
+  private Roles name;
 
-    public Role(Roles name) {
-        this.name = name;
-    }
+  /** Creates a new {@code Role} with the given values. */
+  public Role(Roles name) {
+    this.name = name;
+  }
 
-    /**
-     * Get the name of the role as a string.
-     *
-     * @return the name of the role as a string
-     */
-    public String getStringName() {
-        return name.name();
-    }
+  /**
+   * Get the name of the role as a string.
+   *
+   * @return the name of the role as a string
+   */
+  public String getStringName() {
+    return name.name();
+  }
 
-    /**
-     * Get the default role.
-     *
-     * @return the default role
-     */
-    public static Role getDefaultRole() {
-        return new Role(Roles.ROLE_USER);
-    }
+  /**
+   * Get the default role.
+   *
+   * @return the default role
+   */
+  public static Role getDefaultRole() {
+    return new Role(Roles.ROLE_USER);
+  }
 
-    /**
-     * Get the role from its name.
-     *
-     * @param name
-     *            the name of the role
-     *
-     * @return the role
-     */
-    public static Role toRoleFromName(String name) {
-        return new Role(Roles.valueOf(name));
-    }
+  /**
+   * Get the role from its name.
+   *
+   * @param name the name of the role
+   * @return the role
+   */
+  public static Role toRoleFromName(String name) {
+    return new Role(Roles.valueOf(name));
+  }
 
-    /**
-     * Validate the role set.
-     *
-     * @param roles
-     *            the role set
-     *
-     * @return the role set
-     */
-    public static List<Role> validateRoleSet(List<Role> roles) {
-        if (roles == null || roles.isEmpty()) {
-            return List.of(getDefaultRole());
-        }
-        return roles;
+  /**
+   * Validate the role set.
+   *
+   * @param roles the role set
+   * @return the role set
+   */
+  public static List<Role> validateRoleSet(List<Role> roles) {
+    if (roles == null || roles.isEmpty()) {
+      return List.of(getDefaultRole());
     }
+    return roles;
+  }
 }

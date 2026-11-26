@@ -1,16 +1,23 @@
 package com.safestep.platform.simulation.domain.repositories;
 
 import com.safestep.platform.simulation.domain.model.aggregates.MedicalSimulation;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
+/** Repository contract for the medical simulation aggregate. */
 public interface MedicalSimulationRepository {
-    List<MedicalSimulation> findAll();
+  /** Finds all medical simulations. */
+  List<MedicalSimulation> findAll();
 
-    Optional<MedicalSimulation> findBySlug(String slug);
+  /** Finds the medical simulation by slug. */
+  Optional<MedicalSimulation> findBySlug(String slug);
 
-    MedicalSimulation save(MedicalSimulation simulation);
+  /** Saves the given medical simulation. */
+  MedicalSimulation save(MedicalSimulation simulation);
 
-    boolean existsBySlug(String slug);
+  /** Checks whether a medical simulation exists for the given slug. */
+  boolean existsBySlug(String slug);
 
-    void delete(MedicalSimulation simulation);
+  /** Deletes the given medical simulation. */
+  void delete(MedicalSimulation simulation);
 }

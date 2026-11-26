@@ -1,10 +1,16 @@
 package com.safestep.platform.commerce.domain.repositories;
 
 import com.safestep.platform.commerce.domain.model.valueobjects.Category;
-import java.util.*;
+import java.util.List;
 
+/** Repository contract for the category aggregate. */
 public interface CategoryRepository {
-    List<Category> findAll();
-    void save(Category category);
-    boolean existsByExternalId(String id);
+  /** Finds all categories. */
+  List<Category> findAll();
+
+  /** Saves the given category. */
+  void save(Category category);
+
+  /** Checks whether a category exists for the given external id. */
+  boolean existsByExternalId(String id);
 }

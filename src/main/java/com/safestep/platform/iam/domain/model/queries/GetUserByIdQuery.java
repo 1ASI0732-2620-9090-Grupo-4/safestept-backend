@@ -1,13 +1,10 @@
 package com.safestep.platform.iam.domain.model.queries;
 
 /**
- * Get user by id query
- * <p>
- * This class represents the query to get a user by its id.
- * </p>
+ * Get user by id query.
  *
- * @param userId
- *            the id of the user
+ * <p>This class represents the query to get a user by its id.
+ *
+ * @param userId the id of the user
  */
-public record GetUserByIdQuery(Long userId) {
-}
+public record GetUserByIdQuery(Long userId) {}

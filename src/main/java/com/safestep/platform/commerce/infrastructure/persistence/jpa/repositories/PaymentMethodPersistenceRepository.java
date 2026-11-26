@@ -3,6 +3,9 @@ package com.safestep.platform.commerce.infrastructure.persistence.jpa.repositori
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.PaymentMethodPersistenceEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface PaymentMethodPersistenceRepository extends JpaRepository<PaymentMethodPersistenceEntity, Long> {
-    boolean existsByExternalId(String id);
+/** Spring Data JPA repository for the payment method persistence entity. */
+public interface PaymentMethodPersistenceRepository
+    extends JpaRepository<PaymentMethodPersistenceEntity, Long> {
+  /** Checks whether a payment method exists for the given external id. */
+  boolean existsByExternalId(String id);
 }

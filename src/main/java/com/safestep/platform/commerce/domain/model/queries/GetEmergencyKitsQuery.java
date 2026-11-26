@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetEmergencyKitsQuery() {
-}
+/** Query to get emergency kits. */
+public record GetEmergencyKitsQuery() {}

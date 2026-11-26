@@ -1,0 +1,40 @@
+# Alertmanager configuration for SafeStep (7.4.4 Notification Pipeline Components).
+# Prometheus decides WHEN an alert fires; Alertmanager decides WHO is told, HOW and HOW OFTEN: it groups related alerts,
+# silences duplicates and sends the notification (here, a Discord channel through a webhook).
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: discord
+  # Alerts of the same name and service travel in a single message
+  group_by: [alertname, service]
+  group_wait: 30s        # wait this long before the first message, so related alerts arrive together
+  group_interval: 5m     # minimum time between messages about changes in an existing group
+  repeat_interval: 4h    # reminder while an alert keeps firing
+  routes:
+    # Critical alerts are sent almost at once and repeated more often
+    - matchers: [severity="critical"]
+      receiver: discord
+      group_wait: 10s
+      group_interval: 1m   # so the "resolved" message arrives about a minute after the problem ends
+      repeat_interval: 1h
+
+inhibit_rules:
+  # If the API is down, the alerts that depend on it (errors, latency, heap, pool) add nothing: send only the root cause
+  - source_matchers: [alertname="SafeStepApiDown"]
+    target_matchers: [alertname!="SafeStepApiDown"]
+    equal: [service]
+
+receivers:
+  - name: discord
+    discord_configs:
+      # The webhook URL is a secret: it is read from a file that Docker Compose creates from DISCORD_WEBHOOK_URL (.env)
+      - webhook_url_file: /run/secrets/discord_webhook
+        send_resolved: true   # also notify when the problem is over
+        title: '{{ if eq .Status "firing" }}[ALERTA]{{ else }}[RESUELTA]{{ end }} {{ .CommonLabels.alertname }}'
+        message: |-
+          {{ range .Alerts -}}
+          **{{ .Annotations.summary }}**
+          {{ .Annotations.description }}
+          Severidad: `{{ .Labels.severity }}` | Servicio: `{{ .Labels.service }}`
+          {{ end }}

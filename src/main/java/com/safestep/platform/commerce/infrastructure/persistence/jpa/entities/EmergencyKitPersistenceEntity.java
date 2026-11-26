@@ -1,98 +1,108 @@
 package com.safestep.platform.commerce.infrastructure.persistence.jpa.entities;
 
 import com.safestep.platform.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
-import jakarta.persistence.*;
-import java.math.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
+/** JPA entity that stores the emergency kit data. */
 @Entity
 @Table(name = "emergency_kits")
 public class EmergencyKitPersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(unique = true, nullable = false)
-    private String externalId;
-    private String name, level, imageUrl;
-    @Column(length = 2000)
-    private String description;
-    private BigDecimal individualPrice, kitPrice, savings;
-    private int savingsPercentage;
-    private boolean popular;
+  @Column(unique = true, nullable = false)
+  private String externalId;
 
-    public String getExternalId() {
-        return externalId;
-    }
+  private String name;
+  private String level;
+  private String imageUrl;
 
-    public void setExternalId(String v) {
-        externalId = v;
-    }
+  @Column(length = 2000)
+  private String description;
 
-    public String getName() {
-        return name;
-    }
+  private BigDecimal individualPrice;
+  private BigDecimal kitPrice;
+  private BigDecimal savings;
+  private int savingsPercentage;
+  private boolean popular;
 
-    public void setName(String v) {
-        name = v;
-    }
+  public String getExternalId() {
+    return externalId;
+  }
 
-    public String getLevel() {
-        return level;
-    }
+  public void setExternalId(String v) {
+    externalId = v;
+  }
 
-    public void setLevel(String v) {
-        level = v;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public String getImageUrl() {
-        return imageUrl;
-    }
+  public void setName(String v) {
+    name = v;
+  }
 
-    public void setImageUrl(String v) {
-        imageUrl = v;
-    }
+  public String getLevel() {
+    return level;
+  }
 
-    public String getDescription() {
-        return description;
-    }
+  public void setLevel(String v) {
+    level = v;
+  }
 
-    public void setDescription(String v) {
-        description = v;
-    }
+  public String getImageUrl() {
+    return imageUrl;
+  }
 
-    public BigDecimal getIndividualPrice() {
-        return individualPrice;
-    }
+  public void setImageUrl(String v) {
+    imageUrl = v;
+  }
 
-    public void setIndividualPrice(BigDecimal v) {
-        individualPrice = v;
-    }
+  public String getDescription() {
+    return description;
+  }
 
-    public BigDecimal getKitPrice() {
-        return kitPrice;
-    }
+  public void setDescription(String v) {
+    description = v;
+  }
 
-    public void setKitPrice(BigDecimal v) {
-        kitPrice = v;
-    }
+  public BigDecimal getIndividualPrice() {
+    return individualPrice;
+  }
 
-    public BigDecimal getSavings() {
-        return savings;
-    }
+  public void setIndividualPrice(BigDecimal v) {
+    individualPrice = v;
+  }
 
-    public void setSavings(BigDecimal v) {
-        savings = v;
-    }
+  public BigDecimal getKitPrice() {
+    return kitPrice;
+  }
 
-    public int getSavingsPercentage() {
-        return savingsPercentage;
-    }
+  public void setKitPrice(BigDecimal v) {
+    kitPrice = v;
+  }
 
-    public void setSavingsPercentage(int v) {
-        savingsPercentage = v;
-    }
+  public BigDecimal getSavings() {
+    return savings;
+  }
 
-    public boolean isPopular() {
-        return popular;
-    }
+  public void setSavings(BigDecimal v) {
+    savings = v;
+  }
 
-    public void setPopular(boolean v) {
-        popular = v;
-    }
+  public int getSavingsPercentage() {
+    return savingsPercentage;
+  }
+
+  public void setSavingsPercentage(int v) {
+    savingsPercentage = v;
+  }
+
+  public boolean isPopular() {
+    return popular;
+  }
+
+  public void setPopular(boolean v) {
+    popular = v;
+  }
 }

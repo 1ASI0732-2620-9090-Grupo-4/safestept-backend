@@ -1,4 +1,4 @@
 package com.safestep.platform.gamification.domain.model.commands;
 
-public record DeleteBadgeCommand(String badgeId) {
-}
+/** Command to delete badge. */
+public record DeleteBadgeCommand(String badgeId) {}

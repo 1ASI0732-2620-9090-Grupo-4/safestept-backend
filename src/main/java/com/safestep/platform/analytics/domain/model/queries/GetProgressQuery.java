@@ -1,4 +1,4 @@
 package com.safestep.platform.analytics.domain.model.queries;
 
-public record GetProgressQuery(String username) {
-}
+/** Query to get progress. */
+public record GetProgressQuery(String username) {}

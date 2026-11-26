@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetProductsQuery() {
-}
+/** Query to get products. */
+public record GetProductsQuery() {}

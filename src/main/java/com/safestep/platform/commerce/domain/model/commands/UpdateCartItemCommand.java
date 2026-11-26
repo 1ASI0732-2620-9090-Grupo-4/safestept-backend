@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.commands;
 
-public record UpdateCartItemCommand(String username, String itemId, int quantity) {
-}
+/** Command to update cart item. */
+public record UpdateCartItemCommand(String username, String itemId, int quantity) {}

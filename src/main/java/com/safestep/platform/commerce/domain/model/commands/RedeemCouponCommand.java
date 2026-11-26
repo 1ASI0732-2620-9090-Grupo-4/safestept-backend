@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.commands;
 
-public record RedeemCouponCommand(String username, String couponId) {
-}
+/** Command to redeem coupon. */
+public record RedeemCouponCommand(String username, String couponId) {}

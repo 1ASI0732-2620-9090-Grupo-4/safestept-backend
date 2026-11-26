@@ -1,4 +1,4 @@
 package com.safestep.platform.gamification.domain.model.queries;
 
-public record GetLeaderboardQuery() {
-}
+/** Query to get leaderboard. */
+public record GetLeaderboardQuery() {}

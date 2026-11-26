@@ -1,4 +1,4 @@
 package com.safestep.platform.analytics.domain.model.queries;
 
-public record GetCertificatesQuery(String username) {
-}
+/** Query to get certificates. */
+public record GetCertificatesQuery(String username) {}

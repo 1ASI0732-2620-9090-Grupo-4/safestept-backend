@@ -1,16 +1,23 @@
 package com.safestep.platform.gamification.domain.repositories;
 
 import com.safestep.platform.gamification.domain.model.aggregates.Mission;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
+/** Repository contract for the mission aggregate. */
 public interface MissionRepository {
-    List<Mission> findAll();
+  /** Finds all missions. */
+  List<Mission> findAll();
 
-    Optional<Mission> findByExternalId(String id);
+  /** Finds the mission by external id. */
+  Optional<Mission> findByExternalId(String id);
 
-    Mission save(Mission value);
+  /** Saves the given mission. */
+  Mission save(Mission value);
 
-    boolean existsByExternalId(String id);
+  /** Checks whether a mission exists for the given external id. */
+  boolean existsByExternalId(String id);
 
-    void delete(Mission value);
+  /** Deletes the given mission. */
+  void delete(Mission value);
 }

@@ -1,15 +1,22 @@
 package com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories;
 
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.CartItemPersistenceEntity;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.*;
 
-public interface CartItemPersistenceRepository extends JpaRepository<CartItemPersistenceEntity, Long> {
-    List<CartItemPersistenceEntity> findByUsername(String u);
+/** Spring Data JPA repository for the cart item persistence entity. */
+public interface CartItemPersistenceRepository
+    extends JpaRepository<CartItemPersistenceEntity, Long> {
+  /** Finds the cart item persistence entities by username. */
+  List<CartItemPersistenceEntity> findByUsername(String u);
 
-    Optional<CartItemPersistenceEntity> findByExternalIdAndUsername(String id, String u);
+  /** Finds the cart item persistence entity by external id and username. */
+  Optional<CartItemPersistenceEntity> findByExternalIdAndUsername(String id, String u);
 
-    boolean existsByExternalId(String id);
+  /** Checks whether a cart item exists for the given external id. */
+  boolean existsByExternalId(String id);
 
-    void deleteByUsername(String u);
+  /** Deletes the cart items matching the given username. */
+  void deleteByUsername(String u);
 }

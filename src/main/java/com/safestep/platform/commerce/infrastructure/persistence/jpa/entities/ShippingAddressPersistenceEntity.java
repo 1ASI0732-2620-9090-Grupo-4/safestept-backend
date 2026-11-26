@@ -1,126 +1,140 @@
 package com.safestep.platform.commerce.infrastructure.persistence.jpa.entities;
 
 import com.safestep.platform.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
+/** JPA entity that stores the shipping address data. */
 @Entity
 @Table(name = "shipping_addresses")
 public class ShippingAddressPersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(unique = true, nullable = false)
-    private String externalId;
-    private String username, label, recipientName, phone, country, region, city, district, postalCode, street,
-            streetNumber, reference;
-    private boolean defaultAddress;
+  @Column(unique = true, nullable = false)
+  private String externalId;
 
-    public String getExternalId() {
-        return externalId;
-    }
+  private String username;
+  private String label;
+  private String recipientName;
+  private String phone;
+  private String country;
+  private String region;
+  private String city;
+  private String district;
+  private String postalCode;
+  private String street;
+  private String streetNumber;
+  private String reference;
+  private boolean defaultAddress;
 
-    public void setExternalId(String v) {
-        externalId = v;
-    }
+  public String getExternalId() {
+    return externalId;
+  }
 
-    public String getUsername() {
-        return username;
-    }
+  public void setExternalId(String v) {
+    externalId = v;
+  }
 
-    public void setUsername(String v) {
-        username = v;
-    }
+  public String getUsername() {
+    return username;
+  }
 
-    public String getLabel() {
-        return label;
-    }
+  public void setUsername(String v) {
+    username = v;
+  }
 
-    public void setLabel(String v) {
-        label = v;
-    }
+  public String getLabel() {
+    return label;
+  }
 
-    public String getRecipientName() {
-        return recipientName;
-    }
+  public void setLabel(String v) {
+    label = v;
+  }
 
-    public void setRecipientName(String v) {
-        recipientName = v;
-    }
+  public String getRecipientName() {
+    return recipientName;
+  }
 
-    public String getPhone() {
-        return phone;
-    }
+  public void setRecipientName(String v) {
+    recipientName = v;
+  }
 
-    public void setPhone(String v) {
-        phone = v;
-    }
+  public String getPhone() {
+    return phone;
+  }
 
-    public String getCountry() {
-        return country;
-    }
+  public void setPhone(String v) {
+    phone = v;
+  }
 
-    public void setCountry(String v) {
-        country = v;
-    }
+  public String getCountry() {
+    return country;
+  }
 
-    public String getRegion() {
-        return region;
-    }
+  public void setCountry(String v) {
+    country = v;
+  }
 
-    public void setRegion(String v) {
-        region = v;
-    }
+  public String getRegion() {
+    return region;
+  }
 
-    public String getCity() {
-        return city;
-    }
+  public void setRegion(String v) {
+    region = v;
+  }
 
-    public void setCity(String v) {
-        city = v;
-    }
+  public String getCity() {
+    return city;
+  }
 
-    public String getDistrict() {
-        return district;
-    }
+  public void setCity(String v) {
+    city = v;
+  }
 
-    public void setDistrict(String v) {
-        district = v;
-    }
+  public String getDistrict() {
+    return district;
+  }
 
-    public String getPostalCode() {
-        return postalCode;
-    }
+  public void setDistrict(String v) {
+    district = v;
+  }
 
-    public void setPostalCode(String v) {
-        postalCode = v;
-    }
+  public String getPostalCode() {
+    return postalCode;
+  }
 
-    public String getStreet() {
-        return street;
-    }
+  public void setPostalCode(String v) {
+    postalCode = v;
+  }
 
-    public void setStreet(String v) {
-        street = v;
-    }
+  public String getStreet() {
+    return street;
+  }
 
-    public String getStreetNumber() {
-        return streetNumber;
-    }
+  public void setStreet(String v) {
+    street = v;
+  }
 
-    public void setStreetNumber(String v) {
-        streetNumber = v;
-    }
+  public String getStreetNumber() {
+    return streetNumber;
+  }
 
-    public String getReference() {
-        return reference;
-    }
+  public void setStreetNumber(String v) {
+    streetNumber = v;
+  }
 
-    public void setReference(String v) {
-        reference = v;
-    }
+  public String getReference() {
+    return reference;
+  }
 
-    public boolean isDefaultAddress() {
-        return defaultAddress;
-    }
+  public void setReference(String v) {
+    reference = v;
+  }
 
-    public void setDefaultAddress(boolean v) {
-        defaultAddress = v;
-    }
+  public boolean isDefaultAddress() {
+    return defaultAddress;
+  }
+
+  public void setDefaultAddress(boolean v) {
+    defaultAddress = v;
+  }
 }

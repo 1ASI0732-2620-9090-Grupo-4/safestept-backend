@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetRedeemedCouponsByUsernameQuery(String username) {
-}
+/** Query to get redeemed coupons by username. */
+public record GetRedeemedCouponsByUsernameQuery(String username) {}

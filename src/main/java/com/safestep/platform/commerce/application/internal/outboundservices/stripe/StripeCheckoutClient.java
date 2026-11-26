@@ -6,8 +6,11 @@ import com.safestep.platform.commerce.domain.model.valueobjects.StripePaymentCon
 import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 
+/** Outbound port of the commerce bounded context for stripe checkout client. */
 public interface StripeCheckoutClient {
-    Result<StripeCheckoutSession, ApplicationError> createCheckoutSession(Order order);
+  /** Creates the checkout session. */
+  Result<StripeCheckoutSession, ApplicationError> createCheckoutSession(Order order);
 
-    Result<StripePaymentConfirmation, ApplicationError> retrieveCheckoutSession(String sessionId);
+  /** Retrieves the checkout session. */
+  Result<StripePaymentConfirmation, ApplicationError> retrieveCheckoutSession(String sessionId);
 }

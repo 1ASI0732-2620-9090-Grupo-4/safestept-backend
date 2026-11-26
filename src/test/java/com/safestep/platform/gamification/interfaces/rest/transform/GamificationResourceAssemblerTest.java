@@ -1,6 +1,7 @@
 package com.safestep.platform.gamification.interfaces.rest.transform;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.safestep.platform.gamification.domain.model.aggregates.Badge;
@@ -90,7 +91,7 @@ class GamificationResourceAssemblerTest {
     }
 
     @Test
-    @DisplayName("toResource(CoinTransaction) should always flag the transaction as successful (AAA)")
+    @DisplayName("toResource(CoinTransaction) should flag the transaction as successful from its accuracy (AAA)")
     void toResource_CoinTransaction_MapsReward() {
         // Arrange
         var at = Instant.parse("2026-09-14T15:00:00Z");
@@ -107,5 +108,20 @@ class GamificationResourceAssemblerTest {
         assertEquals(0.8, resource.multiplier());
         assertTrue(resource.successful());
         assertEquals(at, resource.createdAt());
+    }
+
+    @Test
+    @DisplayName("toResource(CoinTransaction) should flag an attempt below the pass threshold as not successful (AAA)")
+    void toResource_CoinTransactionBelowThreshold_IsNotSuccessful() {
+        // Arrange
+        var at = Instant.parse("2026-09-14T15:00:00Z");
+        var transaction = new CoinTransaction(2L, "tx-2", "ana", "cpr-adult", "Adult CPR", 30, 0, 60, 0.0, 0.6, at);
+
+        // Act
+        var resource = GamificationResourceAssembler.toResource(transaction);
+
+        // Assert
+        assertEquals(0, resource.earnedCoins());
+        assertFalse(resource.successful());
     }
 }

@@ -4,56 +4,70 @@ import com.safestep.platform.commerce.domain.model.entities.CartItem;
 import com.safestep.platform.commerce.domain.repositories.ShoppingCartRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.CartItemPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.CartItemPersistenceRepository;
+import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
-import java.util.*;
 
+/** JPA adapter that implements {@link ShoppingCartRepository} on top of Spring Data. */
 @Repository
 public class ShoppingCartRepositoryImpl implements ShoppingCartRepository {
-    private final CartItemPersistenceRepository r;
+  private final CartItemPersistenceRepository repository;
 
-    public ShoppingCartRepositoryImpl(CartItemPersistenceRepository r) {
-        this.r = r;
-    }
+  /** Creates the {@code ShoppingCartRepositoryImpl} with the collaborators it depends on. */
+  public ShoppingCartRepositoryImpl(CartItemPersistenceRepository repository) {
+    this.repository = repository;
+  }
 
-    private CartItem domain(CartItemPersistenceEntity e) {
-        return new CartItem(e.getId(), e.getExternalId(), e.getUsername(), e.getProductId(), e.getQuantity(),
-                e.getAddedAt());
-    }
+  private CartItem domain(CartItemPersistenceEntity e) {
+    return new CartItem(
+        e.getId(),
+        e.getExternalId(),
+        e.getUsername(),
+        e.getProductId(),
+        e.getQuantity(),
+        e.getAddedAt());
+  }
 
-    private CartItemPersistenceEntity entity(CartItem d) {
-        var e = new CartItemPersistenceEntity();
-        e.setId(d.getId());
-        e.setExternalId(d.getExternalId());
-        e.setUsername(d.getUsername());
-        e.setProductId(d.getProductId());
-        e.setQuantity(d.getQuantity());
-        e.setAddedAt(d.getAddedAt());
-        return e;
-    }
+  private CartItemPersistenceEntity entity(CartItem d) {
+    var e = new CartItemPersistenceEntity();
+    e.setId(d.getId());
+    e.setExternalId(d.getExternalId());
+    e.setUsername(d.getUsername());
+    e.setProductId(d.getProductId());
+    e.setQuantity(d.getQuantity());
+    e.setAddedAt(d.getAddedAt());
+    return e;
+  }
 
-    public List<CartItem> findByUsername(String u) {
-        return r.findByUsername(u).stream().map(this::domain).toList();
-    }
+  /** Finds the cart items by username. */
+  public List<CartItem> findByUsername(String u) {
+    return repository.findByUsername(u).stream().map(this::domain).toList();
+  }
 
-    public Optional<CartItem> findByExternalIdAndUsername(String id, String u) {
-        return r.findByExternalIdAndUsername(id, u).map(this::domain);
-    }
+  /** Finds the cart item by external id and username. */
+  public Optional<CartItem> findByExternalIdAndUsername(String id, String u) {
+    return repository.findByExternalIdAndUsername(id, u).map(this::domain);
+  }
 
-    public CartItem save(CartItem d) {
-        var s = r.save(entity(d));
-        d.setId(s.getId());
-        return d;
-    }
+  /** Saves the given cart item. */
+  public CartItem save(CartItem d) {
+    var s = repository.save(entity(d));
+    d.setId(s.getId());
+    return d;
+  }
 
-    public void delete(CartItem d) {
-        r.delete(entity(d));
-    }
+  /** Deletes the given cart item. */
+  public void delete(CartItem d) {
+    repository.delete(entity(d));
+  }
 
-    public void deleteByUsername(String u) {
-        r.deleteByUsername(u);
-    }
+  /** Deletes the shopping carts matching the given username. */
+  public void deleteByUsername(String u) {
+    repository.deleteByUsername(u);
+  }
 
-    public boolean existsByExternalId(String id) {
-        return r.existsByExternalId(id);
-    }
+  /** Checks whether a shopping cart exists for the given external id. */
+  public boolean existsByExternalId(String id) {
+    return repository.existsByExternalId(id);
+  }
 }

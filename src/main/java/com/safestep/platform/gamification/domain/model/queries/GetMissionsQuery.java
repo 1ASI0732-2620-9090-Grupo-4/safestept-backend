@@ -1,4 +1,4 @@
 package com.safestep.platform.gamification.domain.model.queries;
 
-public record GetMissionsQuery() {
-}
+/** Query to get missions. */
+public record GetMissionsQuery() {}

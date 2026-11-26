@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.commands;
 
-public record DeleteProductCommand(String productId) {
-}
+/** Command to delete product. */
+public record DeleteProductCommand(String productId) {}

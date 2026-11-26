@@ -7,14 +7,14 @@ Feature: End-to-end SafeCoins coupon flow
     * call read('classpath:com/safestep/apitests/helpers/restock-product.feature') { productId: 'mochila-emergencia', stock: 100 }
 
   Scenario: A player earns SafeCoins, redeems a coupon and uses it in an order
-    # 1. Earn coins by completing the same simulation twice (101 SafeCoins each)
-    * call read('classpath:com/safestep/apitests/helpers/complete-simulation.feature') { token: '#(player.token)', slug: 'rcp-basico', score: 90 }
-    * call read('classpath:com/safestep/apitests/helpers/complete-simulation.feature') { token: '#(player.token)', slug: 'rcp-basico', score: 95 }
+    # 1. Earn coins by completing the same simulation twice with every step correct: 101 SafeCoins, then half (50)
+    * call read('classpath:com/safestep/apitests/helpers/complete-simulation.feature') { token: '#(player.token)', slug: 'rcp-basico', score: 100, correct: 5 }
+    * call read('classpath:com/safestep/apitests/helpers/complete-simulation.feature') { token: '#(player.token)', slug: 'rcp-basico', score: 100, correct: 5 }
     Given path 'api/v1/gamification/summary/me'
     And header Authorization = 'Bearer ' + player.token
     When method get
     Then status 200
-    And match response.safeCoins == 202
+    And match response.safeCoins == 151
 
     # 2. Redeem the 5% coupon, which costs 150 SafeCoins
     Given path 'api/v1/commerce/coupons/cpn-5/redeem'
@@ -29,7 +29,7 @@ Feature: End-to-end SafeCoins coupon flow
     And header Authorization = 'Bearer ' + player.token
     When method get
     Then status 200
-    And match response.safeCoins == 52
+    And match response.safeCoins == 1
 
     # 3. Use the redeemed coupon in an order
     Given path 'api/v1/commerce/cart/items'

@@ -1,21 +1,23 @@
 package com.safestep.platform.iam.domain.repositories;
 
 import com.safestep.platform.iam.domain.model.aggregates.User;
-
 import java.util.List;
 import java.util.Optional;
 
-/**
- * IAM user repository port.
- */
+/** IAM user repository port. */
 public interface UserRepository {
-    Optional<User> findById(Long id);
+  /** Finds the user by id. */
+  Optional<User> findById(Long id);
 
-    Optional<User> findByUsername(String username);
+  /** Finds the user by username. */
+  Optional<User> findByUsername(String username);
 
-    List<User> findAll();
+  /** Finds all users. */
+  List<User> findAll();
 
-    User save(User user);
+  /** Saves the given user. */
+  User save(User user);
 
-    boolean existsByUsername(String username);
+  /** Checks whether a user exists for the given username. */
+  boolean existsByUsername(String username);
 }

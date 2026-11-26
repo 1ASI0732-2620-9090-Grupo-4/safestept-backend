@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetPaymentMethodsQuery() {
-}
+/** Query to get payment methods. */
+public record GetPaymentMethodsQuery() {}

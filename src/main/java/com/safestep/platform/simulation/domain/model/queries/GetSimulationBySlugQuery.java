@@ -1,4 +1,4 @@
 package com.safestep.platform.simulation.domain.model.queries;
 
-public record GetSimulationBySlugQuery(String slug) {
-}
+/** Query to get simulation by slug. */
+public record GetSimulationBySlugQuery(String slug) {}

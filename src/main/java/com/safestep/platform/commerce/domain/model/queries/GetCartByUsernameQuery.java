@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetCartByUsernameQuery(String username) {
-}
+/** Query to get cart by username. */
+public record GetCartByUsernameQuery(String username) {}

@@ -1,7 +1,7 @@
 // SafeStep backend continuous integration pipeline.
 // Runs on the Jenkins controller described in ci/ (JDK 26 and Maven are baked into the image). Stages follow the
 // course pipeline: compile, Checkstyle, unit tests, coverage, SonarQube and package; the BDD acceptance tests run
-// together with the unit tests.
+// together with the unit tests. The last two stages build the Docker image of the application and publish it to Docker Hub.
 pipeline {
   agent any
 
@@ -14,6 +14,10 @@ pipeline {
     JAVA_HOME  = "${env.JAVA_HOME_26}"
     PATH       = "${env.JAVA_HOME_26}/bin:${env.PATH}"
     MAVEN_OPTS = '-Xmx1g'
+    // Docker image of the application; each build is tagged with its Jenkins build number
+    IMAGE_NAME    = 'safestep-backend'
+    TAG           = "${env.BUILD_NUMBER}"
+    REGISTRY_USER = 'melga135'   // Docker Hub account that owns the published image
   }
 
   stages {
@@ -24,10 +28,10 @@ pipeline {
       }
     }
 
-    // Stock Google checks, report only: the baseline has thousands of findings, so it must not break the build
-    stage('Checkstyle Report') {
+    // Stock Google checks as a quality gate: any violation fails the build before the tests run
+    stage('Validate Checkstyle') {
       steps {
-        sh 'mvn -B -ntp checkstyle:checkstyle'
+        sh 'mvn -B -ntp checkstyle:check'
       }
       post {
         always {
@@ -89,6 +93,39 @@ pipeline {
       post {
         success {
           archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+        }
+      }
+    }
+
+    // Builds the application image with the Dockerfile of the repository (it compiles and packages the project in
+    // its own build stage). --load keeps the image in the local Docker engine; the next stage publishes it.
+    stage('Build Docker Image') {
+      steps {
+        sh 'docker version --format "Docker engine: {{.Server.Version}}"'
+        sh "docker buildx build --platform linux/amd64 -t ${IMAGE_NAME}:${TAG} -t ${IMAGE_NAME}:latest --load ."
+        sh "docker image ls ${IMAGE_NAME}"
+      }
+    }
+
+    // Publishes the image built above to Docker Hub under <account>/<image>:<build number> and :latest.
+    // The credential is injected as environment variables and read by the shell, never interpolated by Groovy
+    stage('Publish Docker Image') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'DOCKER_HUB_CREDENTIALS',
+                                          usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+          sh '''
+            echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+            docker tag "$IMAGE_NAME:$TAG" "$REGISTRY_USER/$IMAGE_NAME:$TAG"
+            docker tag "$IMAGE_NAME:latest" "$REGISTRY_USER/$IMAGE_NAME:latest"
+            docker push "$REGISTRY_USER/$IMAGE_NAME:$TAG"
+            docker push "$REGISTRY_USER/$IMAGE_NAME:latest"
+          '''
+        }
+      }
+      post {
+        always {
+          // Removes the stored login from the Jenkins home
+          sh 'docker logout || true'
         }
       }
     }

@@ -1,11 +1,15 @@
 package com.safestep.platform.gamification.infrastructure.persistence.jpa.repositories;
 
 import com.safestep.platform.gamification.infrastructure.persistence.jpa.entities.CoinSpendPersistenceEntity;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.*;
 
-public interface CoinSpendPersistenceRepository extends JpaRepository<CoinSpendPersistenceEntity, Long> {
-    boolean existsByExternalId(String id);
+/** Spring Data JPA repository for the coin spend persistence entity. */
+public interface CoinSpendPersistenceRepository
+    extends JpaRepository<CoinSpendPersistenceEntity, Long> {
+  /** Checks whether a coin spend exists for the given external id. */
+  boolean existsByExternalId(String id);
 
-    List<CoinSpendPersistenceEntity> findByUsernameOrderBySpentAtDesc(String username);
+  /** Finds the coin spend persistence entities by username. */
+  List<CoinSpendPersistenceEntity> findByUsernameOrderBySpentAtDesc(String username);
 }

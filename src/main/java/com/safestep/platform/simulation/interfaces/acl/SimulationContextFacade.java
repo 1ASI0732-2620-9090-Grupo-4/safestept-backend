@@ -1,12 +1,24 @@
 package com.safestep.platform.simulation.interfaces.acl;
 
-import java.time.*;
-import java.util.*;
+import java.time.Instant;
+import java.util.List;
 
+/**
+ * Facade that exposes simulation context data of the medical simulation bounded context to other
+ * contexts.
+ */
 public interface SimulationContextFacade {
-    List<AttemptSnapshot> attemptsByUsername(String username);
+  /** Returns the simulation attempts of the given user as snapshots. */
+  List<AttemptSnapshot> attemptsByUsername(String username);
 
-    record AttemptSnapshot(String id, String simulationSlug, int score, int totalSteps, int correctSteps,
-            long timeElapsed, Instant completedAt, List<String> errors) {
-    }
+  /** Read-only snapshot (attempt snapshot) exposed through the medical simulation facade. */
+  record AttemptSnapshot(
+      String id,
+      String simulationSlug,
+      int score,
+      int totalSteps,
+      int correctSteps,
+      long timeElapsed,
+      Instant completedAt,
+      List<String> errors) {}
 }

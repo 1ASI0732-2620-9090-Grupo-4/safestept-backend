@@ -1,13 +1,18 @@
 package com.safestep.platform.gamification.domain.repositories;
 
-import java.util.*;
+import java.util.Set;
 
+/** Repository contract for the player achievement aggregate. */
 public interface PlayerAchievementRepository {
-    void advanceMission(String username, String missionId, int goal);
+  /** Advances the mission. */
+  void advanceMission(String username, String missionId, int goal);
 
-    int missionProgress(String username, String missionId);
+  /** Returns the progress the given user has made on the given mission. */
+  int missionProgress(String username, String missionId);
 
-    void unlockBadge(String username, String badgeId);
+  /** Unlocks the badge. */
+  void unlockBadge(String username, String badgeId);
 
-    Set<String> unlockedBadgeIds(String username);
+  /** Returns the ids of the badges the given user has unlocked. */
+  Set<String> unlockedBadgeIds(String username);
 }

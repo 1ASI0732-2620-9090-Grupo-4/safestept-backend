@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.queries;
 
-public record GetRecommendationsQuery(String username) {
-}
+/** Query to get recommendations. */
+public record GetRecommendationsQuery(String username) {}

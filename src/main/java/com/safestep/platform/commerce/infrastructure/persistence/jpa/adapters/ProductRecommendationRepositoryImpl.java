@@ -4,40 +4,71 @@ import com.safestep.platform.commerce.domain.model.valueobjects.ProductRecommend
 import com.safestep.platform.commerce.domain.repositories.ProductRecommendationRepository;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.entities.ProductRecommendationPersistenceEntity;
 import com.safestep.platform.commerce.infrastructure.persistence.jpa.repositories.ProductRecommendationPersistenceRepository;
+import java.util.List;
 import org.springframework.stereotype.Repository;
-import java.util.*;
 
+/** JPA adapter that implements {@link ProductRecommendationRepository} on top of Spring Data. */
 @Repository
 public class ProductRecommendationRepositoryImpl implements ProductRecommendationRepository {
-    private final ProductRecommendationPersistenceRepository r;
+  private final ProductRecommendationPersistenceRepository repository;
 
-    public ProductRecommendationRepositoryImpl(ProductRecommendationPersistenceRepository r) { this.r = r; }
+  /**
+   * Creates the {@code ProductRecommendationRepositoryImpl} with the collaborators it depends on.
+   */
+  public ProductRecommendationRepositoryImpl(
+      ProductRecommendationPersistenceRepository repository) {
+    this.repository = repository;
+  }
 
-    public List<ProductRecommendation> findByUsername(String u) {
-        return r.findByUsername(u).stream()
-                .map(e -> new ProductRecommendation(e.getId(), e.getExternalId(), e.getUsername(),
-                        e.getProductId(), e.getReason(), e.getRelatedSimulationId(), e.getPriority(), e.isDismissed()))
-                .toList();
-    }
+  /** Finds the product recommendations by username. */
+  public List<ProductRecommendation> findByUsername(String u) {
+    return repository.findByUsername(u).stream()
+        .map(
+            e ->
+                new ProductRecommendation(
+                    e.getId(),
+                    e.getExternalId(),
+                    e.getUsername(),
+                    e.getProductId(),
+                    e.getReason(),
+                    e.getRelatedSimulationId(),
+                    e.getPriority(),
+                    e.isDismissed()))
+        .toList();
+  }
 
-    public List<ProductRecommendation> findAll() {
-        return r.findAll().stream()
-                .map(e -> new ProductRecommendation(e.getId(), e.getExternalId(), e.getUsername(),
-                        e.getProductId(), e.getReason(), e.getRelatedSimulationId(), e.getPriority(), e.isDismissed()))
-                .toList();
-    }
+  /** Finds all product recommendations. */
+  public List<ProductRecommendation> findAll() {
+    return repository.findAll().stream()
+        .map(
+            e ->
+                new ProductRecommendation(
+                    e.getId(),
+                    e.getExternalId(),
+                    e.getUsername(),
+                    e.getProductId(),
+                    e.getReason(),
+                    e.getRelatedSimulationId(),
+                    e.getPriority(),
+                    e.isDismissed()))
+        .toList();
+  }
 
-    public void save(ProductRecommendation v) {
-        var e = new ProductRecommendationPersistenceEntity();
-        e.setExternalId(v.externalId());
-        e.setUsername(v.username());
-        e.setProductId(v.productId());
-        e.setReason(v.reason());
-        e.setRelatedSimulationId(v.relatedSimulationId());
-        e.setPriority(v.priority());
-        e.setDismissed(v.dismissed());
-        r.save(e);
-    }
+  /** Saves the given product recommendation. */
+  public void save(ProductRecommendation v) {
+    var e = new ProductRecommendationPersistenceEntity();
+    e.setExternalId(v.externalId());
+    e.setUsername(v.username());
+    e.setProductId(v.productId());
+    e.setReason(v.reason());
+    e.setRelatedSimulationId(v.relatedSimulationId());
+    e.setPriority(v.priority());
+    e.setDismissed(v.dismissed());
+    repository.save(e);
+  }
 
-    public boolean existsByExternalId(String id) { return r.existsByExternalId(id); }
+  /** Checks whether a product recommendation exists for the given external id. */
+  public boolean existsByExternalId(String id) {
+    return repository.existsByExternalId(id);
+  }
 }

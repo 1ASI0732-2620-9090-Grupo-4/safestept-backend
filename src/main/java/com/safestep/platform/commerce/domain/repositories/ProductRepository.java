@@ -1,16 +1,23 @@
 package com.safestep.platform.commerce.domain.repositories;
 
 import com.safestep.platform.commerce.domain.model.aggregates.Product;
-import java.util.*;
+import java.util.List;
+import java.util.Optional;
 
+/** Repository contract for the product aggregate. */
 public interface ProductRepository {
-    List<Product> findAll();
+  /** Finds all products. */
+  List<Product> findAll();
 
-    Optional<Product> findByExternalId(String id);
+  /** Finds the product by external id. */
+  Optional<Product> findByExternalId(String id);
 
-    Product save(Product p);
+  /** Saves the given product. */
+  Product save(Product p);
 
-    boolean existsByExternalId(String id);
+  /** Checks whether a product exists for the given external id. */
+  boolean existsByExternalId(String id);
 
-    void delete(Product product);
+  /** Deletes the given product. */
+  void delete(Product product);
 }

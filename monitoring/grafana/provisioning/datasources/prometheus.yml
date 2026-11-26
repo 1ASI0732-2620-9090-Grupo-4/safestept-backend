@@ -1,0 +1,11 @@
+# Grafana reads this file at startup, so the Prometheus data source exists without clicking through the UI.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090   # service name inside the monitoring network
+    isDefault: true
+    editable: false

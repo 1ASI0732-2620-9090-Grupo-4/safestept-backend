@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.valueobjects;
 
-public record StripeCheckoutSession(String sessionId, String sessionUrl) {
-}
+/** Value object that represents the stripe checkout session. */
+public record StripeCheckoutSession(String sessionId, String sessionUrl) {}

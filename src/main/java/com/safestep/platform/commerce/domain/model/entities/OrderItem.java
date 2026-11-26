@@ -1,14 +1,18 @@
 package com.safestep.platform.commerce.domain.model.entities;
 
-import java.math.*;
+import java.math.BigDecimal;
 
+/** Immutable order item owned by an aggregate of the commerce bounded context. */
 public record OrderItem(String productId, String productName, BigDecimal unitPrice, int quantity) {
-    public OrderItem {
-        if (quantity < 1)
-            throw new IllegalArgumentException("Quantity must be at least one");
+  /** Validates the invariants of the order item. */
+  public OrderItem {
+    if (quantity < 1) {
+      throw new IllegalArgumentException("Quantity must be at least one");
     }
+  }
 
-    public BigDecimal subtotal() {
-        return unitPrice.multiply(BigDecimal.valueOf(quantity));
-    }
+  /** Returns the unit price multiplied by the quantity. */
+  public BigDecimal subtotal() {
+    return unitPrice.multiply(BigDecimal.valueOf(quantity));
+  }
 }

@@ -1,12 +1,15 @@
 package com.safestep.platform.simulation.infrastructure.persistence.jpa.repositories;
 
 import com.safestep.platform.simulation.infrastructure.persistence.jpa.entities.SimulationAttemptPersistenceEntity;
-import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
 
+/** Spring Data JPA repository for the simulation attempt persistence entity. */
 public interface SimulationAttemptPersistenceRepository
-        extends JpaRepository<SimulationAttemptPersistenceEntity, Long> {
-    List<SimulationAttemptPersistenceEntity> findByUsernameOrderByStartedAtDesc(String username);
+    extends JpaRepository<SimulationAttemptPersistenceEntity, Long> {
+  /** Finds the simulation attempt persistence entities by username. */
+  List<SimulationAttemptPersistenceEntity> findByUsernameOrderByStartedAtDesc(String username);
 
-    boolean existsByExternalId(String externalId);
+  /** Checks whether a simulation attempt exists for the given external id. */
+  boolean existsByExternalId(String externalId);
 }

@@ -1,5 +1,9 @@
 package com.safestep.platform.iam.domain.model.commands;
 
-public record UpdateUserStatusCommand(Long userId, boolean enabled, boolean accountNonLocked,
-        boolean accountNonExpired, boolean credentialsNonExpired) {
-}
+/** Command to update user status. */
+public record UpdateUserStatusCommand(
+    Long userId,
+    boolean enabled,
+    boolean accountNonLocked,
+    boolean accountNonExpired,
+    boolean credentialsNonExpired) {}

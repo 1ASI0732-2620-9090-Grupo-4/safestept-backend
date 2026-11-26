@@ -2,21 +2,23 @@ package com.safestep.platform.profiles.domain.repositories;
 
 import com.safestep.platform.profiles.domain.model.aggregates.Profile;
 import com.safestep.platform.profiles.domain.model.valueobjects.EmailAddress;
-
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Profile repository port.
- */
+/** Profile repository port. */
 public interface ProfileRepository {
-    Optional<Profile> findById(Long id);
+  /** Finds the profile by id. */
+  Optional<Profile> findById(Long id);
 
-    Optional<Profile> findByEmailAddress(EmailAddress emailAddress);
+  /** Finds the profile by email address. */
+  Optional<Profile> findByEmailAddress(EmailAddress emailAddress);
 
-    List<Profile> findAll();
+  /** Finds all profiles. */
+  List<Profile> findAll();
 
-    Profile save(Profile profile);
+  /** Saves the given profile. */
+  Profile save(Profile profile);
 
-    boolean existsByEmailAddress(EmailAddress emailAddress);
+  /** Checks whether a profile exists for the given email address. */
+  boolean existsByEmailAddress(EmailAddress emailAddress);
 }

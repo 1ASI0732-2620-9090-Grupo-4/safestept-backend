@@ -1,111 +1,127 @@
 package com.safestep.platform.commerce.infrastructure.persistence.jpa.entities;
 
 import com.safestep.platform.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
-import jakarta.persistence.*;
-import java.math.*;
-import java.util.*;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
+/** JPA entity that stores the product data. */
 @Entity
 @Table(name = "products")
 public class ProductPersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(nullable = false, unique = true)
-    private String externalId;
-    private String name, category, type, imageUrl;
-    @Column(length = 2000)
-    private String description;
-    private BigDecimal price, oldPrice;
-    private double rating;
-    private int stock;
-    @ElementCollection(fetch = FetchType.EAGER)
-    @CollectionTable(name = "product_tags", joinColumns = @JoinColumn(name = "product_id"))
-    @Column(name = "tag")
-    private List<String> tags = new ArrayList<>();
+  @Column(nullable = false, unique = true)
+  private String externalId;
 
-    public String getExternalId() {
-        return externalId;
-    }
+  private String name;
+  private String category;
+  private String type;
+  private String imageUrl;
 
-    public void setExternalId(String v) {
-        externalId = v;
-    }
+  @Column(length = 2000)
+  private String description;
 
-    public String getName() {
-        return name;
-    }
+  private BigDecimal price;
+  private BigDecimal oldPrice;
+  private double rating;
+  private int stock;
 
-    public void setName(String v) {
-        name = v;
-    }
+  @ElementCollection(fetch = FetchType.EAGER)
+  @CollectionTable(name = "product_tags", joinColumns = @JoinColumn(name = "product_id"))
+  @Column(name = "tag")
+  private List<String> tags = new ArrayList<>();
 
-    public String getCategory() {
-        return category;
-    }
+  public String getExternalId() {
+    return externalId;
+  }
 
-    public void setCategory(String v) {
-        category = v;
-    }
+  public void setExternalId(String v) {
+    externalId = v;
+  }
 
-    public String getType() {
-        return type;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public void setType(String v) {
-        type = v;
-    }
+  public void setName(String v) {
+    name = v;
+  }
 
-    public String getImageUrl() {
-        return imageUrl;
-    }
+  public String getCategory() {
+    return category;
+  }
 
-    public void setImageUrl(String v) {
-        imageUrl = v;
-    }
+  public void setCategory(String v) {
+    category = v;
+  }
 
-    public String getDescription() {
-        return description;
-    }
+  public String getType() {
+    return type;
+  }
 
-    public void setDescription(String v) {
-        description = v;
-    }
+  public void setType(String v) {
+    type = v;
+  }
 
-    public BigDecimal getPrice() {
-        return price;
-    }
+  public String getImageUrl() {
+    return imageUrl;
+  }
 
-    public void setPrice(BigDecimal v) {
-        price = v;
-    }
+  public void setImageUrl(String v) {
+    imageUrl = v;
+  }
 
-    public BigDecimal getOldPrice() {
-        return oldPrice;
-    }
+  public String getDescription() {
+    return description;
+  }
 
-    public void setOldPrice(BigDecimal v) {
-        oldPrice = v;
-    }
+  public void setDescription(String v) {
+    description = v;
+  }
 
-    public double getRating() {
-        return rating;
-    }
+  public BigDecimal getPrice() {
+    return price;
+  }
 
-    public void setRating(double v) {
-        rating = v;
-    }
+  public void setPrice(BigDecimal v) {
+    price = v;
+  }
 
-    public int getStock() {
-        return stock;
-    }
+  public BigDecimal getOldPrice() {
+    return oldPrice;
+  }
 
-    public void setStock(int v) {
-        stock = v;
-    }
+  public void setOldPrice(BigDecimal v) {
+    oldPrice = v;
+  }
 
-    public List<String> getTags() {
-        return tags;
-    }
+  public double getRating() {
+    return rating;
+  }
 
-    public void setTags(List<String> v) {
-        tags = v;
-    }
+  public void setRating(double v) {
+    rating = v;
+  }
+
+  public int getStock() {
+    return stock;
+  }
+
+  public void setStock(int v) {
+    stock = v;
+  }
+
+  public List<String> getTags() {
+    return tags;
+  }
+
+  public void setTags(List<String> v) {
+    tags = v;
+  }
 }

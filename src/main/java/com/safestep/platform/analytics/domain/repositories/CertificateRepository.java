@@ -1,12 +1,16 @@
 package com.safestep.platform.analytics.domain.repositories;
 
 import com.safestep.platform.analytics.domain.model.aggregates.Certificate;
-import java.util.*;
+import java.util.List;
 
+/** Repository contract for the certificate aggregate. */
 public interface CertificateRepository {
-    List<Certificate> findByUsername(String username);
+  /** Finds the certificates by username. */
+  List<Certificate> findByUsername(String username);
 
-    Certificate save(Certificate certificate);
+  /** Saves the given certificate. */
+  Certificate save(Certificate certificate);
 
-    boolean existsByVerificationCode(String code);
+  /** Checks whether a certificate exists for the given verification code. */
+  boolean existsByVerificationCode(String code);
 }

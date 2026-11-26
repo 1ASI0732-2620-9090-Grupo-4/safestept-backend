@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.interfaces.rest.resources;
 
-public record StripeCheckoutSessionResource(String sessionUrl, String sessionId) {
-}
+/** REST resource for stripe checkout session. */
+public record StripeCheckoutSessionResource(String sessionUrl, String sessionId) {}

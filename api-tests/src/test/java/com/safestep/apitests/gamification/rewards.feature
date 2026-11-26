@@ -13,7 +13,7 @@ Feature: Simulation rewards API
     And match response == { username: '#(player.username)', level: 1, xp: 0, safeCoins: 0, streak: 0, completedSimulations: 0 }
 
   Scenario: Completing a simulation rewards coins and XP and is recorded in the coin history
-    * call read('classpath:com/safestep/apitests/helpers/complete-simulation.feature') { token: '#(player.token)', slug: 'rcp-basico', score: 90 }
+    * call read('classpath:com/safestep/apitests/helpers/complete-simulation.feature') { token: '#(player.token)', slug: 'rcp-basico', score: 100, correct: 5 }
     Given path 'api/v1/gamification/summary/me'
     And header Authorization = 'Bearer ' + player.token
     When method get

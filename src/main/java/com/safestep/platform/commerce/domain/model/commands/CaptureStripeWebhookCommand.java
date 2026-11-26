@@ -1,4 +1,4 @@
 package com.safestep.platform.commerce.domain.model.commands;
 
-public record CaptureStripeWebhookCommand(String payload, String signature) {
-}
+/** Command to capture stripe webhook. */
+public record CaptureStripeWebhookCommand(String payload, String signature) {}

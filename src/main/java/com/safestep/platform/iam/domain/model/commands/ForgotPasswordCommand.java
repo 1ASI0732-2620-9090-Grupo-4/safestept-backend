@@ -1,4 +1,4 @@
 package com.safestep.platform.iam.domain.model.commands;
 
-public record ForgotPasswordCommand(String username) {
-}
+/** Command to forgot password. */
+public record ForgotPasswordCommand(String username) {}

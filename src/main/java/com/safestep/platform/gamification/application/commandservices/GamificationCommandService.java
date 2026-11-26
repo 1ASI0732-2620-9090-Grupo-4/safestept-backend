@@ -11,16 +11,23 @@ import com.safestep.platform.gamification.domain.model.commands.UpdateMissionCom
 import com.safestep.platform.shared.application.result.ApplicationError;
 import com.safestep.platform.shared.application.result.Result;
 
+/** Command service of the gamification bounded context for gamification operations. */
 public interface GamificationCommandService {
-    Result<Mission, ApplicationError> handle(CreateMissionCommand command);
+  /** Handles the create mission command. */
+  Result<Mission, ApplicationError> handle(CreateMissionCommand command);
 
-    Result<Mission, ApplicationError> handle(UpdateMissionCommand command);
+  /** Handles the update mission command. */
+  Result<Mission, ApplicationError> handle(UpdateMissionCommand command);
 
-    Result<String, ApplicationError> handle(DeleteMissionCommand command);
+  /** Handles the delete mission command. */
+  Result<String, ApplicationError> handle(DeleteMissionCommand command);
 
-    Result<Badge, ApplicationError> handle(CreateBadgeCommand command);
+  /** Handles the create badge command. */
+  Result<Badge, ApplicationError> handle(CreateBadgeCommand command);
 
-    Result<Badge, ApplicationError> handle(UpdateBadgeCommand command);
+  /** Handles the update badge command. */
+  Result<Badge, ApplicationError> handle(UpdateBadgeCommand command);
 
-    Result<String, ApplicationError> handle(DeleteBadgeCommand command);
+  /** Handles the delete badge command. */
+  Result<String, ApplicationError> handle(DeleteBadgeCommand command);
 }

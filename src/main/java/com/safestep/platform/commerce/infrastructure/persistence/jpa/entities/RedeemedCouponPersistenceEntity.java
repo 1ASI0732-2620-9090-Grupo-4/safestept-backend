@@ -1,104 +1,108 @@
 package com.safestep.platform.commerce.infrastructure.persistence.jpa.entities;
 
 import com.safestep.platform.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
-import jakarta.persistence.*;
-
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+/** JPA entity that stores the redeemed coupon data. */
 @Entity
 @Table(name = "redeemed_coupons")
 public class RedeemedCouponPersistenceEntity extends AuditableAbstractPersistenceEntity {
-    @Column(unique = true, nullable = false)
-    private String externalId;
-    @Column(nullable = false)
-    private String username;
-    private String couponId;
-    private String title;
-    private String type;
-    private int discountPercentage;
-    private BigDecimal minPurchaseAmount;
-    private Instant redeemedAt;
-    private Instant usedAt;
-    private String status;
+  @Column(unique = true, nullable = false)
+  private String externalId;
 
-    public String getExternalId() {
-        return externalId;
-    }
+  @Column(nullable = false)
+  private String username;
 
-    public void setExternalId(String v) {
-        externalId = v;
-    }
+  private String couponId;
+  private String title;
+  private String type;
+  private int discountPercentage;
+  private BigDecimal minPurchaseAmount;
+  private Instant redeemedAt;
+  private Instant usedAt;
+  private String status;
 
-    public String getUsername() {
-        return username;
-    }
+  public String getExternalId() {
+    return externalId;
+  }
 
-    public void setUsername(String v) {
-        username = v;
-    }
+  public void setExternalId(String v) {
+    externalId = v;
+  }
 
-    public String getCouponId() {
-        return couponId;
-    }
+  public String getUsername() {
+    return username;
+  }
 
-    public void setCouponId(String v) {
-        couponId = v;
-    }
+  public void setUsername(String v) {
+    username = v;
+  }
 
-    public String getTitle() {
-        return title;
-    }
+  public String getCouponId() {
+    return couponId;
+  }
 
-    public void setTitle(String v) {
-        title = v;
-    }
+  public void setCouponId(String v) {
+    couponId = v;
+  }
 
-    public String getType() {
-        return type;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public void setType(String v) {
-        type = v;
-    }
+  public void setTitle(String v) {
+    title = v;
+  }
 
-    public int getDiscountPercentage() {
-        return discountPercentage;
-    }
+  public String getType() {
+    return type;
+  }
 
-    public void setDiscountPercentage(int v) {
-        discountPercentage = v;
-    }
+  public void setType(String v) {
+    type = v;
+  }
 
-    public BigDecimal getMinPurchaseAmount() {
-        return minPurchaseAmount;
-    }
+  public int getDiscountPercentage() {
+    return discountPercentage;
+  }
 
-    public void setMinPurchaseAmount(BigDecimal v) {
-        minPurchaseAmount = v;
-    }
+  public void setDiscountPercentage(int v) {
+    discountPercentage = v;
+  }
 
-    public Instant getRedeemedAt() {
-        return redeemedAt;
-    }
+  public BigDecimal getMinPurchaseAmount() {
+    return minPurchaseAmount;
+  }
 
-    public void setRedeemedAt(Instant v) {
-        redeemedAt = v;
-    }
+  public void setMinPurchaseAmount(BigDecimal v) {
+    minPurchaseAmount = v;
+  }
 
-    public Instant getUsedAt() {
-        return usedAt;
-    }
+  public Instant getRedeemedAt() {
+    return redeemedAt;
+  }
 
-    public void setUsedAt(Instant v) {
-        usedAt = v;
-    }
+  public void setRedeemedAt(Instant v) {
+    redeemedAt = v;
+  }
 
-    public String getStatus() {
-        return status;
-    }
+  public Instant getUsedAt() {
+    return usedAt;
+  }
 
-    public void setStatus(String v) {
-        status = v;
-    }
+  public void setUsedAt(Instant v) {
+    usedAt = v;
+  }
+
+  public String getStatus() {
+    return status;
+  }
+
+  public void setStatus(String v) {
+    status = v;
+  }
 }

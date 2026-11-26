@@ -2598,7 +2598,7 @@
         "id": 1,
         "userId": 1,
         "scenarioId": 1,
-        "scenarioName": "RCP BÃ¡sico",
+        "scenarioName": "RCP Básico",
         "completionPercentage": 85,
         "bestScore": 95,
         "averageScore": 88.5,
@@ -2607,7 +2607,7 @@
         "lastPracticedAt": "2025-05-04T16:00:00Z",
         "commonErrors": [
           "Frecuencia de compresiones baja",
-          "EvaluaciÃ³n de conciencia incompleta"
+          "Evaluación de conciencia incompleta"
         ],
         "averageResponseTime": 12,
         "simulationId": "rcp-basico"
@@ -2624,7 +2624,7 @@
         "statusColor": "red",
         "lastPracticedAt": "2025-05-02T14:00:00Z",
         "commonErrors": [
-          "RetirÃ³ la gasa para verificar"
+          "Retiró la gasa para verificar"
         ],
         "averageResponseTime": 15,
         "simulationId": "atragantamiento"
@@ -2695,7 +2695,7 @@
         ],
         "recommendations": [
           "Practicar 'Control de hemorragias'",
-          "Revisar micro-lecciÃ³n de presiÃ³n directa"
+          "Revisar micro-lección de presión directa"
         ],
         "tabSwitchesDetected": 0,
         "pausesUsed": 0
@@ -2705,7 +2705,7 @@
       {
         "id": 1,
         "userId": 2,
-        "moduleName": "PreparaciÃ³n SÃ­smica BÃ¡sica",
+        "moduleName": "Preparación Sísmica Básica",
         "score": 92,
         "achievementLevel": "Intermedio",
         "issuedAt": "2025-04-20T14:00:00Z",
@@ -2749,7 +2749,7 @@
         "errors": [
           {
             "stepNumber": 3,
-            "error": "RetirÃ³ la gasa para verificar",
+            "error": "Retiró la gasa para verificar",
             "severity": "critical"
           }
         ],
@@ -2783,7 +2783,7 @@
         "errors": [
           {
             "stepNumber": 2,
-            "error": "No evaluÃ³ conciencia correctamente",
+            "error": "No evaluó conciencia correctamente",
             "severity": "warning"
           }
         ],
@@ -3742,7 +3742,7 @@
       "errors": [
         {
           "stepNumber": 2,
-          "error": "No evaluÃ³ conciencia correctamente",
+          "error": "No evaluó conciencia correctamente",
           "severity": "warning"
         }
       ],
@@ -3768,14 +3768,14 @@
       "id": 1,
       "userId": 1,
       "label": "Casa",
-      "recipientName": "Juan PÃ©rez",
+      "recipientName": "Juan Pérez",
       "phone": "+51 987654321",
-      "country": "PerÃº",
+      "country": "Perú",
       "region": "Lima",
       "city": "Lima",
       "district": "Miraflores",
       "postalCode": "15074",
-      "street": "Av. JosÃ© Pardo",
+      "street": "Av. José Pardo",
       "streetNumber": "456",
       "reference": "Cerca al Parque Central",
       "isDefault": true,
@@ -3785,9 +3785,9 @@
       "id": 2,
       "userId": 1,
       "label": "Oficina",
-      "recipientName": "Juan PÃ©rez",
+      "recipientName": "Juan Pérez",
       "phone": "+51 987654321",
-      "country": "PerÃº",
+      "country": "Perú",
       "region": "Lima",
       "city": "Lima",
       "district": "San Isidro",
@@ -3802,9 +3802,9 @@
       "id": 3,
       "userId": 2,
       "label": "Casa",
-      "recipientName": "MarÃ­a GarcÃ­a",
+      "recipientName": "María García",
       "phone": "+51 912345678",
-      "country": "PerÃº",
+      "country": "Perú",
       "region": "Lima",
       "city": "Lima",
       "district": "Surco",
@@ -3992,8 +3992,8 @@
       "userId": "usr-001",
       "type": "sale",
       "productId": "kit-hogar",
-      "title": "Â¡Oferta en Torniquete TÃ¡ctico CAT!",
-      "message": "El producto que te interesa estÃ¡ con 22% de descuento. Â¡Aprovecha esta oferta por tiempo limitado!",
+      "title": "¡Oferta en Torniquete Táctico CAT!",
+      "message": "El producto que te interesa está con 22% de descuento. ¡Aprovecha esta oferta por tiempo limitado!",
       "isActive": true,
       "isRead": false,
       "createdAt": "2025-05-05T08:00:00Z"
@@ -4003,8 +4003,8 @@
       "userId": "usr-001",
       "type": "low-stock",
       "productId": "mochila-emergencia",
-      "title": "Â¡Stock bajo! Mochila de Emergencia 72h",
-      "message": "Solo quedan 18 unidades. Â¡Compra ahora antes de que se agoten!",
+      "title": "¡Stock bajo! Mochila de Emergencia 72h",
+      "message": "Solo quedan 18 unidades. ¡Compra ahora antes de que se agoten!",
       "isActive": true,
       "isRead": false,
       "createdAt": "2025-05-05T08:00:00Z"
@@ -4014,8 +4014,8 @@
       "userId": "usr-002",
       "type": "sale",
       "productId": "mascarilla-rcp",
-      "title": "Â¡Nuevo descuento en Kit de Entrenamiento RCP!",
-      "message": "Usa el cupÃ³n RCPEXPERT20 para obtener 20% de descuento en kits de entrenamiento RCP.",
+      "title": "¡Nuevo descuento en Kit de Entrenamiento RCP!",
+      "message": "Usa el cupón RCPEXPERT20 para obtener 20% de descuento en kits de entrenamiento RCP.",
       "isActive": true,
       "isRead": true,
       "createdAt": "2025-05-01T10:00:00Z"
@@ -4617,7 +4617,7 @@
     {
       "id": "kit-1",
       "name": "Kit para Sismos",
-      "description": "Kit completo para prepararte ante un sismo. Incluye mochila, botiquÃ­n, agua, alimentos y mÃ¡s.",
+      "description": "Kit completo para prepararte ante un sismo. Incluye mochila, botiquín, agua, alimentos y más.",
       "level": "intermediate",
       "individualPrice": 410,
       "kitPrice": 329.9,
@@ -4647,7 +4647,7 @@
     },
     {
       "id": "kit-2",
-      "name": "Kit BÃ¡sico de Primeros Auxilios para Hogar",
+      "name": "Kit Básico de Primeros Auxilios para Hogar",
       "description": "Todo lo necesario para atender emergencias comunes en casa.",
       "level": "basic",
       "individualPrice": 130.6,
@@ -4682,8 +4682,8 @@
     },
     {
       "id": "kit-3",
-      "name": "Kit para RCP y Paros CardÃ­acos",
-      "description": "Kit de entrenamiento y equipo para practicar y estar preparado ante un paro cardÃ­aco.",
+      "name": "Kit para RCP y Paros Cardíacos",
+      "description": "Kit de entrenamiento y equipo para practicar y estar preparado ante un paro cardíaco.",
       "level": "advanced",
       "individualPrice": 360.7,
       "kitPrice": 299.9,
@@ -5262,7 +5262,7 @@
       "id": "pr-1",
       "userId": "usr-001",
       "productId": "kit-hogar",
-      "reason": "Por tus pr├ícticas en RCP",
+      "reason": "Por tus prácticas en RCP",
       "relatedSimulationId": "rcp-basico",
       "priority": "high",
       "isDismissed": false,
@@ -5282,7 +5282,7 @@
       "id": "pr-3",
       "userId": "usr-001",
       "productId": "mascarilla-rcp",
-      "reason": "Por tus pr├ícticas en hemorragias",
+      "reason": "Por tus prácticas en hemorragias",
       "relatedSimulationId": "quemaduras",
       "priority": "high",
       "isDismissed": false,
@@ -5292,7 +5292,7 @@
       "id": "pr-4",
       "userId": "usr-001",
       "productId": "apposito-quemaduras",
-      "reason": "Gu├¡a complementaria para tus simulaciones",
+      "reason": "Guía complementaria para tus simulaciones",
       "relatedSimulationId": "sismo",
       "priority": "medium",
       "isDismissed": false,
@@ -5302,7 +5302,7 @@
       "id": "pr-5",
       "userId": "usr-002",
       "productId": "vendas-elasticas",
-      "reason": "Mejora tu t├®cnica en RCP con este kit completo",
+      "reason": "Mejora tu técnica en RCP con este kit completo",
       "relatedSimulationId": "hemorragia-severa",
       "priority": "medium",
       "isDismissed": false,
@@ -5312,7 +5312,7 @@
       "id": "pr-1",
       "userId": "usr-001",
       "productId": "guantes-nitrilo",
-      "reason": "No aplic├│ presi├│n el tiempo suficiente en la simulaci├│n de hemorragia venosa.",
+      "reason": "No aplicó presión el tiempo suficiente en la simulación de hemorragia venosa.",
       "relatedSimulationId": "fracturas-esguinces",
       "priority": "high",
       "createdAt": "2025-05-02T14:15:00Z"
@@ -5321,7 +5321,7 @@
       "id": "pr-2",
       "userId": "usr-001",
       "productId": "antiseptico-spray",
-      "reason": "Frecuencia de compresiones baja (85/min) en la simulaci├│n de RCP B├ísico.",
+      "reason": "Frecuencia de compresiones baja (85/min) en la simulación de RCP Básico.",
       "relatedSimulationId": "intoxicacion-hogar",
       "priority": "medium",
       "createdAt": "2025-05-01T10:45:00Z"
@@ -5330,7 +5330,7 @@
       "id": "pr-3",
       "userId": "usr-001",
       "productId": "gasas-esteriles",
-      "reason": "No evalu├│ conciencia correctamente en el segundo intento.",
+      "reason": "No evaluó conciencia correctamente en el segundo intento.",
       "relatedSimulationId": "convulsiones",
       "priority": "low",
       "createdAt": "2025-05-04T16:15:00Z"
@@ -5339,7 +5339,7 @@
       "id": "pr-4",
       "userId": "usr-002",
       "productId": "termometro-digital",
-      "reason": "Ha pasado m├ís de 3 meses desde tu ├║ltima pr├íctica en Quemaduras.",
+      "reason": "Ha pasado más de 3 meses desde tu última práctica en Quemaduras.",
       "relatedSimulationId": "desmayo-sincope",
       "priority": "medium",
       "createdAt": "2025-05-05T08:00:00Z"
@@ -5348,7 +5348,7 @@
       "id": "pr-5",
       "userId": "usr-001",
       "productId": "manta-termica",
-      "reason": "Para obtener tu certificaci├│n, solo te faltan estos temas: Hemorragias (75%), RCP (82%).",
+      "reason": "Para obtener tu certificación, solo te faltan estos temas: Hemorragias (75%), RCP (82%).",
       "relatedSimulationId": "shock-hipovolemico",
       "priority": "high",
       "createdAt": "2025-05-05T09:00:00Z"

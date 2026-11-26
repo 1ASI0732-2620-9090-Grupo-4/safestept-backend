@@ -1,12 +1,16 @@
 package com.safestep.platform.gamification.domain.repositories;
 
 import com.safestep.platform.gamification.domain.model.aggregates.CoinTransaction;
-import java.util.*;
+import java.util.List;
 
+/** Repository contract for the coin transaction aggregate. */
 public interface CoinTransactionRepository {
-    List<CoinTransaction> findByUsername(String username);
+  /** Finds the coin transactions by username. */
+  List<CoinTransaction> findByUsername(String username);
 
-    CoinTransaction save(CoinTransaction value);
+  /** Saves the given coin transaction. */
+  CoinTransaction save(CoinTransaction value);
 
-    boolean existsByExternalId(String id);
+  /** Checks whether a coin transaction exists for the given external id. */
+  boolean existsByExternalId(String id);
 }
