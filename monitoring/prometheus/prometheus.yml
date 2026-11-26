@@ -1,0 +1,27 @@
+# Prometheus configuration for SafeStep (7.4 Continuous Monitoring).
+# Prometheus pulls ("scrapes") the metrics that the API publishes through Spring Boot Actuator + Micrometer.
+global:
+  scrape_interval: 15s       # how often the metrics are collected
+  evaluation_interval: 15s   # how often the alert rules are evaluated
+
+# Alert rules (7.4.3), unit-tested in prometheus/tests/alerts_test.yml
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+# Where the firing alerts are sent (7.4.4)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  # The SafeStep REST API. 8093 is its management port (MANAGEMENT_PORT), only reachable inside the Docker network
+  - job_name: safestep-api
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["safestep-api:8093"]
+
+  # Prometheus monitors itself
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

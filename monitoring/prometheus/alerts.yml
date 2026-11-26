@@ -1,0 +1,77 @@
+# Alert rules for SafeStep (7.4.3 Alerting Pipeline Components).
+# Prometheus evaluates these expressions every evaluation_interval (15 s). An alert is PENDING while the condition
+# holds and becomes FIRING once it has held for the whole "for" period; the "for" period avoids alerting on a spike.
+# The rules are unit-tested in tests/alerts_test.yml (promtool test rules).
+groups:
+  - name: safestep-api
+    rules:
+      # The API stopped answering to Prometheus: the process is down, restarting or unreachable.
+      - alert: SafeStepApiDown
+        expr: up{job="safestep-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: safestep-api
+        annotations:
+          summary: "La API de SafeStep no responde"
+          description: "Prometheus no puede leer las métricas de {{ $labels.instance }} desde hace más de 1 minuto."
+
+      # More than 5 % of the requests of the last 5 minutes ended in a server error (5xx). The traffic guard (at
+      # least 20 requests) avoids alerting when a single failure is a large share of very few requests.
+      - alert: SafeStepHighErrorRate
+        expr: |
+          (
+            sum(rate(http_server_requests_seconds_count{application="safestep-api",uri!~"/actuator.*",status=~"5.."}[5m]))
+            / sum(rate(http_server_requests_seconds_count{application="safestep-api",uri!~"/actuator.*"}[5m]))
+          ) > 0.05
+          and
+          sum(increase(http_server_requests_seconds_count{application="safestep-api",uri!~"/actuator.*"}[5m])) >= 20
+        for: 5m
+        labels:
+          severity: critical
+          service: safestep-api
+        annotations:
+          summary: "Más del 5 % de las peticiones fallan con error 5xx"
+          description: "La proporción de errores del servidor en los últimos 5 minutos es {{ $value | humanizePercentage }}."
+
+      # The slowest 5 % of the requests take more than 1 second (p95 computed from the latency histogram).
+      - alert: SafeStepHighLatencyP95
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_server_requests_seconds_bucket{application="safestep-api",uri!~"/actuator.*"}[5m])))
+          > 1
+          and
+          sum(increase(http_server_requests_seconds_count{application="safestep-api",uri!~"/actuator.*"}[5m])) >= 20
+        for: 5m
+        labels:
+          severity: warning
+          service: safestep-api
+        annotations:
+          summary: "La latencia p95 de la API supera 1 segundo"
+          description: "El 95 % de las peticiones responde en menos de {{ $value | humanizeDuration }}, por encima del umbral de 1 s."
+
+      # The JVM heap is almost full: the risk is an OutOfMemoryError or long garbage-collection pauses.
+      - alert: SafeStepHeapUsageHigh
+        expr: |
+          100 * sum(jvm_memory_used_bytes{application="safestep-api",area="heap"})
+          / sum(jvm_memory_max_bytes{application="safestep-api",area="heap"} > 0) > 85
+        for: 10m
+        labels:
+          severity: warning
+          service: safestep-api
+        annotations:
+          summary: "La memoria heap de la JVM supera el 85 %"
+          description: "La API usa el {{ $value | printf \"%.1f\" }} % de su heap desde hace más de 10 minutos."
+
+      # At least 80 % of the database connections are in use: new requests may start waiting for a connection.
+      - alert: SafeStepDbPoolSaturated
+        expr: |
+          hikaricp_connections_active{application="safestep-api"}
+          / hikaricp_connections_max{application="safestep-api"} >= 0.8
+        for: 2m
+        labels:
+          severity: warning
+          service: safestep-api
+        annotations:
+          summary: "El pool de conexiones a la base de datos está casi lleno"
+          description: "El pool {{ $labels.pool }} usa el {{ $value | humanizePercentage }} de sus conexiones."

@@ -1,0 +1,12 @@
+# Loads every dashboard JSON found in /var/lib/grafana/dashboards (the grafana/dashboards folder of this repository).
+apiVersion: 1
+
+providers:
+  - name: SafeStep
+    orgId: 1
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards

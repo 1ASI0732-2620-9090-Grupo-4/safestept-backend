@@ -1,0 +1,182 @@
+# Unit tests of the alert rules. Run from the monitoring folder:
+#   docker run --rm -v "${PWD}/prometheus:/rules:ro" --entrypoint promtool prom/prometheus:v3.5.0 test rules /rules/tests/alerts_test.yml
+rule_files:
+  - ../alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  # --- SafeStepApiDown -------------------------------------------------------------------------------------------
+  - name: the API going down raises SafeStepApiDown only after one minute
+    interval: 1m
+    input_series:
+      - series: 'up{job="safestep-api", instance="safestep-api:8093"}'
+        values: '1 1 0x10'
+    alert_rule_test:
+      - eval_time: 1m   # still up
+        alertname: SafeStepApiDown
+        exp_alerts: []
+      - eval_time: 2m   # first minute down: pending, not firing yet
+        alertname: SafeStepApiDown
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: SafeStepApiDown
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              service: safestep-api
+              job: safestep-api
+              instance: "safestep-api:8093"
+            exp_annotations:
+              summary: "La API de SafeStep no responde"
+              description: "Prometheus no puede leer las métricas de safestep-api:8093 desde hace más de 1 minuto."
+
+  - name: a healthy API raises no alert
+    interval: 1m
+    input_series:
+      - series: 'up{job="safestep-api", instance="safestep-api:8093"}'
+        values: '1x15'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: SafeStepApiDown
+        exp_alerts: []
+
+  # --- SafeStepHighErrorRate -------------------------------------------------------------------------------------
+  - name: a sustained share of 5xx responses raises SafeStepHighErrorRate
+    interval: 1m
+    input_series:
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="200"}'
+        values: '0+10x20'
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="500"}'
+        values: '0+2x20'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: SafeStepHighErrorRate
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              service: safestep-api
+            exp_annotations:
+              summary: "Más del 5 % de las peticiones fallan con error 5xx"
+              description: "La proporción de errores del servidor en los últimos 5 minutos es 16.67%."
+
+  - name: a failure among very few requests does not raise SafeStepHighErrorRate
+    interval: 1m
+    input_series:
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="200"}'
+        values: '0+1x20'
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="500"}'
+        values: '0+1x20'
+    alert_rule_test:
+      - eval_time: 12m   # 50 % of the requests fail, but there are fewer than 20 requests in 5 minutes
+        alertname: SafeStepHighErrorRate
+        exp_alerts: []
+
+  - name: a few 5xx among many requests do not raise SafeStepHighErrorRate
+    interval: 1m
+    input_series:
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="200"}'
+        values: '0+100x20'
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="500"}'
+        values: '0+1x20'
+    alert_rule_test:
+      - eval_time: 12m   # about 1 % errors
+        alertname: SafeStepHighErrorRate
+        exp_alerts: []
+
+  # --- SafeStepHighLatencyP95 ------------------------------------------------------------------------------------
+  - name: slow responses raise SafeStepHighLatencyP95
+    interval: 1m
+    input_series:
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="200"}'
+        values: '0+10x20'
+      - series: 'http_server_requests_seconds_bucket{application="safestep-api", uri="/api/v1/simulations", status="200", le="0.5"}'
+        values: '0x20'
+      - series: 'http_server_requests_seconds_bucket{application="safestep-api", uri="/api/v1/simulations", status="200", le="1.0"}'
+        values: '0x20'
+      - series: 'http_server_requests_seconds_bucket{application="safestep-api", uri="/api/v1/simulations", status="200", le="2.5"}'
+        values: '0+10x20'
+      - series: 'http_server_requests_seconds_bucket{application="safestep-api", uri="/api/v1/simulations", status="200", le="+Inf"}'
+        values: '0+10x20'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: SafeStepHighLatencyP95
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              service: safestep-api
+            exp_annotations:
+              summary: "La latencia p95 de la API supera 1 segundo"
+              description: "El 95 % de las peticiones responde en menos de 2.425s, por encima del umbral de 1 s."
+
+  - name: fast responses do not raise SafeStepHighLatencyP95
+    interval: 1m
+    input_series:
+      - series: 'http_server_requests_seconds_count{application="safestep-api", uri="/api/v1/simulations", status="200"}'
+        values: '0+10x20'
+      - series: 'http_server_requests_seconds_bucket{application="safestep-api", uri="/api/v1/simulations", status="200", le="0.1"}'
+        values: '0+10x20'
+      - series: 'http_server_requests_seconds_bucket{application="safestep-api", uri="/api/v1/simulations", status="200", le="+Inf"}'
+        values: '0+10x20'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: SafeStepHighLatencyP95
+        exp_alerts: []
+
+  # --- SafeStepHeapUsageHigh -------------------------------------------------------------------------------------
+  - name: a nearly full heap raises SafeStepHeapUsageHigh after ten minutes
+    interval: 1m
+    input_series:
+      - series: 'jvm_memory_used_bytes{application="safestep-api", area="heap", id="G1 Old Gen"}'
+        values: '900x20'
+      - series: 'jvm_memory_max_bytes{application="safestep-api", area="heap", id="G1 Old Gen"}'
+        values: '1000x20'
+      # Pools without a maximum report -1 and must not distort the percentage
+      - series: 'jvm_memory_max_bytes{application="safestep-api", area="heap", id="G1 Eden Space"}'
+        values: '-1x20'
+    alert_rule_test:
+      - eval_time: 5m   # pending
+        alertname: SafeStepHeapUsageHigh
+        exp_alerts: []
+      - eval_time: 12m
+        alertname: SafeStepHeapUsageHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              service: safestep-api
+            exp_annotations:
+              summary: "La memoria heap de la JVM supera el 85 %"
+              description: "La API usa el 90.0 % de su heap desde hace más de 10 minutos."
+
+  # --- SafeStepDbPoolSaturated -----------------------------------------------------------------------------------
+  - name: a nearly exhausted connection pool raises SafeStepDbPoolSaturated
+    interval: 1m
+    input_series:
+      - series: 'hikaricp_connections_active{application="safestep-api", pool="HikariPool-1"}'
+        values: '9x10'
+      - series: 'hikaricp_connections_max{application="safestep-api", pool="HikariPool-1"}'
+        values: '10x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: SafeStepDbPoolSaturated
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              service: safestep-api
+              application: safestep-api
+              pool: HikariPool-1
+            exp_annotations:
+              summary: "El pool de conexiones a la base de datos está casi lleno"
+              description: "El pool HikariPool-1 usa el 90% de sus conexiones."
+
+  - name: an idle connection pool does not raise SafeStepDbPoolSaturated
+    interval: 1m
+    input_series:
+      - series: 'hikaricp_connections_active{application="safestep-api", pool="HikariPool-1"}'
+        values: '1x10'
+      - series: 'hikaricp_connections_max{application="safestep-api", pool="HikariPool-1"}'
+        values: '10x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: SafeStepDbPoolSaturated
+        exp_alerts: []
