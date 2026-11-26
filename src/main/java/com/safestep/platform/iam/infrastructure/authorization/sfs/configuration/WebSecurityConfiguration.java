@@ -130,9 +130,10 @@ public class WebSecurityConfiguration {
                     .authenticated()
                     .requestMatchers("/api/v1/commerce/payments/stripe/webhook")
                     .permitAll()
-                    // Monitoring (7.4): only what Prometheus and the health checks need. EndpointRequest matches
-                    // these endpoints on the management port only, which is not published outside the monitoring
-                    // network, so the public API port still answers 401/404 for /actuator/**
+                    // Monitoring (7.4): only what Prometheus and the health checks need.
+                    // EndpointRequest matches these endpoints on the management port only, which
+                    // is not published outside the monitoring network, so the public API port
+                    // still answers 401/404 for /actuator/**
                     .requestMatchers(EndpointRequest.to("health", "info", "prometheus"))
                     .permitAll()
                     .requestMatchers(
