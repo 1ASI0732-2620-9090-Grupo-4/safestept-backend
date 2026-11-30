@@ -58,10 +58,16 @@ public class ExperimentationCommandServiceImpl implements ExperimentationCommand
     this.mapper = mapper;
   }
 
-  /** Validates and stores a batch of usage events; an invalid event does not affect the others. */
+  /**
+   * Validates and stores a batch of usage events; an invalid event does not affect the others.
+   * When the experiments are switched off nothing is stored.
+   */
   @Transactional
   @Override
   public RecordResult handle(RecordUsageEventsCommand command) {
+    if (!catalog.enabled()) {
+      return new RecordResult(0, 0, List.of());
+    }
     var expectedKey = userKeys.keyFor(command.username());
     int accepted = 0;
     int duplicates = 0;

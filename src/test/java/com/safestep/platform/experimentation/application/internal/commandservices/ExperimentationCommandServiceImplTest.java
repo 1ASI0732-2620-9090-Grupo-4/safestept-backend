@@ -65,6 +65,25 @@ class ExperimentationCommandServiceImplTest {
     }
 
     @Test
+    @DisplayName("With the general switch off nothing is stored and no experiment is active")
+    void generalSwitchOffRecordsNothing() {
+        var off = new ExperimentationCommandServiceImpl(events, feedbacks, assignments,
+                new ExperimentCatalog(false, true, true), userKeys, JsonMapper.builder().build());
+
+        var recorded = off.handle(batch(event("e1", "welcome_guide_viewed", key, Map.of())));
+        var variants = off.handle(new AssignExperimentsCommand("ana", true));
+
+        assertEquals(0, recorded.accepted());
+        assertEquals(0, recorded.duplicates());
+        assertTrue(recorded.rejected().isEmpty());
+        verify(events, never()).save(any());
+        assertFalse(variants.active().get("welcome-guide"));
+        assertFalse(variants.active().get("coupon-price"));
+        assertEquals("A", variants.assignments().get("welcome-guide"));
+        verify(assignments, never()).save(any());
+    }
+
+    @Test
     @DisplayName("A valid batch is stored and counted")
     void storesValidEvents() {
         var result = service.handle(batch(
